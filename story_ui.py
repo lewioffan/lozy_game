@@ -4,6 +4,7 @@ from fonts import get_font, get_dialogue_font
 from config import COLORS
 from ui import Button
 from expressions import expression_for
+from dialogue_turns import turns_for
 from novel_ui import wrap, text_pages, draw_novel, ChoiceButton, CHOICE_RECTS, DIALOGUE_RECT
 
 
@@ -15,7 +16,9 @@ def journal_entries(state):
 class StoryPanel:
     def __init__(self, scene, event=None):
         self.scene, self.event = scene, event
-        self.font = get_dialogue_font(event.get('portrait', '')) if event else get_font('ui', 20)
+        self._font = get_font('ui', 20)
+        self.turn_index = 0
+        self.turns = turns_for(event) if event else []
         self.title_font = get_font('ui', 27, True)
         self.buttons, self.page, self.text_page = [], 0, 0
         self.reply = None
@@ -36,12 +39,21 @@ class StoryPanel:
                             Button(990, 610, 200, 44, 'Закрыть · J', self.font, self.close)]
 
     @property
+    def font(self):
+        return get_dialogue_font(self.current_turn.portrait) if self.event else self._font
+
+    @property
+    def current_turn(self):
+        return self.turns[self.turn_index]
+
+    @property
     def current_text(self):
-        return self.reply if self.reply is not None else self.event['text']
+        return self.current_turn.text
 
     @property
     def last_text_page(self):
-        return self.text_page >= len(text_pages(self.current_text, self.font))-1
+        return (self.turn_index == len(self.turns)-1 and
+                self.text_page >= len(text_pages(self.current_text,self.font))-1)
 
     def _build_choices(self):
         if not self.last_text_page:
@@ -71,11 +83,17 @@ class StoryPanel:
                 visitor.chatted = True
         self.reply_index = self.event['choices'].index(option)
         self.reply, self.text_page = option['reply'], 0
+        self.turn_index = 0
+        self.turns = turns_for(self.event,self.reply_index)
         self._build_choices()
 
     def advance(self):
         if not self.last_text_page:
-            self.text_page += 1
+            if self.text_page < len(text_pages(self.current_text,self.font))-1:
+                self.text_page += 1
+            else:
+                self.turn_index += 1
+                self.text_page = 0
             self._build_choices()
         elif self.reply is not None:
             self.close()
@@ -104,9 +122,11 @@ class StoryPanel:
 
     def draw(self, surface):
         if self.event:
-            draw_novel(surface, self.scene.characters, self.event.get('portrait',''),
-                       self.event['speaker'], self.current_text, self.text_page, self.buttons,
-                       expression=expression_for(self.event, self.reply_index))
+            turn=self.current_turn
+            draw_novel(surface,self.scene.characters,turn.portrait,turn.speaker,
+                       turn.text,self.text_page,self.buttons,
+                       expression=expression_for(self.event,self.reply_index) if turn.portrait==self.event.get('portrait') else 'neutral',
+                       remote=turn.remote)
             return
         veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
         veil.fill((8,12,22,235))

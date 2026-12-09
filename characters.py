@@ -1,6 +1,7 @@
 import pygame
 from config import ASSETS, SCREEN_HEIGHT
 from expressions import PORTRAITS, NATIVE_FACING
+from animation import walk_frame
 
 
 class Character:
@@ -11,6 +12,7 @@ class Character:
         self.expressions = {'neutral': self.full}
         self.native_facing = 'right'
         self._world_frames = {}
+        self._walk_frames = {}
 
     def _load(self, path):
         try:
@@ -45,7 +47,7 @@ class Character:
     def portrait_for(self, expression='neutral'):
         return self.expressions.get(expression) or self.full
 
-    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None):
+    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None, moving=False, animation_ms=0):
         """Рисует чиби с центром в точке (center_x, center_y)."""
         if self.chibi is None:
             pygame.draw.rect(surface, (100, 100, 200),
@@ -64,6 +66,11 @@ class Character:
                 scaled = pygame.transform.flip(scaled, True, False)
             self._world_frames[facing] = scaled
         sprite = self._world_frames[facing]
+        if moving:
+            phase=int(animation_ms//110)%4
+            key=(facing,phase)
+            if key not in self._walk_frames:self._walk_frames[key]=walk_frame(sprite,phase)
+            sprite=self._walk_frames[key]
         surface.blit(sprite, (center_x - sprite.get_width() // 2, center_y - sprite.get_height() // 2))
 
     def draw_full_left(self, surface, max_height=420):

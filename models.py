@@ -81,6 +81,7 @@ class Visitor:
         self.order = None
         self.state = 'entering'
         self.facing = 'left'
+        self.walk_ms = 0
         self.x = 1250
         self.y = 650
         self.target_x = 0
@@ -89,6 +90,7 @@ class Visitor:
         self.think_timer = 0
 
     def update(self, dt, chairs):
+        if self.state in ('entering','leaving'):self.walk_ms += max(0,dt)
         cx, cy = chairs[self.chair_index]
         self.target_x, self.target_y = cx, cy
 
@@ -143,7 +145,7 @@ class Visitor:
 
     def choose_order(self, dishes, allow_combo=False):
         first = self.choose_dish(dishes)
-        rest = [dish for dish in dishes if dish.id != first.id]
+        rest = [dish for dish in dishes if dish.id != first.id and dish.type==first.type]
         if allow_combo and rest and random.random() < .45:
             return [first, self.choose_dish(rest)]
         return [first]
@@ -177,6 +179,9 @@ class Player:
         self.target_y = y
         self.speed = 0.12
         self.holding_order = None
+        self.walk_ms = 0
+        self.moving = False
+        self.facing = 'left'
         self.rect = pygame.Rect(x, y, 40, 40)
 
     def move_to(self, x, y):

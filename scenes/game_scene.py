@@ -3,6 +3,8 @@ from fonts import get_font
 import random
 import math
 from room_art import draw_table, draw_foreground
+from bar import Bar
+from transitions import Fade
 from exploration import available_places, place_event, draw_place_hints
 from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
@@ -40,6 +42,7 @@ class GameScene:
         self.available_event = None
         self.story_cooldown_ms = 0
         self.location = 'hall'
+        self.fade = Fade()
         self.help_used = False
         self.force_end = False
         self.ended = False
@@ -60,6 +63,7 @@ class GameScene:
         self.hud.btn_orders.callback = self._toggle_orders
 
         self.kitchen = Kitchen(150, 120)
+        self.bar = Bar()
         self.player = Player(1150, 620)
         self.day = GameDay(day_number,
                            start_hour=0 if self.chapter.get('mode') == 'search' else 12,
@@ -111,14 +115,19 @@ class GameScene:
                 visitor.state = 'sitting'
                 visitor.facing = 'right' if visitor.x < 640 else 'left'
 
-    def change_location(self, destination):
+    def change_location(self, destination, animated=True):
         if destination not in [key for key, _ in DOORS[self.location]]:
             return False
-        self.location = destination
-        self.player.x, self.player.y = 240, 590
-        self.player.move_to(240, 590)
-        self.pending_action = self.pending_visitor = None
-        self.hint_text = NAMES[destination] + ' · WASD — идти · E — взаимодействовать'
+        if self.fade.active:return False
+        def arrive():
+            self.location=destination
+            self.player.x,self.player.y=240,590
+            self.player.move_to(240,590)
+            self.player.moving=False
+            self.pending_action=self.pending_visitor=None
+            self.hint_text=NAMES[destination]+' · WASD — идти · E — взаимодействовать'
+        if animated:self.fade.start(arrive)
+        else:arrive()
         return True
 
     def open_available_story(self):
@@ -231,12 +240,32 @@ class GameScene:
         self.cast_panel = CastPanel(self)
 
     def _talk_character(self, key):
+        if key=='atsuko' and self._serve_bar():return
         event = character_conversation(key, self.day.number)
         if event['id'] in self.game.story.seen:
             self.dialogue.show(event['speaker'], 'Вы уже поговорили. Пора возвращаться к делам.',
                                character=self.characters[key])
         else:
             self.story_panel = StoryPanel(self, event)
+
+    def _serve_bar(self):
+        pending=[v.order for v in self.visitors if v.order and
+                 v.order.status==OrderStatus.ACCEPTED and
+                 all(d.type=='drink' for d in v.order.dishes)]
+        if pending:
+            for order in pending:self.bar.submit(order)
+            numbers=', '.join('№'+str(o.visitor.chair_index+1) for o in pending)
+            text=f'Напитки для {numbers}? Принято. Я приготовлю — вернёшься и заберёшь у меня, не у Морриса.'
+        elif any(o.status==OrderStatus.READY for o in self.bar.orders):
+            if self.player.holding_order:
+                text='Сначала отнеси свой поднос, потом заберёшь напитки. У тебя всё ещё только две руки.'
+            else:
+                order=self.bar.pickup();self.player.holding_order=order
+                text=f'Готово. Столик №{order.visitor.chair_index+1}, не перепутай. Отнеси, пока не остыло.'
+        elif self.bar.orders:text='Ещё минутку, я помню про твой заказ. Пока можешь проверить столики.'
+        else:return False
+        self.dialogue.show('Ацуко',text,character=self.characters['atsuko'])
+        return True
 
     def _journal(self):
         self.story_panel = StoryPanel(self)
@@ -292,6 +321,7 @@ class GameScene:
         character.draw_chibi_centered(surface, center_x, center_y, scale)
 
     def handle_event(self, event):
+        if self.fade.active:return
         if self.story_panel:
             self.story_panel.handle_event(event)
             return
@@ -485,6 +515,9 @@ class GameScene:
         self.visitors.append(v)
 
     def update(self, dt):
+        if self.fade.active:
+            self.fade.update(dt)
+            return
         if self.story_panel or self.cast_panel or self.dialogue.visible or self.confirm_dialog or self.orders_panel or self.kitchen_panel:
             return
         if self.force_end:
@@ -502,6 +535,7 @@ class GameScene:
             if self.game.story.chapter_complete(self.day.number):
                 self._finish_shift()
             return
+        old_position=(self.player.x,self.player.y)
         keys = pygame.key.get_pressed()
         dx = int(keys[pygame.K_d] or keys[pygame.K_RIGHT]) - int(keys[pygame.K_a] or keys[pygame.K_LEFT])
         dy = int(keys[pygame.K_s] or keys[pygame.K_DOWN]) - int(keys[pygame.K_w] or keys[pygame.K_UP])
@@ -520,6 +554,10 @@ class GameScene:
                     self.pending_action = self.pending_visitor = None
                     self.hint_text = 'Проход закрывает столик. Обойди его на WASD.'
 
+        self.player.moving=old_position!=(self.player.x,self.player.y)
+        if self.player.moving:
+            self.player.walk_ms+=max(0,dt)
+            if self.player.x!=old_position[0]:self.player.facing='right' if self.player.x>old_position[0] else 'left'
         if self.player.reached_target() and self.pending_action is not None:
             self._execute_pending_action()
             if self.story_panel:
@@ -532,16 +570,20 @@ class GameScene:
                 if v.state == 'waiting':
                     dishes = v.choose_order(self.dishes, allow_combo=self.day.number >= 2)
                     v.take_order(dishes)
-                    v.order.status = OrderStatus.COOKING
-                    self.kitchen.add(v.order)
+                    is_drink=all(d.type=='drink' for d in dishes)
+                    if not is_drink:
+                        v.order.status=OrderStatus.COOKING
+                        self.kitchen.add(v.order)
                     dialogue_text = 'Можно ' + ' и '.join(d.name for d in dishes) + ', пожалуйста?'
                     dialogue_text += f' Место №{v.chair_index + 1}.'
                     guest_char = self.characters.get(v.character_key)
                     self.hint_text = f'{v.name}: ' + dialogue_text
-                    self.hint_text = f'Стол №{v.chair_index + 1}: заказ на кухне.'
+                    self.hint_text=(f'Напитки №{v.chair_index+1}: передай заказ Ацуко у бара (E).' if is_drink else
+                                    f'Стол №{v.chair_index+1}: заказ на кухне.')
                     break
 
         self.kitchen.update(dt)
+        self.bar.update(dt)
         if self.player.holding_order:
             self.player.holding_order.age(dt)
         self.day.update(dt)
@@ -592,7 +634,7 @@ class GameScene:
             guest_char = self.characters.get(v.character_key)
             if guest_char is None:
                 guest_char = self.characters[self.guest_pool[0]]
-            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing)
+            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing, moving=v.state in ('entering','leaving'), animation_ms=v.walk_ms)
 
             if v.state in ('sitting', 'thinking', 'waiting', 'eating'):
                 rect = next(rect for idx, rect in tables(self.location, CHAIRS) if idx == v.chair_index)
@@ -618,8 +660,10 @@ class GameScene:
             status = {'entering': 'Идёт...', 'sitting': 'Ждёт',
                       'thinking': 'Думает...', 'waiting': 'Ждёт заказ',
                       'eating': 'Ест', 'leaving': 'Уходит'}.get(v.state, '')
-            if v.order and v.order.status == OrderStatus.READY:
-                status = 'Готово!'
+            if v.order and v.order.status==OrderStatus.ACCEPTED and all(d.type=='drink' for d in v.order.dishes):
+                status='К Ацуко → E'
+            elif v.order and v.order.status==OrderStatus.READY:
+                status='У Ацуко!' if all(d.type=='drink' for d in v.order.dishes) else 'Готово!'
             status = f'№{v.chair_index + 1} · {status}'
             st = self.font_small.render(status, True, COLORS['cream'])
             st_x = v.x - st.get_width() // 2
@@ -628,7 +672,7 @@ class GameScene:
 
         # Официант
         self.characters['heroine'].draw_chibi_centered(surface,
-                                                       self.player.x, self.player.y, CHAR_SCALE)
+                                                       self.player.x,self.player.y,CHAR_SCALE,facing=self.player.facing,moving=self.player.moving,animation_ms=self.player.walk_ms)
 
         if self.player.holding_order:
             pygame.draw.circle(surface, COLORS['gold_light'],
@@ -683,6 +727,8 @@ class GameScene:
             self.confirm_dialog.draw(surface)
         if self.story_panel:
             self.story_panel.draw(surface)
+
+        self.fade.draw(surface)
 
 
 class ConfirmDialog:

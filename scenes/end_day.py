@@ -38,7 +38,9 @@ class EndDayScene:
             self.game.change_scene('menu')
         else:
             # Следующий день
-            self.game.start_next_day(self.day_number + 1)
+            if hasattr(self.game,'transition_to'):
+                self.game.transition_to(lambda:self.game.start_next_day(self.day_number+1))
+            else:self.game.start_next_day(self.day_number+1)
 
     def _to_menu(self):
         self.game.change_scene('menu')

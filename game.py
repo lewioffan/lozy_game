@@ -1,5 +1,6 @@
 import asyncio
 import pygame
+from transitions import Fade
 from runtime import IS_BROWSER
 from config import SCREEN_WIDTH, SCREEN_HEIGHT, FPS
 from story import StoryState
@@ -18,6 +19,7 @@ class Game:
         pygame.display.set_caption('Нефритовые Лозы — Ресторан')
         self.clock = pygame.time.Clock()
         self.running = True
+        self.fade = Fade()
         self.fullscreen = not IS_BROWSER
 
         self.story = StoryState()
@@ -109,6 +111,9 @@ class Game:
         self.scenes['end_day'] = EndDayScene(self, stats, day_number)
         self.current_scene = self.scenes['end_day']
 
+    def transition_to(self, callback):
+        return self.fade.start(callback)
+
     def run(self):
         """Desktop-compatible entry point."""
         asyncio.run(self.run_async())
@@ -124,11 +129,13 @@ class Game:
                         and not getattr(self.current_scene, 'cast_panel', None)
                         and not getattr(self.current_scene, 'story_panel', None)):
                     self.toggle_fullscreen()
-                self.current_scene.handle_event(self._map_pointer(event))
+                if not self.fade.active:self.current_scene.handle_event(self._map_pointer(event))
 
-            self.current_scene.update(dt)
+            if self.fade.active:self.fade.update(dt)
+            else:self.current_scene.update(dt)
             self.screen.fill((0, 0, 0))
             self.current_scene.draw(self.screen)
+            self.fade.draw(self.screen)
             self._present()
             await asyncio.sleep(0)
 

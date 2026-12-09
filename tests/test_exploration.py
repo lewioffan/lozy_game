@@ -31,6 +31,8 @@ class ExplorationTests(unittest.TestCase):
         self.assertFalse(self.scene.change_location('kitchen'))
         for room in ['corridor','kitchen','corridor','hall','terrace','hall']:
             self.assertTrue(self.scene.change_location(room))
+            self.scene.update(220)
+            self.scene.update(220)
             self.assertEqual(self.scene.location, room)
             self.scene.draw(pygame.display.get_surface())
 
@@ -55,6 +57,8 @@ class ExplorationTests(unittest.TestCase):
         scene.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_r))
         self.assertIsNone(scene.story_panel)
         scene.change_location('corridor')
+        scene.update(220)
+        scene.update(220)
         scene.update(0)
         self.assertEqual(scene.story_panel.event['id'], 'first_shift')
 
@@ -74,7 +78,8 @@ class ExplorationTests(unittest.TestCase):
         intro.handle_event(pygame.event.Event(pygame.MOUSEMOTION, pos=(100,100)))
         self.assertEqual(intro.page,0)
         choices = 0
-        for _ in range(100):
+        for _ in range(150):
+            intro.update(220)
             intro.draw(pygame.display.get_surface())
             if intro.buttons:
                 old_page = intro.page

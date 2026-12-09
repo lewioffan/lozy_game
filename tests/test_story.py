@@ -63,7 +63,8 @@ class IntegrationTests(unittest.TestCase):
         self.assertIn('read_contract', self.game.story.flags)
         self.assertIn('contract', self.game.story.seen)
         scene.draw(pygame.display.get_surface())
-        scene.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+        while scene.story_panel:
+            scene.handle_event(pygame.event.Event(pygame.KEYDOWN,key=pygame.K_RETURN))
         self.assertIsNone(scene.story_panel)
         scene._journal()
         for i in range(len(scene.story_panel.pages)):
@@ -130,6 +131,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(scene.story_panel.event['portrait'], key)
             scene.draw(pygame.display.get_surface())
             event = scene.story_panel.event
+            while not scene.story_panel.last_text_page:scene.story_panel.advance()
             scene.story_panel.select(event['choices'][0])
             scene.story_panel.close()
             self.assertIs(scene.cast_panel, panel)

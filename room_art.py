@@ -255,12 +255,44 @@ def kitchen(s):
 
 @lru_cache(maxsize=4)
 def room_background(room):
-    surface=pygame.Surface((1280,720))
-    wall(surface)
-    base_floor(surface,room)
-    {'hall':hall,'terrace':terrace,'corridor':corridor,'kitchen':kitchen}[room](surface)
-    # Shared pixel grid avoids mixing smooth vector props with pixel characters.
-    return pygame.transform.scale(pygame.transform.scale(surface,(640,360)),(1280,720))
+    from pathlib import Path
+    surface=pygame.transform.scale(pygame.image.load(str(Path(__file__).parent/'assets'/'images'/f'scene_{room}.png')),(1280,720))
+    # Fit scenic walls above the shared walking plane; no one walks through
+    # the photographed cupboard perspective in the source painting.
+    if room=='corridor':
+        source=surface.copy()
+        surface.blit(pygame.transform.scale(source.subsurface((0,0,1280,540)),(1280,280)),(0,0))
+        surface.blit(pygame.transform.scale(source.subsurface((0,540,1280,180)),(1280,440)),(0,280))
+    elif room=='kitchen':
+        source=surface.copy()
+        surface.blit(pygame.transform.scale(source.subsurface((0,0,1280,485)),(1280,280)),(0,0))
+        floor=source.subsurface((500,565,480,145))
+        surface.blit(pygame.transform.scale(floor,(1280,440)),(0,280))
+    # Interactive objects remain at their shared collision/inspection footprints.
+    if room=='hall':
+        pot(surface,1178,360,.8)
+        pot(surface,1178,560,.8)
+        panel(surface,(185,390,100,76),WOOD)
+        pygame.draw.rect(surface,BRASS,(195,400,80,4))
+        for x in (205,235,265):pygame.draw.circle(surface,CREAM,(x,408),8)
+    elif room=='terrace':
+        pot(surface,315,570,.8)
+        panel(surface,(1080,350,134,115),WOOD)
+        panel(surface,(993,550,90,54),WOOD)
+        for y in (550,558,566):pygame.draw.rect(surface,WINE,(998,y,80,6))
+    elif room=='corridor':
+        panel(surface,(420,560,420,38),WOOD)
+        pot(surface,970,560,.8)
+        panel(surface,(1135,155,115,95),WOOD)
+        for x in (1145,1185,1220):pygame.draw.rect(surface,CREAM,(x,170,20,50))
+    elif room=='kitchen':
+        panel(surface,(1020,350,190,145),JADE)
+        panel(surface,(410,420,480,60),JADE)
+        pygame.draw.rect(surface,CREAM,(413,420,474,12))
+        panel(surface,(900,310,90,46),WOOD)
+        pygame.draw.rect(surface,CREAM,(912,315,65,26))
+        pygame.draw.line(surface,INK,(944,315),(944,341),2)
+    return surface
 
 
 def draw_table(surface,rect,number):
