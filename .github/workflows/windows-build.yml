@@ -1,0 +1,60 @@
+name: Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main', 'arena/**']
+    paths:
+      - '**.py'
+      - 'assets/**'
+      - 'data/menu.json'
+      - 'lozy_game.spec'
+      - 'requirements-windows.txt'
+      - 'docs/WINDOWS_EXE.md'
+      - '.github/workflows/windows-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-windows.txt
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-windows.txt
+      - name: Run tests
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: python -m unittest discover -s tests -v
+      - name: Build Windows application
+        run: python -m PyInstaller --clean --noconfirm lozy_game.spec
+      - name: Test packaged executable outside project folder
+        shell: pwsh
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: |
+          $exe = (Resolve-Path 'dist/NefritovyeLozy/NefritovyeLozy.exe').Path
+          $process = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -WorkingDirectory $env:RUNNER_TEMP -PassThru
+          if (-not $process.WaitForExit(60000)) {
+            $process.Kill()
+            throw 'Packaged game startup timed out'
+          }
+          if ($process.ExitCode -ne 0) { throw "Game exited with code $($process.ExitCode)" }
+      - name: Include player instructions
+        run: Copy-Item docs/WINDOWS_EXE.md dist/NefritovyeLozy/READ_ME.md
+      - name: Upload playable folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: NefritovyeLozy-Windows-x64
+          path: dist/NefritovyeLozy/
+          if-no-files-found: error
+          retention-days: 30

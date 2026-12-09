@@ -1,4 +1,5 @@
 import pygame
+from fonts import get_font
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import Button, Transition
 from settings import GAME_SETTINGS
@@ -60,7 +61,7 @@ class SettingsDialog:
         color = (80, 200, 80) if GAME_SETTINGS['patience_enabled'] else (220, 60, 60)
         pygame.draw.rect(surface, color, self.btn_toggle.rect, width=3, border_radius=8)
 
-        hint = pygame.font.SysFont('georgia', 14).render(
+        hint = get_font('georgia', 14).render(
             'ВЫКЛ — гости ждут заказ сколько угодно', True, COLORS['cream'])
         surface.blit(hint, hint.get_rect(center=(self.rect.centerx, self.rect.y + 215)))
 
@@ -78,22 +79,25 @@ class MainMenu:
             self.font_menu_label = pygame.font.Font('assets/fonts/ui.ttf', 22)
             self.font_small = pygame.font.Font('assets/fonts/ui.ttf', 18)
         except FileNotFoundError:
-            self.font_title = pygame.font.SysFont('georgia', 90, bold=True)
-            self.font_subtitle = pygame.font.SysFont('georgia', 26)
-            self.font_button = pygame.font.SysFont('georgia', 32, bold=True)
-            self.font_menu_label = pygame.font.SysFont('georgia', 22, bold=True)
-            self.font_small = pygame.font.SysFont('georgia', 18)
+            self.font_title = get_font('georgia', 90, bold=True)
+            self.font_subtitle = get_font('georgia', 26)
+            self.font_button = get_font('georgia', 32, bold=True)
+            self.font_menu_label = get_font('georgia', 22, bold=True)
+            self.font_small = get_font('georgia', 18)
 
         self.transition = Transition()
 
         btn_w, btn_h = 320, 65
         btn_x = SCREEN_WIDTH - btn_w - 100
+        self.notice = 'Автосохранение между главами. Темы: семейный конфликт, пропажа ребёнка.'
         self.buttons = [
-            Button(btn_x, 300, btn_w, btn_h, 'НАЧАТЬ ИГРУ', self.font_button,
+            Button(btn_x, 300, btn_w, btn_h, 'ПРОДОЛЖИТЬ', self.font_button,
+                   callback=self.continue_game),
+            Button(btn_x, 380, btn_w, btn_h, 'НОВАЯ ИГРА', self.font_button,
                    callback=self.start_game),
-            Button(btn_x, 380, btn_w, btn_h, 'НАСТРОЙКИ', self.font_button,
+            Button(btn_x, 460, btn_w, btn_h, 'НАСТРОЙКИ', self.font_button,
                    callback=self.open_settings),
-            Button(btn_x, 460, btn_w, btn_h, 'ВЫХОД', self.font_button,
+            Button(btn_x, 540, btn_w, btn_h, 'ВЫХОД', self.font_button,
                    callback=self.quit_game),
         ]
 
@@ -107,6 +111,10 @@ class MainMenu:
             self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         except FileNotFoundError:
             self.bg = None
+
+    def continue_game(self):
+        if not self.game.continue_game():
+            self.notice = 'Сохранение не найдено или повреждено. Можно начать новую игру.'
 
     def start_game(self):
         if self.settings_dialog:
@@ -162,6 +170,10 @@ class MainMenu:
 
         for btn in self.buttons:
             btn.draw(surface)
+        notice = self.font_small.render(self.notice, True, COLORS['cream'])
+        if notice.get_width() > SCREEN_WIDTH - 40:
+            notice = get_font('ui', 16).render(self.notice, True, COLORS['cream'])
+        surface.blit(notice, notice.get_rect(center=(SCREEN_WIDTH // 2, 690)))
 
         self.transition.draw(surface)
 

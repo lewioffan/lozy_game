@@ -35,12 +35,30 @@ class Order:
         self.visitor = visitor
         self.dishes = dishes
         self.status = OrderStatus.ACCEPTED
+        self.ready_age_ms = 0
+        self.mistaken_places = set()
         self.cook_progress = 0
         self.total_cook_time = sum(d.cook_time for d in dishes)
 
     @property
     def cost(self):
         return sum(d.price for d in self.dishes)
+
+    @property
+    def freshness(self):
+        return max(0.4, 1.0 - self.ready_age_ms / 50000)
+
+    @property
+    def quality_label(self):
+        if self.freshness >= .85:
+            return 'Горячее'
+        if self.freshness >= .6:
+            return 'Остывает'
+        return 'Остыло'
+
+    def age(self, dt):
+        if self.status == OrderStatus.READY:
+            self.ready_age_ms += max(0, dt)
 
     def update_cooking(self, dt):
         if self.status != OrderStatus.COOKING:
@@ -119,21 +137,28 @@ class Visitor:
         chosen = random.choices(dishes, weights=weights, k=1)[0]
         return chosen
 
+    def choose_order(self, dishes, allow_combo=False):
+        first = self.choose_dish(dishes)
+        rest = [dish for dish in dishes if dish.id != first.id]
+        if allow_combo and rest and random.random() < .45:
+            return [first, self.choose_dish(rest)]
+        return [first]
+
     def take_order(self, dish):
         if self.order is not None:
             return None
-        self.order = Order(self, [dish])
+        self.order = Order(self, list(dish) if isinstance(dish, (list, tuple)) else [dish])
         return self.order
 
     def deliver(self):
-        if not self.order:
+        if not self.order or self.order.status != OrderStatus.READY:
             return 0
         if self.patience <= 0:
             self.order.cancel()
             return 0
         self.order.status = OrderStatus.DELIVERED
         payment = self.order.cost
-        tip = int(payment * (self.patience / 100) * 0.3)
+        tip = int(payment * (self.patience / 100) * 0.3 * self.order.freshness)
         self.order.status = OrderStatus.COMPLETED
         self.order = None
         self.state = 'eating'
@@ -173,16 +198,47 @@ class Kitchen:
         self.x = x
         self.y = y
         self.queue = []
+        self.capacity = 2
+        self.priority_used = False
+
+    def _start_next(self):
+        available = self.capacity - sum(o.status == OrderStatus.COOKING for o in self.queue)
+        for order in self.queue:
+            if available <= 0:
+                break
+            if order.status == OrderStatus.ACCEPTED:
+                order.status = OrderStatus.COOKING
+                available -= 1
 
     def add(self, order):
+        if order.status == OrderStatus.CANCELLED:
+            return
+        if order in self.queue:
+            return
+        order.status = OrderStatus.ACCEPTED
         self.queue.append(order)
+        self._start_next()
+
+    def prioritize(self, order):
+        if self.priority_used or order not in self.queue or order.status != OrderStatus.ACCEPTED:
+            return False
+        first_waiting = next((o for o in self.queue if o.status == OrderStatus.ACCEPTED), None)
+        if first_waiting is order:
+            return False
+        self.queue.remove(order)
+        self.queue.insert(0, order)
+        self.priority_used = True
+        return True
 
     def update(self, dt):
+        self.queue = [o for o in self.queue if o.status != OrderStatus.CANCELLED]
+        self._start_next()
         for order in list(self.queue):
-            if order.status == OrderStatus.COOKING:
-                order.cook_progress += dt
-                if order.cook_progress >= order.total_cook_time:
-                    order.status = OrderStatus.READY
+            if order.status == OrderStatus.READY:
+                order.age(dt)
+            else:
+                order.update_cooking(dt)
+        self._start_next()
 
     def take_ready(self):
         for order in self.queue:
@@ -217,7 +273,7 @@ class GameDay:
 
     @property
     def time_string(self):
-        progress = self.elapsed / self.duration
+        progress = min(self.elapsed / self.duration, 1.0)
         total_game_minutes = int(progress * (self.end_hour - self.start_hour) * 60)
         hour = self.start_hour + total_game_minutes // 60
         minute = total_game_minutes % 60

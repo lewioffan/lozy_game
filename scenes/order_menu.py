@@ -1,4 +1,5 @@
 import pygame
+from fonts import get_font
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT
 
 
@@ -8,8 +9,8 @@ class OrderMenu:
         self.dishes = dishes
         self.selected = []
         self.visible = False
-        self.font = pygame.font.SysFont('georgia', 22)
-        self.font_big = pygame.font.SysFont('georgia', 30, bold=True)
+        self.font = get_font('georgia', 22)
+        self.font_big = get_font('georgia', 30, bold=True)
 
     def open(self):
         self.selected = []

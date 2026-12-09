@@ -16,18 +16,26 @@ class Character:
             return None
 
     def _remove_solid_bg(self, image):
-        """Убирает и белый, и чёрный фон — делает прозрачным."""
+        """Remove only near-white background connected to a corner, not clothing.
+
+        Preserve authored transparency and black outlines, hair and uniforms.
+        Mask components run in SDL rather than a Python loop over every pixel.
+        """
         image = image.convert_alpha()
-        for x in range(image.get_width()):
-            for y in range(image.get_height()):
-                pixel = image.get_at((x, y))
-                r, g, b = pixel[0], pixel[1], pixel[2]
-                # Белый фон
-                if r > 240 and g > 240 and b > 240:
-                    image.set_at((x, y), (0, 0, 0, 0))
-                # Чёрный фон
-                elif r < 15 and g < 15 and b < 15:
-                    image.set_at((x, y), (0, 0, 0, 0))
+        corners = [(0, 0), (image.get_width() - 1, 0),
+                   (0, image.get_height() - 1),
+                   (image.get_width() - 1, image.get_height() - 1)]
+        if any(image.get_at(pos).a == 0 for pos in corners):
+            return image
+        white = pygame.mask.from_threshold(image, (255, 255, 255, 255),
+                                           (20, 20, 20, 255))
+        background = pygame.Mask(image.get_size())
+        for pos in corners:
+            if white.get_at(pos) and not background.get_at(pos):
+                background.draw(white.connected_component(pos), (0, 0))
+        alpha = background.to_surface(setcolor=(255, 255, 255, 0),
+                                      unsetcolor=(255, 255, 255, 255))
+        image.blit(alpha, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
         return image
 
     def draw_chibi_centered(self, surface, center_x, center_y, scale):
@@ -36,8 +44,9 @@ class Character:
             pygame.draw.rect(surface, (100, 100, 200),
                              (center_x - 15, center_y - 20, 30, 40))
             return
-        w = int(self.chibi.get_width() * scale)
-        h = int(self.chibi.get_height() * scale)
+        scale = min(scale, 100 / self.chibi.get_height())
+        w = max(1, int(self.chibi.get_width() * scale))
+        h = max(1, int(self.chibi.get_height() * scale))
         scaled = pygame.transform.scale(self.chibi, (w, h))
         surface.blit(scaled, (center_x - w // 2, center_y - h // 2))
 
@@ -54,21 +63,33 @@ class Character:
         surface.blit(scaled, (x, y))
 
 
+# Public legacy asset keys remain aliases; only anonymous visitors enter the queue.
+CAST_ASSETS = {
+    'heroine': ('Делоне Эрвье', 'heroine_full', 'heroine_chibi'),
+    'bri': ('Бри', 'guest_red_full', 'guest_red_chibi'),
+    'reyn': ('Рейн', 'guest_blue_full', 'guest_blue_chibi'),
+    'faas': ('Фаас', 'guest_hawaii_full', 'guest_hawaii_chibi'),
+    'phil': ('Фил', 'phil_full', 'phil_chibi'),
+    'ruby': ('Руби', 'ruby_full', 'ruby_chibi'),
+    'dori': ('Дори', 'dori_full', 'dori_chibi'),
+    'julie': ('Джули', 'julie_full', 'julie_chibi'),
+    'polly': ('Полли', 'polly_full', 'polly_chibi'),
+    'iva': ('Айва', 'iva_full', 'iva_chibi'),
+    'olli': ('Олли', 'olli_full', 'olli_chibi'),
+    'morris': ('Моррис', 'morris_full', 'morris_chibi'),
+    'liam': ('Лиам', 'liam_full', 'liam_chibi'),
+    'atsuko': ('Ацуко', 'atsuko_full', 'atsuko_chibi'),
+    'konrard': ('Конрард', 'konrard_full', 'konrard_chibi'),
+}
+GUEST_POOL = ['visitor_trade', 'visitor_night', 'visitor_island']
+
+
 def create_characters():
-    return {
-        'heroine': Character('Официантка',
-                             ASSETS['heroine_full'],
-                             ASSETS['heroine_chibi']),
-        'red_girl': Character('Рыжая гостья',
-                              ASSETS['guest_red_full'],
-                              ASSETS['guest_red_chibi']),
-        'blue_girl': Character('Синеволосая гостья',
-                               ASSETS['guest_blue_full'],
-                               ASSETS['guest_blue_chibi']),
-        'hawaii_guy': Character('Парень в гавайке',
-                                ASSETS['guest_hawaii_full'],
-                                ASSETS['guest_hawaii_chibi']),
-    }
-
-
-GUEST_POOL = ['red_girl', 'blue_girl', 'hawaii_guy']
+    characters = {key: Character(name, ASSETS[full], ASSETS[chibi])
+                  for key, (name, full, chibi) in CAST_ASSETS.items()}
+    for old, key in [('red_girl', 'bri'), ('blue_girl', 'reyn'), ('hawaii_guy', 'faas')]:
+        characters[old] = characters[key]
+    for key in GUEST_POOL:
+        path = f'assets/images/{key}.png'
+        characters[key] = Character('Посетитель', path, path)
+    return characters

@@ -1,13 +1,20 @@
 import pygame
+from fonts import get_font
 import random
+import math
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
 from characters import create_characters, GUEST_POOL
 from models import (Player, Visitor, Kitchen, GameDay, Dish, OrderStatus)
 from settings import GAME_SETTINGS
+from story import GUEST_TALKS, morris_conversation, character_conversation
+from cast_ui import CastPanel
+from campaign import CHAPTERS
+from roster import WAITERS, ROLES
+from story_ui import StoryPanel, wrap
 
 
-VISITOR_NAMES = ['Делоне Эрвье', 'Марк Вандер', 'Софи Лоран',
+VISITOR_NAMES = ['Луиза Эрве', 'Марк Вандер', 'Софи Лоран',
                  'Анри Дюваль', 'Клэр Монро', 'Жан Пьер', 'Эмили Роуз']
 
 MAX_VISITORS = 5
@@ -29,22 +36,35 @@ CHAR_SCALE = 0.1
 class GameScene:
     def __init__(self, game, day_number=1):
         self.game = game
+        self.story_panel = None
+        self.cast_panel = None
+        self.help_used = False
+        self.force_end = False
+        self.ended = False
+        self.chapter = CHAPTERS[day_number]
+        self.staff_keys = [WAITERS[(day_number - 1) % 7], WAITERS[(day_number + 1) % 7]]
+        self.guest_serial = 0
         self.characters = create_characters()
-        self.hud = HUD(pygame.font.SysFont('georgia', 22, bold=True),
-                       pygame.font.SysFont('georgia', 16))
-        self.dialogue = DialogueBox(pygame.font.SysFont('georgia', 22, bold=True),
-                                    pygame.font.SysFont('georgia', 20))
+        self.hud = HUD(get_font('georgia', 22, bold=True),
+                       get_font('georgia', 16))
+        self.dialogue = DialogueBox(get_font('georgia', 22, bold=True),
+                                    get_font('georgia', 20))
 
-        self.font = pygame.font.SysFont('georgia', 18)
-        self.font_big = pygame.font.SysFont('georgia', 24, bold=True)
-        self.font_small = pygame.font.SysFont('georgia', 14)
+        self.font = get_font('georgia', 18)
+        self.font_big = get_font('georgia', 24, bold=True)
+        self.font_small = get_font('georgia', 14)
 
         self.hud.btn_menu.callback = self._confirm_menu
         self.hud.btn_orders.callback = self._toggle_orders
 
         self.kitchen = Kitchen(150, 120)
         self.player = Player(1150, 620)
-        self.day = GameDay(day_number, start_hour=9, end_hour=23, duration_ms=840000)
+        self.day = GameDay(day_number,
+                           start_hour=0 if self.chapter.get('mode') == 'search' else 12,
+                           end_hour=6 if self.chapter.get('mode') == 'search' else 21,
+                           duration_ms=180000)
+        self.hud.day = day_number
+        self.hud.time = self.day.time_string
 
         self.dishes = Dish.load_menu()
 
@@ -64,6 +84,15 @@ class GameScene:
         self.orders_panel = None
         self.kitchen_panel = None
 
+        self.finish_button = Button(1040, 78, 220, 34, 'СДАТЬ СМЕНУ',
+                                    self.font_small, callback=self._finish_if_ready)
+
+        self.cast_button = Button(670, 15, 180, 35, 'ПЕРСОНАЖИ · C',
+                                  self.font_small, callback=self._open_cast)
+
+        self.journal_button = Button(515, 15, 140, 35, 'ЖУРНАЛ · J',
+                                     self.font_small, callback=self._journal)
+
         self.kitchen_icon = Button(380, 15, 120, 35, 'КУХНЯ',
                                    self.font_small, callback=self._toggle_kitchen)
 
@@ -72,6 +101,74 @@ class GameScene:
             self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         except FileNotFoundError:
             self.bg = None
+
+    def _request_help(self, key):
+        if key not in WAITERS:
+            return 'Этот сотрудник не входит в смену официантов.'
+        name, kind = ROLES[key][1:]
+        if self.help_used:
+            return 'Коллега уже помог в этой смене. Дальше — своими силами.'
+        if self.game.story.trust.get(name, 0) < 1:
+            return 'Сначала познакомься с коллегой: нужно хотя бы 1 очко доверия.'
+        if kind == 'rush':
+            orders = [o for o in self.kitchen.queue if o.status == OrderStatus.COOKING]
+            if not orders:
+                return 'На кухне пока нет готовящихся заказов. Помощь не потрачена.'
+            for order in orders:
+                order.cook_progress += 4000
+            self.kitchen.update(0)
+            message = f'{name} помогает на раздаче: готовка всех текущих блюд ускорена на 4 секунды.'
+        else:
+            guests = [v for v in self.visitors if v.state == 'waiting']
+            if not guests:
+                return 'Сейчас никто не ждёт еду. Помощь не потрачена.'
+            for visitor in guests:
+                visitor.patience = min(100, visitor.patience + 25)
+            message = f'{name} прикрывает зал: терпение ожидающих гостей восстановлено на 25.'
+        self.help_used = True
+        return message
+
+    @property
+    def ready_to_finish(self):
+        return (self.game.story.chapter_complete(self.day.number)
+                and self.day.served >= self.chapter['target'])
+
+    def _after_story(self, event):
+        if event and event.get('finish') and event['id'] in self.game.story.seen:
+            self.force_end = True
+
+    def _finish_if_ready(self):
+        if self.ready_to_finish:
+            self._finish_shift()
+        else:
+            self.hint_text = 'Сначала заверши события главы и обслужи нужное число гостей.'
+
+    def _finish_shift(self):
+        if self.ended:
+            return
+        self.ended = True
+        self.game.story.record_shift(self.day.number, self.day.earned + self.day.tips)
+        self.game.end_day({
+            'served': self.day.served, 'orders': self.day.served,
+            'errors': self.day.errors, 'left': self.day.left,
+            'earned': self.day.earned, 'tips': self.day.tips,
+        }, self.day.number)
+
+    def _open_cast(self):
+        self.orders_panel = None
+        self.kitchen_panel = None
+        self.cast_panel = CastPanel(self)
+
+    def _talk_character(self, key):
+        event = character_conversation(key, self.day.number)
+        if event['id'] in self.game.story.seen:
+            self.dialogue.show(event['speaker'], 'Вы уже поговорили. Пора возвращаться к делам.',
+                               character=self.characters[key])
+        else:
+            self.story_panel = StoryPanel(self, event)
+
+    def _journal(self):
+        self.story_panel = StoryPanel(self)
 
     def _random_spawn_delay(self):
         return random.randint(SPAWN_MIN_INTERVAL, SPAWN_MAX_INTERVAL)
@@ -90,6 +187,7 @@ class GameScene:
         self.confirm_dialog = None
         self.orders_panel = None
         self.kitchen_panel = None
+        self.cast_panel = None
         self.game.change_scene('menu')
 
     def _cancel_menu(self):
@@ -101,25 +199,55 @@ class GameScene:
         else:
             self.orders_panel = OrdersPanel(self.font, self.font_small, self.visitors, self.characters)
 
+    def _talk_morris(self):
+        event = morris_conversation(self.day.number)
+        if event['id'] in self.game.story.seen:
+            self.dialogue.show('Моррис', 'Сначала отнеси готовое. Если что-то понадобится — я на кухне.',
+                               character=self.characters['morris'])
+        else:
+            self.story_panel = StoryPanel(self, event)
+
     def _toggle_kitchen(self):
         if self.kitchen_panel:
             self.kitchen_panel = None
         else:
-            self.kitchen_panel = KitchenPanel(self.font, self.font_small, self.kitchen)
+            self.kitchen_panel = KitchenPanel(self.font, self.font_small, self.kitchen,
+                                              self.characters['morris'], self._talk_morris)
 
     def _draw_chibi_centered(self, surface, character, center_x, center_y, scale):
         character.draw_chibi_centered(surface, center_x, center_y, scale)
 
     def handle_event(self, event):
+        if self.story_panel:
+            self.story_panel.handle_event(event)
+            return
+        if self.dialogue.visible:
+            if (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1) or (event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE)):
+                self.dialogue.hide()
+            return
+        if self.confirm_dialog:
+            self.confirm_dialog.handle_event(event)
+            return
+        if self.cast_panel:
+            self.cast_panel.handle_event(event)
+            return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_c:
+            self._open_cast()
+            return
+        if self.cast_button.handle_event(event):
+            return
+        if self.finish_button.handle_event(event):
+            return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+            self._journal()
+            return
+        if self.journal_button.handle_event(event):
+            return
         if self.kitchen_icon.handle_event(event):
             return
         if self.hud.btn_menu.handle_event(event):
             return
         if self.hud.btn_orders.handle_event(event):
-            return
-
-        if self.confirm_dialog:
-            self.confirm_dialog.handle_event(event)
             return
 
         if self.orders_panel:
@@ -129,7 +257,16 @@ class GameScene:
             return
 
         if self.kitchen_panel:
+            if self.kitchen_panel.talk_button.handle_event(event):
+                return
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                priority = self.kitchen_panel.get_priority_order(event.pos)
+                if priority:
+                    if self.kitchen.prioritize(priority):
+                        self.hint_text = 'Срочный заказ первым займёт освободившееся место. Раз за смену.'
+                    else:
+                        self.hint_text = 'Приоритет уже использован или заказ не в очереди.'
+                    return
                 order = self.kitchen_panel.get_clicked_order(event.pos)
                 if order:
                     if order.status == OrderStatus.READY:
@@ -150,6 +287,13 @@ class GameScene:
             return
 
         mx, my = event.pos
+        if abs(mx - 1020) < 55 and abs(my - 220) < 65:
+            self._talk_character('atsuko')
+            return
+        for i, key in enumerate(self.staff_keys):
+            if abs(mx - (440 + i * 130)) < 35 and abs(my - 225) < 55:
+                self._talk_character(key)
+                return
 
         if self.dialogue.visible:
             self.dialogue.hide()
@@ -184,6 +328,8 @@ class GameScene:
                 self.kitchen.add(self.player.holding_order)
                 self.player.holding_order = None
                 self.hint_text = 'Заказ передан на кухню.'
+            elif self.player.holding_order:
+                self.hint_text = 'Сначала отнеси заказ гостю: поднос занят.'
             elif self.kitchen.has_ready():
                 ready = self.kitchen.take_ready()
                 if ready:
@@ -207,18 +353,31 @@ class GameScene:
                     self.day.errors += 1
                     self.hint_text = 'Гость уже ушёл...'
                 self.player.holding_order = None
+            elif v and self.player.holding_order:
+                order = self.player.holding_order
+                if v.chair_index not in order.mistaken_places:
+                    order.mistaken_places.add(v.chair_index)
+                    self.day.errors += 1
+                    order.visitor.patience = max(0, order.visitor.patience - 5)
+                self.hint_text = f'Не то место! Неси заказ к №{order.visitor.chair_index + 1}. Блюдо осталось у тебя.'
             # Потом — приём нового заказа
             elif v and v.state == 'sitting' and v.order is None:
                 v.state = 'thinking'
                 v.think_timer = 0
                 self.hint_text = f'{v.name} думает над заказом...'
+            elif v and v.state in ('waiting', 'eating') and not getattr(v, 'chatted', False):
+                speaker, text, choices = GUEST_TALKS[v.character_key]
+                self.story_panel = StoryPanel(self, dict(
+                    id=f'guest_{self.day.number}_{v.story_id}', arc='Разговор в зале',
+                    speaker=speaker, text=text, choices=choices,
+                    portrait=v.character_key, visitor=v))
 
         self.pending_action = None
         self.pending_visitor = None
 
     def spawn_visitor(self):
         occupied = set(v.chair_index for v in self.visitors
-                       if v.state not in ('gone', 'leaving', 'entering'))
+                       if v.state != 'gone')
         if len(occupied) >= MAX_VISITORS:
             return
 
@@ -229,31 +388,54 @@ class GameScene:
         idx = random.choice(free)
         name = random.choice(VISITOR_NAMES)
         character_key = self._get_next_guest_key()
-        patience = random.randint(40000, 70000)
+        # Team support buys time; attracting attention makes the shift harder.
+        support = min(10, sum(self.game.story.trust.values()))
+        patience = random.randint(40000, 70000) + support * 1500 - self.game.story.suspicion * 1000
         v = Visitor(name, idx, character_key, patience=patience)
+        self.guest_serial += 1
+        v.story_id = self.guest_serial
         self.visitors.append(v)
 
     def update(self, dt):
+        if self.story_panel or self.cast_panel or self.dialogue.visible or self.confirm_dialog or self.orders_panel or self.kitchen_panel:
+            return
+        if self.force_end:
+            self._finish_shift()
+            return
+        event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
+        if event:
+            self.story_panel = StoryPanel(self, event)
+            return
+        if self.chapter.get('mode') == 'search':
+            if self.game.story.chapter_complete(self.day.number):
+                self._finish_shift()
+            return
         self.player.update()
 
         if self.player.reached_target() and self.pending_action is not None:
             self._execute_pending_action()
+            if self.story_panel:
+                return
 
         # Обработка думающих посетителей
         for v in self.visitors:
             if v.state == 'thinking':
                 v.update(dt, CHAIRS)
                 if v.state == 'waiting':
-                    dish = v.choose_dish(self.dishes)
-                    v.take_order(dish)
+                    dishes = v.choose_order(self.dishes, allow_combo=self.day.number >= 2)
+                    v.take_order(dishes)
                     v.order.status = OrderStatus.COOKING
                     self.kitchen.add(v.order)
-                    dialogue_text = f'Я бы хотел {dish.name}, пожалуйста.'
+                    dialogue_text = 'Можно ' + ' и '.join(d.name for d in dishes) + ', пожалуйста?'
+                    dialogue_text += f' Место №{v.chair_index + 1}.'
                     guest_char = self.characters.get(v.character_key)
                     self.dialogue.show(v.name, dialogue_text, character=guest_char)
-                    self.hint_text = f'{v.name} заказал {dish.name}. Заказ на кухне.'
+                    self.hint_text = f'{v.name}: заказ на кухне. Повторный клик — поговорить.'
+                    break
 
         self.kitchen.update(dt)
+        if self.player.holding_order:
+            self.player.holding_order.age(dt)
         self.day.update(dt)
 
         self.spawn_timer += dt
@@ -267,10 +449,13 @@ class GameScene:
                 v.update(dt, CHAIRS)
 
         for v in self.visitors:
-            if v.state == 'gone':
-                if v.order and v.order.status not in (OrderStatus.COMPLETED, OrderStatus.CANCELLED):
-                    self.day.left += 1
-                    self.day.errors += 1
+            if v.state == 'gone' and v.order and v.order.status == OrderStatus.CANCELLED:
+                self.day.left += 1
+                self.day.errors += 1
+        self.kitchen.queue = [o for o in self.kitchen.queue if o.status != OrderStatus.CANCELLED]
+        if self.player.holding_order and self.player.holding_order.status == OrderStatus.CANCELLED:
+            self.player.holding_order = None
+            self.hint_text = 'Гость ушёл. Отменённый заказ убран.'
         self.visitors = [v for v in self.visitors if v.state != 'gone']
 
         self.hud.day = self.day.number
@@ -278,21 +463,33 @@ class GameScene:
         self.hud.tips = self.day.tips
         self.hud.time = self.day.time_string
 
-        if self.day.finished:
-            self.game.end_day({
-                'served': self.day.served,
-                'orders': self.day.served,
-                'errors': self.day.errors,
-                'left': self.day.left,
-                'earned': self.day.earned,
-                'tips': self.day.tips,
-            }, self.day.number)
+        if self.day.finished and self.ready_to_finish and not self.dialogue.visible:
+            self._finish_shift()
 
     def draw(self, surface):
         if self.bg:
             surface.blit(self.bg, (0, 0))
         else:
             surface.fill((60, 30, 20))
+
+        if self.chapter.get('mode') != 'search':
+            for i, key in enumerate(self.staff_keys):
+                self.characters[key].draw_chibi_centered(surface, 440 + i * 130, 225, CHAR_SCALE)
+                label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
+                surface.blit(label, label.get_rect(center=(440 + i * 130, 165)))
+            self.characters['atsuko'].draw_chibi_centered(
+                surface, 1020 + math.sin(self.day.elapsed / 700) * 12, 220, CHAR_SCALE)
+            bar_label = self.font_small.render('Ацуко · бар', True, COLORS['gold_light'])
+            surface.blit(bar_label, bar_label.get_rect(center=(1020, 165)))
+
+        self.characters['morris'].draw_chibi_centered(surface, 155, 225, CHAR_SCALE)
+        cook_label = self.font_small.render('Моррис · повар', True, COLORS['gold_light'])
+        surface.blit(cook_label, cook_label.get_rect(center=(155, 165)))
+
+        # Олли — сотрудник, не случайный гость в очереди.
+        self.characters['olli'].draw_chibi_centered(surface, 300, 225, CHAR_SCALE)
+        staff_label = self.font_small.render('Олли · персонал', True, COLORS['gold_light'])
+        surface.blit(staff_label, staff_label.get_rect(center=(300, 165)))
 
         # Посетители
         for v in self.visitors:
@@ -301,7 +498,7 @@ class GameScene:
 
             guest_char = self.characters.get(v.character_key)
             if guest_char is None:
-                guest_char = self.characters.get('red_girl')
+                guest_char = self.characters[self.guest_pool[0]]
             guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE)
 
             # Полоска терпения — только когда ждёт заказ
@@ -326,6 +523,7 @@ class GameScene:
                       'eating': 'Ест', 'leaving': 'Уходит'}.get(v.state, '')
             if v.order and v.order.status == OrderStatus.READY:
                 status = 'Готово!'
+            status = f'№{v.chair_index + 1} · {status}'
             st = self.font_small.render(status, True, COLORS['cream'])
             st_x = v.x - st.get_width() // 2
             st_y = v.y - 55
@@ -341,8 +539,27 @@ class GameScene:
             pygame.draw.circle(surface, COLORS['gold'],
                                (self.player.x + 10, self.player.y - 15), 6, 2)
 
+        if self.player.holding_order:
+            order = self.player.holding_order
+            label = self.font_small.render(
+                f'Поднос → №{order.visitor.chair_index + 1} · {len(order.dishes)} бл. · {order.quality_label}',
+                True, COLORS['gold_light'])
+            surface.blit(label, (15, 650))
+
         self.hud.draw(surface)
         self.kitchen_icon.draw(surface)
+        self.journal_button.draw(surface)
+        self.cast_button.draw(surface)
+        strip = pygame.Surface((SCREEN_WIDTH, 75), pygame.SRCALPHA)
+        strip.fill((15, 12, 25, 225))
+        surface.blit(strip, (0, 65))
+        chapter_label = self.font.render(self.chapter['title'], True, COLORS['gold_light'])
+        surface.blit(chapter_label, (20, 76))
+        done, total = self.game.story.chapter_progress(self.day.number)
+        objective = f"События: {done}/{total} · Гостей: {self.day.served}/{self.chapter['target']} · 1 помощь коллеги за смену"
+        surface.blit(self.font_small.render(objective, True, COLORS['cream']), (20, 109))
+        self.finish_button.text = 'СДАТЬ СМЕНУ' if self.ready_to_finish else 'ЗАДАНИЯ НЕ ЗАВЕРШЕНЫ'
+        self.finish_button.draw(surface)
 
         hint = self.font.render(self.hint_text, True, COLORS['gold_light'])
         hint_bg = pygame.Surface((hint.get_width() + 20, 30), pygame.SRCALPHA)
@@ -356,6 +573,8 @@ class GameScene:
                                       True, COLORS['cream'])
         surface.blit(count_text, (SCREEN_WIDTH - 200, SCREEN_HEIGHT - 35))
 
+        if self.cast_panel:
+            self.cast_panel.draw(surface)
         self.dialogue.draw(surface)
 
         if self.orders_panel:
@@ -364,6 +583,8 @@ class GameScene:
             self.kitchen_panel.draw(surface)
         if self.confirm_dialog:
             self.confirm_dialog.draw(surface)
+        if self.story_panel:
+            self.story_panel.draw(surface)
 
 
 class ConfirmDialog:
@@ -391,6 +612,8 @@ class ConfirmDialog:
         text_rect = text.get_rect(center=(self.rect.centerx, self.rect.y + 50))
         surface.blit(text, text_rect)
 
+        warning = self.font.render('Середина смены не сохранится.', True, COLORS['gold_light'])
+        surface.blit(warning, warning.get_rect(center=(self.rect.centerx, self.rect.y + 95)))
         self.btn_yes.draw(surface)
         self.btn_no.draw(surface)
 
@@ -455,7 +678,7 @@ class OrdersPanel:
                     dish_names = ', '.join(d.name for d in v.order.dishes)
                     dish_price = sum(d.price for d in v.order.dishes)
 
-                    dish_text = self.font_small.render(f'Заказ: {dish_names}', True, COLORS['gold'])
+                    dish_text = self.font_small.render(f'{len(v.order.dishes)} бл. · ' + dish_names[:23] + ('…' if len(dish_names) > 23 else ''), True, COLORS['gold'])
                     surface.blit(dish_text, (text_x, card_y + 36))
 
                     price_text = self.font_small.render(f'{dish_price} монет', True, COLORS['gold_light'])
@@ -465,7 +688,7 @@ class OrdersPanel:
                 status_map = {
                     OrderStatus.COOKING: 'Готовится',
                     OrderStatus.READY: 'Готов',
-                    OrderStatus.ACCEPTED: 'Принят'
+                    OrderStatus.ACCEPTED: 'В очереди'
                 }
                 status = status_map.get(v.order.status, '')
                 status_text = self.font_small.render(status, True, COLORS['gold_light'])
@@ -475,75 +698,64 @@ class OrdersPanel:
 
 
 class KitchenPanel:
-    def __init__(self, font, font_small, kitchen):
-        self.font = font
-        self.font_small = font_small
-        self.kitchen = kitchen
-        self.rect = pygame.Rect(50, 100, 450, 500)
-        self.card_rects = []
+    def __init__(self, font, font_small, kitchen, character, talk_callback):
+        self.font, self.font_small = font, font_small
+        self.kitchen, self.character = kitchen, character
+        self.rect = pygame.Rect(35, 100, 660, 560)
+        self.card_rects, self.priority_rects = [], []
+        self.talk_button = Button(760, 580, 360, 45, 'ПОГОВОРИТЬ С МОРРИСОМ',
+                                  font_small, callback=talk_callback)
 
     def get_clicked_order(self, pos):
-        for rect, order in self.card_rects:
-            if rect.collidepoint(pos):
-                return order
-        return None
+        return next((o for rect, o in self.card_rects if rect.collidepoint(pos)), None)
+
+    def get_priority_order(self, pos):
+        return next((o for rect, o in self.priority_rects if rect.collidepoint(pos)), None)
 
     def draw(self, surface):
         overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        overlay.fill((0, 0, 0, 150))
+        overlay.fill((0, 0, 0, 190))
         surface.blit(overlay, (0, 0))
-
+        if self.character.full:
+            from cast_ui import fit_sprite
+            image, rect = fit_sprite(self.character.full, pygame.Rect(770, 175, 350, 375))
+            if image:
+                surface.blit(image, rect)
+        label = self.font.render('Моррис · 2 места на кухне', True, COLORS['gold_light'])
+        surface.blit(label, label.get_rect(center=(960, 145)))
+        self.talk_button.draw(surface)
         pygame.draw.rect(surface, COLORS['panel_bg'], self.rect, border_radius=10)
-        pygame.draw.rect(surface, COLORS['gold'], self.rect, width=3, border_radius=10)
-
-        title = self.font.render('КУХНЯ', True, COLORS['gold_light'])
-        surface.blit(title, (self.rect.centerx - title.get_width() // 2, self.rect.y + 15))
-
-        y = self.rect.y + 70
-        self.card_rects = []
-
+        pygame.draw.rect(surface, COLORS['gold'], self.rect, 2, border_radius=10)
+        used = 'использован' if self.kitchen.priority_used else 'доступен'
+        title = self.font.render(f'КУХНЯ · срочный заказ: {used}', True, COLORS['gold_light'])
+        surface.blit(title, (55, 118))
+        self.card_rects, self.priority_rects = [], []
         if not self.kitchen.queue:
-            text = self.font_small.render('Нет заказов', True, COLORS['cream'])
-            surface.blit(text, (self.rect.centerx - text.get_width() // 2, y + 50))
-        else:
-            for order in self.kitchen.queue:
-                card_width = 380
-                card_height = 80
-                card_x = self.rect.x + (self.rect.width - card_width) // 2
-                card_y = y
-
-                card_rect = pygame.Rect(card_x, card_y, card_width, card_height)
-                self.card_rects.append((card_rect, order))
-
-                if order.status == OrderStatus.READY:
-                    border_color = (80, 200, 80)
-                else:
-                    border_color = COLORS['gold']
-                pygame.draw.rect(surface, (40, 30, 60), card_rect, border_radius=10)
-                pygame.draw.rect(surface, border_color, card_rect, width=2, border_radius=10)
-
-                dish_names = ', '.join(d.name for d in order.dishes)
-                dish_text = self.font_small.render(dish_names, True, COLORS['cream'])
-                surface.blit(dish_text, (card_x + 15, card_y + 8))
-
-                visitor_text = self.font_small.render(f'Для: {order.visitor.name}', True, COLORS['gold'])
-                surface.blit(visitor_text, (card_x + 15, card_y + 30))
-
-                bar_x = card_x + 15
-                bar_y = card_y + 52
-                bar_w = card_width - 30
-                bar_h = 22
-
-                pygame.draw.rect(surface, (30, 30, 30), (bar_x, bar_y, bar_w, bar_h), border_radius=8)
-
-                if order.status == OrderStatus.COOKING:
-                    prog = min(order.cook_progress / order.total_cook_time, 1.0)
-                    fill_w = int(bar_w * prog)
-                    pygame.draw.rect(surface, COLORS['gold'], (bar_x, bar_y, fill_w, bar_h), border_radius=8)
-                elif order.status == OrderStatus.READY:
-                    pygame.draw.rect(surface, (80, 200, 80), (bar_x, bar_y, bar_w, bar_h), border_radius=8)
-                    ready_text = self.font_small.render('ГОТОВО!', True, COLORS['white'])
-                    rt_rect = ready_text.get_rect(center=(bar_x + bar_w // 2, bar_y + bar_h // 2))
-                    surface.blit(ready_text, rt_rect)
-
-                y += card_height + 15
+            surface.blit(self.font.render('Заказов пока нет', True, COLORS['cream']), (70, 200))
+        for i, order in enumerate(self.kitchen.queue):
+            card = pygame.Rect(55, 160 + i * 96, 620, 88)
+            self.card_rects.append((card, order))
+            color = (90, 190, 110) if order.status == OrderStatus.READY else COLORS['gold']
+            pygame.draw.rect(surface, (40, 30, 60), card, border_radius=8)
+            pygame.draw.rect(surface, color, card, 1, border_radius=8)
+            text = f'№{order.visitor.chair_index + 1} · {order.visitor.name} · {order.cost} монет'
+            surface.blit(self.font_small.render(text, True, COLORS['gold_light']), (card.x + 12, card.y + 5))
+            names = ' + '.join(d.name for d in order.dishes)
+            for row, line in enumerate(wrap(names, self.font_small, 590)[:2]):
+                surface.blit(self.font_small.render(line, True, COLORS['cream']), (card.x + 12, card.y + 24 + row * 16))
+            if order.status == OrderStatus.ACCEPTED:
+                status, progress = 'Ожидает свободное место', 0
+                if not self.kitchen.priority_used:
+                    button = pygame.Rect(card.right - 100, card.y + 53, 90, 27)
+                    self.priority_rects.append((button, order))
+                    pygame.draw.rect(surface, COLORS['red'], button, border_radius=5)
+                    label = self.font_small.render('СРОЧНО', True, COLORS['gold_light'])
+                    surface.blit(label, label.get_rect(center=button.center))
+            elif order.status == OrderStatus.READY:
+                status, progress = f'{order.quality_label} · нажми, чтобы взять', order.freshness
+            else:
+                status, progress = 'Готовится', min(1, order.cook_progress / max(1, order.total_cook_time))
+            surface.blit(self.font_small.render(status, True, color), (card.x + 12, card.y + 56))
+            bar = pygame.Rect(card.x + 12, card.bottom - 10, 470, 5)
+            pygame.draw.rect(surface, (20, 20, 25), bar)
+            pygame.draw.rect(surface, color, (bar.x, bar.y, int(bar.w * progress), bar.h))

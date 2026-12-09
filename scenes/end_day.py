@@ -1,4 +1,5 @@
 import pygame
+from fonts import get_font
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT
 from ui import Button
 
@@ -9,10 +10,10 @@ class EndDayScene:
         self.stats = stats
         self.day_number = day_number
 
-        self.font_title = pygame.font.SysFont('georgia', 48, bold=True)
-        self.font_text = pygame.font.SysFont('georgia', 26)
-        self.font_big = pygame.font.SysFont('georgia', 36, bold=True)
-        self.font_small = pygame.font.SysFont('georgia', 20)
+        self.font_title = get_font('georgia', 48, bold=True)
+        self.font_text = get_font('georgia', 26)
+        self.font_big = get_font('georgia', 36, bold=True)
+        self.font_small = get_font('georgia', 20)
 
         # Кнопки
         btn_w, btn_h = 280, 55
@@ -111,8 +112,18 @@ class EndDayScene:
 
         # Подсказка если последний день
         if self.day_number >= 10:
-            end_text = self.font_small.render('Поздравляем! Вы прошли все 10 дней!', True, COLORS['gold_light'])
-            surface.blit(end_text, end_text.get_rect(centerx=panel.centerx, y=panel.y + panel_h - 170))
+            end_text = self.font_small.render('Конец первой арки. Поиски Марты продолжаются.', True, COLORS['gold_light'])
+            surface.blit(end_text, end_text.get_rect(centerx=panel.centerx, y=panel.y + panel_h - 25))
+
+        route = self.game.story.direction
+        label = self.font_small.render(route, True, COLORS['gold_light'])
+        surface.blit(label, label.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 20)))
+
+        saved = getattr(self.game, 'save_notice', '') or (
+            'Автосохранение: первая арка завершена.' if self.day_number >= 10
+            else 'Автосохранение: продолжение с начала следующей главы.')
+        save_label = self.font_small.render(saved, True, COLORS['cream'])
+        surface.blit(save_label, save_label.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 55)))
 
         # Кнопки
         self.btn_continue.draw(surface)

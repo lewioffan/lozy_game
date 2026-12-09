@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+data/savegame.json
+data/savegame.tmp
+downloads/*.zip
+build/
+dist/

@@ -1,4 +1,5 @@
 import pygame
+from fonts import get_font
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT
 
 
@@ -76,7 +77,7 @@ class HUD:
         self.font = font_ui
         self.font_small = font_small
         # Единый шрифт для всех значений панели
-        self.font_value = pygame.font.SysFont('georgia', 26, bold=True)
+        self.font_value = get_font('georgia', 26, bold=True)
         self.day = 1
         self.earned = 0
         self.tips = 0
