@@ -33,7 +33,7 @@ class Character:
         for pos in corners:
             if white.get_at(pos) and not background.get_at(pos):
                 background.draw(white.connected_component(pos), (0, 0))
-        alpha = background.to_surface(setcolor=(255, 255, 255, 0),
+        alpha = background.to_surface(surface=pygame.Surface(image.get_size(), pygame.SRCALPHA), setcolor=(255, 255, 255, 0),
                                       unsetcolor=(255, 255, 255, 255))
         image.blit(alpha, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
         return image
@@ -96,4 +96,7 @@ def create_characters():
     for key in GUEST_POOL:
         path = f'assets/images/{key}.png'
         characters[key] = Character('Посетитель', path, f'assets/images/{key}_chibi.png')
+    for key, character in characters.items():
+        if key not in ('red_girl', 'blue_girl', 'hawaii_guy'):
+            character.key = key
     return characters

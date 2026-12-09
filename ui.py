@@ -177,41 +177,6 @@ class DialogueBox:
         if not self.visible:
             return
 
-        # Сначала рисуем взрослую модельку слева (поверх фона, под диалогом)
-        if self.character:
-            self.character.draw_full_left(surface, max_height=420)
-
-        # Фон диалога
-        pygame.draw.rect(surface, COLORS['red_dark'], self.rect)
-        pygame.draw.rect(surface, COLORS['gold'], self.rect, width=3)
-
-        for corner in [self.rect.topleft, self.rect.topright,
-                       self.rect.bottomleft, self.rect.bottomright]:
-            pygame.draw.circle(surface, COLORS['gold_light'], corner, 6)
-
-        # Табличка с именем
-        name_box = pygame.Rect(self.rect.x + 20, self.rect.y - 25, 300, 30)
-        pygame.draw.rect(surface, COLORS['panel_bg'], name_box)
-        pygame.draw.rect(surface, COLORS['gold'], name_box, width=2)
-        name_surf = self.font_name.render(self.name, True, COLORS['gold_light'])
-        surface.blit(name_surf, (name_box.x + 15, name_box.y + 3))
-
-        # Текст
-        words = self.text.split(' ')
-        lines = []
-        current_line = ''
-        for word in words:
-            test = current_line + word + ' '
-            if self.font_text.size(test)[0] < self.width - 60:
-                current_line = test
-            else:
-                lines.append(current_line)
-                current_line = word + ' '
-        if current_line:
-            lines.append(current_line)
-
-        y = self.rect.y + 40
-        for line in lines:
-            txt = self.font_text.render(line.strip(), True, (255, 255, 255))
-            surface.blit(txt, (self.rect.x + 30, y))
-            y += 35
+        from novel_ui import draw_novel
+        key = getattr(self.character, 'key', '')
+        draw_novel(surface, {key: self.character}, key, self.name, self.text)

@@ -48,11 +48,15 @@ class CastPanel:
 
     @property
     def pages(self):
-        return (len(GALLERY_CAST) + 2) // 3
+        return max(1, (len(self.known_keys) + 2) // 3)
+
+    @property
+    def known_keys(self):
+        return tuple(k for k in GALLERY_CAST if k in self.scene.game.story.met)
 
     @property
     def visible_keys(self):
-        return GALLERY_CAST[self.page * 3:self.page * 3 + 3]
+        return self.known_keys[self.page * 3:self.page * 3 + 3]
 
     def turn(self, delta):
         self.page = max(0, min(self.pages - 1, self.page + delta))
@@ -102,7 +106,7 @@ class CastPanel:
             character = self.scene.characters[key]
             name = self.font.render(character.name, True, COLORS['gold_light'])
             surface.blit(name, name.get_rect(center=(card.centerx, 145)))
-            role = ROLES.get(key, ('', '', None))[0]
+            role = {'morris': 'Шеф-повар', 'olli': 'Старший официант', 'atsuko': 'Бар', 'konrard': 'Охрана', 'faas': 'Бухгалтерия', 'bri': 'Руководство', 'reyn': 'Руководство'}.get(key, 'Сотрудник')
             role_label = self.small.render(role, True, COLORS['cream'])
             surface.blit(role_label, role_label.get_rect(center=(card.centerx, 177)))
             for image, box in [(character.full, pygame.Rect(x + 110, 200, 225, 310)),
@@ -111,7 +115,7 @@ class CastPanel:
                     sprite, target = fit_sprite(image, box)
                     if sprite:
                         surface.blit(sprite, target)
-        notice = self.notice or 'Семь грехов — авторская символика. Помощь коллеги: один раз за смену, после знакомства.'
+        notice = self.notice or 'Здесь остаются те, с кем я уже познакомилась.'
         text = self.small.render(notice, True, COLORS['gold_light'])
         surface.blit(text, text.get_rect(center=(640, 685)))
         for button in self.buttons:

@@ -26,6 +26,7 @@ GUEST_TALKS = {
 
 @dataclass
 class StoryState:
+    met: set = field(default_factory=lambda: {'heroine', 'olli'})
     trust: dict = field(default_factory=dict)
     suspicion: int = 0
     clues: list = field(default_factory=list)
@@ -57,6 +58,9 @@ class StoryState:
         if event_id in self.seen:
             return False
         self.seen.add(event_id)
+        learned = LEARNED_FACTS.get(event_id)
+        if learned and learned not in self.clues:
+            self.clues.append(learned)
         for name, amount in option['trust'].items():
             self.trust[name] = max(0, min(10, self.trust.get(name, 0) + amount))
         self.suspicion = max(0, min(10, self.suspicion + option['suspicion']))
@@ -152,3 +156,18 @@ for _key, _name, _text in [
     CHARACTER_TALKS[_key] = dict(speaker=_name, text=_text,
         choices=[choice('Уточнить рабочий вопрос', 'Ты получаешь короткий ответ и возвращаешься в зал.', {_name: 1}),
                  choice('Не отвлекать без необходимости', 'Для разговора будет другое время.')])
+
+
+# These lines enter the notebook only after the corresponding conversation.
+LEARNED_FACTS = {
+    'contract': 'Фаас принял меня на работу. Договор — девять страниц.',
+    'first_shift': 'Из зала можно выйти на террасу, к кухне ведёт коридор. За баром работает Ацуко.',
+    'bar_intro': 'За баром работает Ацуко. Напитки нужно забирать со стороны раздачи и называть номер стола.',
+    'training': 'Полли показала, как вести блокнот заказов. Номер стола нужно записывать сразу.',
+    'ticket': 'Моррис просит указывать номер стола на каждом заказе.',
+    'confidentiality': 'Полли сказала, что за нового работника отвечает тот, кто за него поручился.',
+    'flyers': 'Бри и Рейн разрешили повесить объявления о Марте на фасаде.',
+}
+
+from dialogue_optional import revise_optional
+revise_optional(CHARACTER_TALKS)

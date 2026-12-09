@@ -57,6 +57,8 @@ class IntegrationTests(unittest.TestCase):
         scene.draw(pygame.display.get_surface())
         scene.update(90000)
         self.assertEqual(scene.day.elapsed, 0)
+        while not scene.story_panel.last_text_page:
+            scene.story_panel.advance()
         scene.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_1))
         self.assertIn('read_contract', self.game.story.flags)
         self.assertIn('contract', self.game.story.seen)
@@ -115,6 +117,7 @@ class IntegrationTests(unittest.TestCase):
         import pygame
         from cast_ui import NEW_CAST
         scene = self.scene
+        self.game.story.met.update(NEW_CAST)
         scene._open_cast()
         panel = scene.cast_panel
         scene.draw(pygame.display.get_surface())
@@ -172,6 +175,8 @@ class IntegrationTests(unittest.TestCase):
                 self.game.story = StoryState()
                 panel = StoryPanel(self.scene, event)
                 panel.draw(pygame.display.get_surface())
+                while not panel.last_text_page:
+                    panel.advance()
                 panel.select(option)
                 panel.draw(pygame.display.get_surface())
                 self.assertIn(event['id'], self.game.story.seen)

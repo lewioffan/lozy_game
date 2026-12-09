@@ -37,7 +37,8 @@ def visitor_token(coat, hair, skin, variant):
 
 if __name__ == '__main__':
     pygame.init()
-    root = Path(__file__).resolve().parents[1] / 'assets/images'
+    root = Path(__file__).resolve().parents[1] / 'build/visitor-fallback'
+    root.mkdir(parents=True, exist_ok=True)
     for i, (key, coat, hair, skin) in enumerate([
         ('trade', (100,151,139), (87,62,51), (225,184,153)),
         ('night', (128,112,167), (40,37,58), (226,196,179)),

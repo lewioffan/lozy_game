@@ -18,17 +18,13 @@ from story_ui import StoryPanel, wrap
 VISITOR_NAMES = ['Луиза Эрве', 'Марк Вандер', 'Софи Лоран',
                  'Анри Дюваль', 'Клэр Монро', 'Жан Пьер', 'Эмили Роуз']
 
-MAX_VISITORS = 5
+MAX_VISITORS = 4
 SPAWN_MIN_INTERVAL = 8000
 SPAWN_MAX_INTERVAL = 18000
 
 CHAIRS = [
-    (210, 340), (210, 430), (210, 520),
-    (360, 340), (360, 430), (360, 520),
-    (580, 340), (580, 430), (580, 520),
-    (720, 340), (720, 430), (720, 520),
-    (400, 340), (400, 430), (400, 520),
-    (800, 340), (800, 430), (800, 520),
+    (420, 340), (780, 340), (420, 510), (780, 510),
+    (450, 370), (850, 470),
 ]
 
 CHAR_SCALE = 0.1
@@ -40,6 +36,7 @@ class GameScene:
         self.story_panel = None
         self.cast_panel = None
         self.available_event = None
+        self.story_cooldown_ms = 0
         self.location = 'hall'
         self.help_used = False
         self.force_end = False
@@ -123,7 +120,9 @@ class GameScene:
 
     def open_available_story(self):
         event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
-        if event:
+        if (event and self.story_cooldown_ms <= 0
+                and (not event.get('room') or event['room'] == self.location)
+                and self.player.holding_order is None and self.pending_action is None):
             self.story_panel = StoryPanel(self, event)
             self.available_event = None
             return True
@@ -185,6 +184,7 @@ class GameScene:
                 and self.day.served >= self.chapter['target'])
 
     def _after_story(self, event):
+        self.story_cooldown_ms = 2500
         if event and event.get('finish') and event['id'] in self.game.story.seen:
             self.force_end = True
 
@@ -285,12 +285,6 @@ class GameScene:
         if self.cast_panel:
             self.cast_panel.handle_event(event)
             return
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-            self.open_available_story()
-            return
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.available_event and pygame.Rect(770, 78, 255, 34).collidepoint(event.pos):
-            self.open_available_story()
-            return
         if event.type == pygame.KEYDOWN and event.key == pygame.K_c:
             self._open_cast()
             return
@@ -375,9 +369,9 @@ class GameScene:
                 self.pending_action = 'visitor'
                 self.pending_visitor = v
                 if self.player.holding_order and self.player.holding_order.visitor is v:
-                    self.hint_text = f'Несу заказ для {v.name}...'
+                    self.hint_text = f'Несу заказ к столику №{v.chair_index + 1}...'
                 else:
-                    self.hint_text = f'Иду к {v.name}...'
+                    self.hint_text = f'Иду к столику №{v.chair_index + 1}...'
                 return
 
         if 280 <= my <= 630:
@@ -454,7 +448,7 @@ class GameScene:
             return
 
         if self.guest_serial == 0:
-            free = [i for i in free if i < 12]
+            free = [i for i in free if i < 4]
         idx = random.choice(free)
         name = random.choice(VISITOR_NAMES)
         character_key = self._get_next_guest_key()
@@ -474,10 +468,13 @@ class GameScene:
             return
         event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
         self.available_event = event
-        if event and event['id'] == 'contract':
-            self.open_available_story()
+        self.story_cooldown_ms = max(0, self.story_cooldown_ms - dt)
+        if self.open_available_story():
             return
+        if event and event.get('room') and event['room'] != self.location:
+            self.hint_text = 'Когда освободишься, загляни: ' + NAMES[event['room']].lower() + '.'
         if self.chapter.get('mode') == 'search':
+            self.day.update(dt)
             if self.game.story.chapter_complete(self.day.number):
                 self._finish_shift()
             return
@@ -517,7 +514,7 @@ class GameScene:
                     dialogue_text += f' Место №{v.chair_index + 1}.'
                     guest_char = self.characters.get(v.character_key)
                     self.hint_text = f'{v.name}: ' + dialogue_text
-                    self.hint_text = f'{v.name}: заказ на кухне. Повторный клик — поговорить.'
+                    self.hint_text = f'Стол №{v.chair_index + 1}: заказ на кухне.'
                     break
 
         self.kitchen.update(dt)
@@ -557,8 +554,9 @@ class GameScene:
         draw_room(surface, self.location, CHAIRS)
         for key, x, y in staff(self.location, self.staff_keys):
             self.characters[key].draw_chibi_centered(surface, x, y, CHAR_SCALE)
-            label = self.font_small.render(self.characters[key].name + ' · E / клик', True, COLORS['cream'])
-            surface.blit(label, label.get_rect(center=(x, y - 57)))
+            if key in self.game.story.met:
+                label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
+                surface.blit(label, label.get_rect(center=(x, y - 57)))
 
         # Посетители
         for v in self.visitors:
@@ -632,11 +630,6 @@ class GameScene:
         surface.blit(self.font_small.render(objective, True, COLORS['cream']), (20, 109))
         self.finish_button.text = 'СДАТЬ СМЕНУ' if self.ready_to_finish else 'ЗАДАНИЯ НЕ ЗАВЕРШЕНЫ'
         self.finish_button.draw(surface)
-        if self.available_event:
-            rect = pygame.Rect(770, 78, 255, 34)
-            pygame.draw.rect(surface, (90, 70, 45), rect, border_radius=6)
-            label = self.font_small.render('СЮЖЕТ · R / клик', True, COLORS['gold_light'])
-            surface.blit(label, label.get_rect(center=rect.center))
 
         hint = self.font.render(self.hint_text, True, COLORS['gold_light'])
         hint_bg = pygame.Surface((hint.get_width() + 20, 30), pygame.SRCALPHA)
@@ -748,7 +741,7 @@ class OrdersPanel:
 
                 text_x = card_x + 80
 
-                name_text = self.font_small.render(v.name, True, COLORS['cream'])
+                name_text = self.font_small.render(f'Стол №{v.chair_index + 1}', True, COLORS['cream'])
                 surface.blit(name_text, (text_x, card_y + 12))
 
                 if v.order:
@@ -780,7 +773,7 @@ class KitchenPanel:
         self.kitchen, self.character = kitchen, character
         self.rect = pygame.Rect(35, 100, 660, 560)
         self.card_rects, self.priority_rects = [], []
-        self.talk_button = Button(760, 580, 360, 45, 'ПОГОВОРИТЬ С МОРРИСОМ',
+        self.talk_button = Button(760, 580, 360, 45, 'ПОЗВАТЬ ПОВАРА',
                                   font_small, callback=talk_callback)
 
     def get_clicked_order(self, pos):
@@ -798,7 +791,7 @@ class KitchenPanel:
             image, rect = fit_sprite(self.character.full, pygame.Rect(770, 175, 350, 375))
             if image:
                 surface.blit(image, rect)
-        label = self.font.render('Моррис · 2 места на кухне', True, COLORS['gold_light'])
+        label = self.font.render('Раздача · 2 места на кухне', True, COLORS['gold_light'])
         surface.blit(label, label.get_rect(center=(960, 145)))
         self.talk_button.draw(surface)
         pygame.draw.rect(surface, COLORS['panel_bg'], self.rect, border_radius=10)
@@ -815,7 +808,7 @@ class KitchenPanel:
             color = (90, 190, 110) if order.status == OrderStatus.READY else COLORS['gold']
             pygame.draw.rect(surface, (40, 30, 60), card, border_radius=8)
             pygame.draw.rect(surface, color, card, 1, border_radius=8)
-            text = f'№{order.visitor.chair_index + 1} · {order.visitor.name} · {order.cost} монет'
+            text = f'Стол №{order.visitor.chair_index + 1} · {order.cost} монет'
             surface.blit(self.font_small.render(text, True, COLORS['gold_light']), (card.x + 12, card.y + 5))
             names = ' + '.join(d.name for d in order.dishes)
             for row, line in enumerate(wrap(names, self.font_small, 590)[:2]):

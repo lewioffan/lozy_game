@@ -14,7 +14,7 @@ DOORS = {
 
 
 def guest_room(visitor):
-    return 'terrace' if visitor.chair_index >= 12 else 'hall'
+    return 'terrace' if visitor.chair_index >= 4 else 'hall'
 
 
 def staff(room, keys):
@@ -24,8 +24,8 @@ def staff(room, keys):
 
 
 def tables(room, chairs):
-    indices = range(12) if room == 'hall' else range(12, 18) if room == 'terrace' else []
-    return [(i, pygame.Rect(chairs[i][0] - 42, chairs[i][1] + 12, 84, 40)) for i in indices]
+    indices = range(4) if room == 'hall' else range(4, 6) if room == 'terrace' else []
+    return [(i, pygame.Rect(chairs[i][0] - 64, chairs[i][1] + 12, 128, 62)) for i in indices]
 
 
 def draw_room(surface, room, chairs):

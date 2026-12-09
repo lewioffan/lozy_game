@@ -46,15 +46,17 @@ class ExplorationTests(unittest.TestCase):
         self.scene.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_e))
         self.assertEqual(visitor.state, 'thinking')
 
-    def test_story_waits_for_explicit_input(self):
+    def test_story_waits_for_room_then_opens_automatically(self):
         scene = self.scene
         scene.game.story.seen.add('contract')
         scene.day.elapsed = 6000
         scene.update(0)
         self.assertIsNone(scene.story_panel)
-        self.assertIsNotNone(scene.available_event)
         scene.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_r))
-        self.assertIsNotNone(scene.story_panel)
+        self.assertIsNone(scene.story_panel)
+        scene.change_location('corridor')
+        scene.update(0)
+        self.assertEqual(scene.story_panel.event['id'], 'first_shift')
 
     def test_movement_normalized_and_furniture_blocks(self):
         a, b = Player(500,500), Player(500,500)
@@ -66,12 +68,23 @@ class ExplorationTests(unittest.TestCase):
         move_player(c, 1, 0, 100, [pygame.Rect(520,500,50,60)])
         self.assertEqual(c.x, 500)
 
-    def test_prologue_has_no_choices_and_enters_game(self):
+    def test_prologue_conversation_choices_and_entry(self):
         game = SimpleNamespace(change_scene=lambda name: setattr(self, 'entered', name))
         intro = Prologue(game)
         intro.handle_event(pygame.event.Event(pygame.MOUSEMOTION, pos=(100,100)))
         self.assertEqual(intro.page,0)
-        for _ in intro.pages:
+        choices = 0
+        for _ in range(100):
             intro.draw(pygame.display.get_surface())
-            intro.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+            if intro.buttons:
+                old_page = intro.page
+                intro.advance()
+                self.assertEqual(intro.page, old_page)
+                intro.buttons[0].callback()
+                choices += 1
+            else:
+                intro.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+            if hasattr(self, 'entered'):
+                break
+        self.assertEqual(choices, 2)
         self.assertEqual(self.entered, 'game')

@@ -21,7 +21,7 @@ def write_checkpoint(state, next_day, stats=None, complete=False, path=None):
     use_browser = IS_BROWSER and path is None
     path = Path(path) if path is not None else SAVE_PATH
     data = dict(version=1, next_day=next_day, complete=complete, stats=stats or {},
-                story=dict(trust=state.trust, suspicion=state.suspicion,
+                story=dict(met=sorted(state.met), trust=state.trust, suspicion=state.suspicion,
                            clues=state.clues, seen=sorted(state.seen), history=state.history,
                            flags=sorted(state.flags), completed_days=sorted(state.completed_days),
                            total_earned=state.total_earned))
@@ -46,6 +46,9 @@ def read_checkpoint(path=None):
         if data['version'] != 1 or type(data['next_day']) is not int or not 1 <= data['next_day'] <= 10:
             return None
         raw = data['story']
+        met = raw.get('met', ['heroine', 'olli'])
+        if not isinstance(met, list) or not all(isinstance(k, str) for k in met):
+            return None
         trust = raw['trust']
         if not isinstance(trust, dict) or any(not isinstance(k, str) or type(v) is not int or not 0 <= v <= 10 for k, v in trust.items()):
             return None
@@ -62,9 +65,17 @@ def read_checkpoint(path=None):
             return None
         if any(type(v) is not int or v < 0 for v in data.get('stats', {}).values()):
             return None
-        state = StoryState(trust=dict(trust), suspicion=raw['suspicion'], clues=raw['clues'],
+        state = StoryState(met=set(met), trust=dict(trust), suspicion=raw['suspicion'], clues=raw['clues'],
                            seen=set(raw['seen']), history=raw['history'], flags=set(raw['flags']),
                            completed_days=set(raw['completed_days']), total_earned=raw['total_earned'])
+        if 'met' not in raw:
+            from campaign import CAMPAIGN_EVENTS
+            for event in CAMPAIGN_EVENTS:
+                if event['id'] in state.seen:
+                    state.met.update(event.get('portraits', [event.get('portrait', '')]))
+            for key in ('phil','ruby','dori','julie','polly','iva','olli','morris','liam','atsuko','konrard','bri','reyn','faas'):
+                if any(entry.startswith(f'character_{key}_') or entry.startswith(f'{key}_kitchen_') for entry in state.seen):
+                    state.met.add(key)
         return state, data
     except (OSError, ValueError, KeyError, TypeError):
         return None

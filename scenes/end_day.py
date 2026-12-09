@@ -115,10 +115,6 @@ class EndDayScene:
             end_text = self.font_small.render('Конец первой арки. Поиски Марты продолжаются.', True, COLORS['gold_light'])
             surface.blit(end_text, end_text.get_rect(centerx=panel.centerx, y=panel.y + panel_h - 25))
 
-        route = self.game.story.direction
-        label = self.font_small.render(route, True, COLORS['gold_light'])
-        surface.blit(label, label.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 20)))
-
         saved = getattr(self.game, 'save_notice', '') or (
             'Автосохранение: первая арка завершена.' if self.day_number >= 10
             else 'Автосохранение: продолжение с начала следующей главы.')

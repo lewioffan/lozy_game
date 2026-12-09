@@ -40,14 +40,17 @@ class CampaignTests(unittest.TestCase):
                 scene.day.elapsed = scene.day.duration
                 scene.day.served = chapter['target']
                 for _ in range(60):
-                    scene.update(0)
-                    if scene.available_event:
-                        scene.open_available_story()
+                    upcoming = state.due(day, scene.day.elapsed, scene.day.served)
+                    if upcoming and upcoming.get('room'):
+                        scene.location = upcoming['room']
+                    scene.update(3000)
                     if scene.story_panel:
                         scene.draw(pygame.display.get_surface())
                         panel = scene.story_panel
                         event = panel.event
                         self.assertTrue(all(key in state.seen for key in event.get('after', [])))
+                        while not panel.last_text_page:
+                            panel.advance()
                         panel.select(event['choices'][branch])
                         panel.draw(pygame.display.get_surface())
                         panel.close()
@@ -71,6 +74,8 @@ class CampaignTests(unittest.TestCase):
         for _ in range(300):
             if scene.story_panel:
                 panel = scene.story_panel
+                while not panel.last_text_page:
+                    panel.advance()
                 panel.select(panel.event['choices'][0])
                 panel.close()
             elif scene.dialogue.visible:
@@ -95,9 +100,10 @@ class CampaignTests(unittest.TestCase):
                                                pos=scene.finish_button.rect.center)
                     scene.handle_event(event)
                     break
+            upcoming = game.story.due(1, scene.day.elapsed, scene.day.served)
+            if upcoming and upcoming.get('room') and scene.player.holding_order is None:
+                scene.location = upcoming['room']
             scene.update(1000)
-            if scene.available_event:
-                scene.open_available_story()
         self.assertEqual(ended, [1])
         self.assertGreaterEqual(scene.day.served, 2)
         self.assertGreater(scene.day.earned, 0)
@@ -115,6 +121,7 @@ class CampaignTests(unittest.TestCase):
         from story import character_conversation
         game = SimpleNamespace(story=StoryState())
         scene = GameScene(game)
+        game.story.met.update(GALLERY_CAST)
         scene._open_cast()
         panel = scene.cast_panel
         seen = []
@@ -166,6 +173,8 @@ class CampaignTests(unittest.TestCase):
         event = next(e for e in EVENTS if e['id'] == 'missing_marta')
         panel = StoryPanel(scene, event)
         scene.story_panel = panel
+        while not panel.last_text_page:
+            panel.advance()
         panel.select(event['choices'][0])
         scene.update(300000)
         self.assertFalse(scene.force_end)

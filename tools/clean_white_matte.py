@@ -18,7 +18,7 @@ def clean(image, chibi=False):
     for point in [(0, 0), (w-1, 0), (0, h-1), (w-1, h-1)]:
         if white.get_at(point):
             remove.draw(white.connected_component(point), (0, 0))
-    mask_image = remove.to_surface(setcolor=(255,255,255,0), unsetcolor=(255,255,255,255))
+    mask_image = remove.to_surface(surface=pygame.Surface(image.get_size(), pygame.SRCALPHA), setcolor=(255,255,255,0), unsetcolor=(255,255,255,255))
     image.blit(mask_image, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
     bounds = image.get_bounding_rect(min_alpha=20)
     cutoff = bounds.y + int(bounds.height * (.46 if chibi else .18))
@@ -28,7 +28,7 @@ def clean(image, chibi=False):
         rect = component.get_bounding_rects()[0]
         if rect.bottom <= cutoff and not rect.colliderect(face):
             remove.draw(component, (0,0))
-    image.blit(remove.to_surface(setcolor=(255,255,255,0), unsetcolor=(255,255,255,255)),
+    image.blit(remove.to_surface(surface=pygame.Surface(image.get_size(), pygame.SRCALPHA), setcolor=(255,255,255,0), unsetcolor=(255,255,255,255)),
                (0,0), special_flags=pygame.BLEND_RGBA_MULT)
     return image
 
