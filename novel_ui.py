@@ -48,10 +48,10 @@ class ChoiceButton(Button):
             y += font.get_height() + 3
 
 
-def draw_portrait(surface, character):
+def draw_portrait(surface, character, expression='neutral'):
     if character is None or character.full is None:
         return
-    image = character.full
+    image = character.portrait_for(expression)
     bounds = image.get_bounding_rect(min_alpha=10)
     if not bounds.width or not bounds.height:
         return
@@ -63,14 +63,14 @@ def draw_portrait(surface, character):
     surface.blit(sprite, sprite.get_rect(midbottom=(290, 605)))
 
 
-def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location=''):
+def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location='', expression='neutral'):
     font = get_dialogue_font(portrait)
     pages = text_pages(text, font)
     page = min(page, len(pages)-1)
     veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
     veil.fill((9, 10, 20, 125))
     surface.blit(veil, (0,0))
-    draw_portrait(surface, characters.get(portrait))
+    draw_portrait(surface, characters.get(portrait), expression)
     # Box drawn after the portrait intentionally covers its lower edge.
     panel = pygame.Surface(DIALOGUE_RECT.size, pygame.SRCALPHA)
     panel.fill((22, 20, 35, 240))

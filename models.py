@@ -80,6 +80,7 @@ class Visitor:
         self.max_patience_ms = patience
         self.order = None
         self.state = 'entering'
+        self.facing = 'left'
         self.x = 1250
         self.y = 650
         self.target_x = 0
@@ -96,13 +97,15 @@ class Visitor:
             dx = self.target_x - self.x
             dy = self.target_y - self.y
             if abs(dx) < 3 and abs(dy) < 3:
+                self.x, self.y = cx, cy
+                self.facing = 'right' if cx < 640 else 'left'
                 self.state = 'sitting'
             else:
                 self.x += dx * speed
                 self.y += dy * speed
 
         elif self.state == 'sitting':
-            pass
+            self.facing = 'right' if self.x < 640 else 'left'
 
         elif self.state == 'thinking':
             self.think_timer += dt
@@ -125,6 +128,7 @@ class Visitor:
                 self.state = 'leaving'
 
         elif self.state == 'leaving':
+            self.facing = 'right'
             dx = 1280 - self.x
             dy = 700 - self.y
             self.x += dx * 0.1

@@ -2,7 +2,8 @@ import pygame
 from fonts import get_font
 import random
 import math
-from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player
+from room_art import draw_table, draw_foreground
+from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
 from characters import create_characters, GUEST_POOL
@@ -107,6 +108,7 @@ class GameScene:
                 visitor = self.visitors[0]
                 visitor.x, visitor.y = CHAIRS[visitor.chair_index]
                 visitor.state = 'sitting'
+                visitor.facing = 'right' if visitor.x < 640 else 'left'
 
     def change_location(self, destination):
         if destination not in [key for key, _ in DOORS[self.location]]:
@@ -481,7 +483,7 @@ class GameScene:
         keys = pygame.key.get_pressed()
         dx = int(keys[pygame.K_d] or keys[pygame.K_RIGHT]) - int(keys[pygame.K_a] or keys[pygame.K_LEFT])
         dy = int(keys[pygame.K_s] or keys[pygame.K_DOWN]) - int(keys[pygame.K_w] or keys[pygame.K_UP])
-        obstacles = [rect for _, rect in tables(self.location, CHAIRS)]
+        obstacles = [rect for _, rect in tables(self.location, CHAIRS)] + furniture(self.location)
         if move_player(self.player, dx, dy, dt, obstacles):
             self.pending_action = self.pending_visitor = None
         else:
@@ -558,6 +560,8 @@ class GameScene:
                 label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
                 surface.blit(label, label.get_rect(center=(x, y - 57)))
 
+        draw_foreground(surface, self.location)
+
         # Посетители
         for v in self.visitors:
             if guest_room(v) != self.location or v.state == 'gone':
@@ -566,10 +570,11 @@ class GameScene:
             guest_char = self.characters.get(v.character_key)
             if guest_char is None:
                 guest_char = self.characters[self.guest_pool[0]]
-            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE)
+            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing)
 
             if v.state in ('sitting', 'thinking', 'waiting', 'eating'):
-                pygame.draw.rect(surface, (110, 76, 87), (int(v.x) - 22, int(v.y) + 22, 44, 9), border_radius=4)
+                rect = next(rect for idx, rect in tables(self.location, CHAIRS) if idx == v.chair_index)
+                draw_table(surface, rect, v.chair_index + 1)
 
             # Полоска терпения — только когда ждёт заказ
             if v.state == 'waiting' and GAME_SETTINGS['patience_enabled']:

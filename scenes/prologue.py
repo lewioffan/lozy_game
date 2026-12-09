@@ -90,4 +90,5 @@ class Prologue:
             surface.blit(self.bg,(0,0))
             location = 'Вечер · у «Лоз»'
         speaker,portrait,_,_ = self.pages[self.page]
-        draw_novel(surface,self.characters,portrait,speaker,self.text,self.text_page,self.buttons,location)
+        draw_novel(surface,self.characters,portrait,speaker,self.text,self.text_page,self.buttons,location,
+                   expression=['worried','worried','worried','warm','relief','warm'][self.page])

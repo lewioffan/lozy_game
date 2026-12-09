@@ -1,5 +1,6 @@
 import pygame
 from config import ASSETS, SCREEN_HEIGHT
+from expressions import PORTRAITS, NATIVE_FACING
 
 
 class Character:
@@ -7,6 +8,9 @@ class Character:
         self.name = name
         self.full = self._load(full_path)
         self.chibi = self._load(chibi_path)
+        self.expressions = {'neutral': self.full}
+        self.native_facing = 'right'
+        self._world_frames = {}
 
     def _load(self, path):
         try:
@@ -38,21 +42,29 @@ class Character:
         image.blit(alpha, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
         return image
 
-    def draw_chibi_centered(self, surface, center_x, center_y, scale):
+    def portrait_for(self, expression='neutral'):
+        return self.expressions.get(expression) or self.full
+
+    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None):
         """Рисует чиби с центром в точке (center_x, center_y)."""
         if self.chibi is None:
             pygame.draw.rect(surface, (100, 100, 200),
                              (center_x - 15, center_y - 20, 30, 40))
             return
-        bounds = self.chibi.get_bounding_rect(min_alpha=10)
-        if not bounds.width or not bounds.height:
-            return
-        sprite = self.chibi.subsurface(bounds)
-        # A fixed world height, independent of PNG canvas size or portrait scale.
-        height = 82
-        width = max(1, round(sprite.get_width() * height / sprite.get_height()))
-        scaled = pygame.transform.scale(sprite, (width, height))
-        surface.blit(scaled, (center_x - width // 2, center_y - height // 2))
+        facing = facing or self.native_facing
+        if facing not in self._world_frames:
+            bounds = self.chibi.get_bounding_rect(min_alpha=10)
+            if not bounds.width or not bounds.height:
+                return
+            sprite = self.chibi.subsurface(bounds)
+            height = 82
+            width = max(1, round(sprite.get_width() * height / sprite.get_height()))
+            scaled = pygame.transform.scale(sprite, (width, height))
+            if facing != self.native_facing:
+                scaled = pygame.transform.flip(scaled, True, False)
+            self._world_frames[facing] = scaled
+        sprite = self._world_frames[facing]
+        surface.blit(sprite, (center_x - sprite.get_width() // 2, center_y - sprite.get_height() // 2))
 
     def draw_full_left(self, surface, max_height=420):
         """Рисует взрослую модельку слева в диалоге (ноги внизу экрана)."""
@@ -85,7 +97,7 @@ CAST_ASSETS = {
     'atsuko': ('Ацуко', 'atsuko_full', 'atsuko_chibi'),
     'konrard': ('Конрард', 'konrard_full', 'konrard_chibi'),
 }
-GUEST_POOL = ['visitor_trade', 'visitor_night', 'visitor_island']
+GUEST_POOL = ['visitor_trade', 'visitor_night', 'visitor_island', 'visitor_artist', 'visitor_student']
 
 
 def create_characters():
@@ -99,4 +111,9 @@ def create_characters():
     for key, character in characters.items():
         if key not in ('red_girl', 'blue_girl', 'hawaii_guy'):
             character.key = key
+            character.native_facing = NATIVE_FACING.get(key, 'right')
+            for expression, filename in PORTRAITS.get(key, {}).items():
+                image = character._load(f'assets/images/{filename}')
+                if image is not None:
+                    character.expressions[expression] = image
     return characters

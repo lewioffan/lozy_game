@@ -3,6 +3,7 @@ import pygame
 from fonts import get_font, get_dialogue_font
 from config import COLORS
 from ui import Button
+from expressions import expression_for
 from novel_ui import wrap, text_pages, draw_novel, ChoiceButton, CHOICE_RECTS, DIALOGUE_RECT
 
 
@@ -18,6 +19,7 @@ class StoryPanel:
         self.title_font = get_font('ui', 27, True)
         self.buttons, self.page, self.text_page = [], 0, 0
         self.reply = None
+        self.reply_index = None
         self.pages = []
         if event:
             keys = event.get('portraits', [event.get('portrait', '')])
@@ -67,6 +69,7 @@ class StoryPanel:
             if visitor:
                 visitor.patience = min(100, visitor.patience + option['patience'])
                 visitor.chatted = True
+        self.reply_index = self.event['choices'].index(option)
         self.reply, self.text_page = option['reply'], 0
         self._build_choices()
 
@@ -102,7 +105,8 @@ class StoryPanel:
     def draw(self, surface):
         if self.event:
             draw_novel(surface, self.scene.characters, self.event.get('portrait',''),
-                       self.event['speaker'], self.current_text, self.text_page, self.buttons)
+                       self.event['speaker'], self.current_text, self.text_page, self.buttons,
+                       expression=expression_for(self.event, self.reply_index))
             return
         veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
         veil.fill((8,12,22,235))

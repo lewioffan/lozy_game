@@ -33,7 +33,7 @@ class StoryTests(unittest.TestCase):
         self.assertEqual(len({e['id'] for e in EVENTS}), len(EVENTS))
         for event in EVENTS:
             self.assertEqual(len(event['choices']), 2)
-        self.assertEqual(set(GUEST_TALKS), {'visitor_trade', 'visitor_night', 'visitor_island'})
+        self.assertEqual(set(GUEST_TALKS), {'visitor_trade', 'visitor_night', 'visitor_island', 'visitor_artist', 'visitor_student'})
 
 
 class IntegrationTests(unittest.TestCase):
