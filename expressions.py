@@ -4,9 +4,22 @@ PORTRAITS = {
     'olli': {'warm': 'olli_warm.png', 'serious': 'olli_serious.png'},
     'morris': {'concerned': 'morris_concerned.png'},
     'atsuko': {'amused': 'atsuko_amused.png'},
+    'bri': {'warm': 'bri_warm.png'},
+    'reyn': {'stern': 'reyn_stern.png'},
+    'liam': {'wary': 'liam_wary.png'},
+    'faas': {'amused': 'faas_amused.png'},
 }
 # opening expression, reactions for choice 1 and choice 2
 SCENE_EXPRESSIONS = {
+    'contract': ('neutral', ('amused', 'neutral')),
+    'fireplace': ('neutral', ('warm', 'neutral')),
+    'fringe': ('amused', ('neutral', 'amused')),
+    'liam_contacts': ('wary', ('neutral', 'neutral')),
+    'spoons': ('stern', ('stern', 'neutral')),
+    'duck': ('neutral', ('warm', 'neutral')),
+    'knife': ('stern', ('stern', 'stern')),
+    'flyers': ('warm', ('warm', 'warm')),
+    'own_records': ('wary', ('neutral', 'wary')),
     'first_shift': ('warm', ('warm', 'warm')),
     'bar_intro': ('neutral', ('amused', 'neutral')),
     'ticket': ('concerned', ('neutral', 'neutral')),
@@ -35,6 +48,14 @@ def expression_for(event, reply_index=None):
         opening, replies = 'amused', ('amused', 'neutral')
     elif event['id'].startswith('morris_kitchen_'):
         opening, replies = 'neutral', ('concerned', 'neutral')
+    elif event['id'].startswith('character_bri_'):
+        opening, replies = 'warm', ('warm', 'neutral')
+    elif event['id'].startswith('character_reyn_'):
+        opening, replies = 'stern', ('neutral', 'neutral')
+    elif event['id'].startswith('character_liam_'):
+        opening, replies = 'wary', ('neutral', 'wary')
+    elif event['id'].startswith('character_faas_'):
+        opening, replies = 'amused', ('neutral', 'amused')
     return replies[reply_index] if reply_index is not None and 0 <= reply_index < len(replies) else opening
 
 

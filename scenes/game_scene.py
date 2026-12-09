@@ -3,6 +3,7 @@ from fonts import get_font
 import random
 import math
 from room_art import draw_table, draw_foreground
+from exploration import available_places, place_event, draw_place_hints
 from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
@@ -142,6 +143,8 @@ class GameScene:
         for visitor in self.visitors:
             if guest_room(visitor) == self.location and visitor.state not in ('entering', 'leaving', 'gone'):
                 targets.append((pygame.Vector2(visitor.x, visitor.y), lambda v=visitor: self._interact_visitor(v)))
+        for place in available_places(self.location):
+            targets.append((pygame.Vector2(place.point), lambda p=place: self.inspect_place(p)))
         origin = pygame.Vector2(self.player.x, self.player.y)
         if targets:
             point, callback = min(targets, key=lambda pair: origin.distance_to(pair[0]))
@@ -149,6 +152,21 @@ class GameScene:
                 callback()
                 return
         self.hint_text = 'Подойди ближе к гостю, двери, сотруднику или раздаче и нажми E.'
+
+    def inspect_place(self, place):
+        if place.room != self.location:
+            return False
+        if self.player.holding_order is not None:
+            self.hint_text = 'Сначала отнесу заказ. Потом посмотрю.'
+            return False
+        self.pending_action = self.pending_visitor = None
+        self.player.move_to(self.player.x, self.player.y)
+        event = place_event(place)
+        if event['id'] in self.game.story.seen:
+            self.dialogue.show('Делоне', place.note, self.characters['heroine'])
+        else:
+            self.story_panel = StoryPanel(self, event)
+        return True
 
     def _interact_visitor(self, visitor):
         self.pending_action, self.pending_visitor = 'visitor', visitor
@@ -349,6 +367,10 @@ class GameScene:
             return
 
         mx, my = event.pos
+        for place in available_places(self.location):
+            if pygame.Rect(place.bounds).collidepoint(event.pos):
+                self.inspect_place(place)
+                return
         for destination, bounds in DOORS[self.location]:
             if pygame.Rect(bounds).collidepoint(event.pos):
                 self.change_location(destination)
@@ -621,6 +643,7 @@ class GameScene:
                 True, COLORS['gold_light'])
             surface.blit(label, (15, 650))
 
+        draw_place_hints(surface, self.location, self.player)
         self.hud.draw(surface)
         self.kitchen_icon.draw(surface)
         self.journal_button.draw(surface)

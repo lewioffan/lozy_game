@@ -18,11 +18,11 @@ WINE = (109, 44, 62)
 
 def furniture(room):
     return {
-        'hall': [pygame.Rect(943, 264, 284, 32), pygame.Rect(1140, 320, 76, 70),
+        'hall': [pygame.Rect(185,390,100,76), pygame.Rect(943, 264, 284, 32), pygame.Rect(1140, 320, 76, 70),
                  pygame.Rect(1140, 520, 76, 70)],
-        'terrace': [pygame.Rect(1080, 350, 134, 115), pygame.Rect(270, 530, 90, 78)],
+        'terrace': [pygame.Rect(993,550,90,54), pygame.Rect(1080, 350, 134, 115), pygame.Rect(270, 530, 90, 78)],
         'corridor': [pygame.Rect(420, 560, 420, 38), pygame.Rect(930, 520, 80, 72)],
-        'kitchen': [pygame.Rect(410, 420, 480, 60), pygame.Rect(1020, 350, 190, 145)],
+        'kitchen': [pygame.Rect(900,310,90,46), pygame.Rect(410, 420, 480, 60), pygame.Rect(1020, 350, 190, 145)],
     }[room]
 
 
@@ -135,6 +135,14 @@ def hall(s):
     for x in (1167,1184,1201):
         pygame.draw.ellipse(s,CREAM,(x,239,12,5))
         pygame.draw.line(s,CREAM,(x+6,239),(x+6,228),2)
+    # Service cabinet: drawers, spare cutlery and a folded stack of napkins.
+    panel(s,(185,390,100,76),JADE)
+    pygame.draw.rect(s,WOOD_LIGHT,(180,384,110,12))
+    for y in (408,438):
+        pygame.draw.line(s,BRASS,(194,y+14),(276,y+14),2)
+        pygame.draw.rect(s,BRASS,(226,y,18,3))
+    for y in (378,381,384):pygame.draw.rect(s,CREAM,(203,y,35,3))
+    for x in (255,262,269):pygame.draw.line(s,BRASS,(x,374),(x,386),2)
     pot(s,1178,357,1.15)
     pot(s,1178,557,1.15)
 
@@ -158,6 +166,13 @@ def terrace(s):
     panel(s,(1080,360,134,105),WOOD)
     pygame.draw.rect(s,(94,52,67),(1088,374,118,73))
     for x in range(1096,1206,26):pygame.draw.line(s,(171,110,113),(x,378),(x,440),2)
+    # Wicker basket and two folded blankets, within the same interaction bounds.
+    pygame.draw.rect(s,WOOD_LIGHT,(993,550,90,54))
+    for x in range(996,1080,8):pygame.draw.line(s,WOOD,(x,554),(x,601),2)
+    for y in range(558,603,8):pygame.draw.line(s,BRASS,(995,y),(1080,y),2)
+    pygame.draw.rect(s,WINE,(998,541,77,18))
+    pygame.draw.line(s,CREAM,(1004,546),(1070,546),2)
+    pygame.draw.rect(s,JADE_LIGHT,(1003,531,62,12))
     pot(s,310,568,1.2)
     # A folded parasol occupies the garden edge, not the center aisle.
     pygame.draw.line(s,BRASS,(1150,465),(1150,560),6)
@@ -223,6 +238,14 @@ def kitchen(s):
     pygame.draw.rect(s,WOOD_LIGHT,(720,394,101,19))
     for x in (734,754,777):pygame.draw.ellipse(s,(162,65,57),(x,390,12,9))
     for x in (800,811,821):pygame.draw.line(s,(71,122,73),(x,391),(x+8,406),3)
+    # Recipe notebook on a narrow wooden trolley by the serving aisle.
+    panel(s,(900,310,90,46),JADE)
+    pygame.draw.rect(s,WOOD_LIGHT,(896,306,98,10))
+    pygame.draw.polygon(s,CREAM,[(906,300),(941,297),(941,312),(906,314)])
+    pygame.draw.polygon(s,(206,190,153),[(944,297),(981,300),(981,314),(944,312)])
+    for y in (303,307):
+        pygame.draw.line(s,WOOD,(912,y),(935,y-2),1)
+        pygame.draw.line(s,WOOD,(951,y-2),(974,y),1)
     # Pantry and cold storage at the right wall.
     panel(s,(1020,350,190,145),JADE)
     pygame.draw.line(s,BRASS,(1115,354),(1115,488),3)
