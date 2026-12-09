@@ -1,0 +1,12 @@
+[
+    {"id": 1,  "name": "Карпаччо из гребешка",              "price": 18, "cook_time": 5000,  "type": "food", "chance": 20},
+    {"id": 2,  "name": "Тартар из тунца",                   "price": 22, "cook_time": 6000,  "type": "food", "chance": 18},
+    {"id": 3,  "name": "Креветки карабинерос",              "price": 26, "cook_time": 7000,  "type": "food", "chance": 15},
+    {"id": 4,  "name": "Ризотто с креветками и шафраном",   "price": 34, "cook_time": 9000,  "type": "food", "chance": 12},
+    {"id": 5,  "name": "Лингвини с лобстером",              "price": 30, "cook_time": 8000,  "type": "food", "chance": 10},
+    {"id": 6,  "name": "Тирамису с маскарпоне",             "price": 12, "cook_time": 4000,  "type": "food", "chance": 10},
+    {"id": 7,  "name": "Тальятелле с трюфелем и гребешком", "price": 42, "cook_time": 11000, "type": "food", "chance": 6},
+    {"id": 8,  "name": "Филе сибаса на гриле",              "price": 40, "cook_time": 10000, "type": "food", "chance": 5},
+    {"id": 9,  "name": "Паппарделле с крабом",              "price": 45, "cook_time": 12000, "type": "food", "chance": 3},
+    {"id": 10, "name": "Лобстер термидор",                  "price": 50, "cook_time": 14000, "type": "food", "chance": 1}
+]
