@@ -89,7 +89,7 @@ class MainMenu:
 
         btn_w, btn_h = 320, 65
         btn_x = SCREEN_WIDTH - btn_w - 100
-        self.notice = 'Автосохранение между главами. Темы: семейный конфликт, пропажа ребёнка.'
+        self.notice = ''
         self.buttons = [
             Button(btn_x, 300, btn_w, btn_h, 'ПРОДОЛЖИТЬ', self.font_button,
                    callback=self.continue_game),
@@ -119,7 +119,8 @@ class MainMenu:
     def start_game(self):
         if self.settings_dialog:
             return
-        self.transition.start(lambda: self.game.change_scene('game'))
+        from scenes.prologue import Prologue
+        self.transition.start(lambda: setattr(self.game, 'current_scene', Prologue(self.game)))
 
     def open_settings(self):
         self.settings_dialog = SettingsDialog(self.font_button)
@@ -158,8 +159,6 @@ class MainMenu:
                               60, 60, (255, 255, 255), (0, 0, 0), 4, 180)
         draw_text_with_shadow(surface, 'ЛОЗЫ', self.font_title,
                               60, 155, (255, 255, 255), (0, 0, 0), 4, 180)
-        draw_text_with_shadow(surface, '— РЕСТОРАН —', self.font_subtitle,
-                              60, 250, COLORS['gold_light'], (0, 0, 0), 2, 160)
 
         menu_text = '— ГЛАВНОЕ МЕНЮ —'
         text_width = self.font_menu_label.size(menu_text)[0]

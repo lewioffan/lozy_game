@@ -44,11 +44,15 @@ class Character:
             pygame.draw.rect(surface, (100, 100, 200),
                              (center_x - 15, center_y - 20, 30, 40))
             return
-        scale = min(scale, 100 / self.chibi.get_height())
-        w = max(1, int(self.chibi.get_width() * scale))
-        h = max(1, int(self.chibi.get_height() * scale))
-        scaled = pygame.transform.scale(self.chibi, (w, h))
-        surface.blit(scaled, (center_x - w // 2, center_y - h // 2))
+        bounds = self.chibi.get_bounding_rect(min_alpha=10)
+        if not bounds.width or not bounds.height:
+            return
+        sprite = self.chibi.subsurface(bounds)
+        # A fixed world height, independent of PNG canvas size or portrait scale.
+        height = 82
+        width = max(1, round(sprite.get_width() * height / sprite.get_height()))
+        scaled = pygame.transform.scale(sprite, (width, height))
+        surface.blit(scaled, (center_x - width // 2, center_y - height // 2))
 
     def draw_full_left(self, surface, max_height=420):
         """Рисует взрослую модельку слева в диалоге (ноги внизу экрана)."""
@@ -91,5 +95,5 @@ def create_characters():
         characters[old] = characters[key]
     for key in GUEST_POOL:
         path = f'assets/images/{key}.png'
-        characters[key] = Character('Посетитель', path, path)
+        characters[key] = Character('Посетитель', path, f'assets/images/{key}_chibi.png')
     return characters

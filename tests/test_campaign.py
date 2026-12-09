@@ -41,6 +41,8 @@ class CampaignTests(unittest.TestCase):
                 scene.day.served = chapter['target']
                 for _ in range(60):
                     scene.update(0)
+                    if scene.available_event:
+                        scene.open_available_story()
                     if scene.story_panel:
                         scene.draw(pygame.display.get_surface())
                         panel = scene.story_panel
@@ -94,6 +96,8 @@ class CampaignTests(unittest.TestCase):
                     scene.handle_event(event)
                     break
             scene.update(1000)
+            if scene.available_event:
+                scene.open_available_story()
         self.assertEqual(ended, [1])
         self.assertGreaterEqual(scene.day.served, 2)
         self.assertGreater(scene.day.earned, 0)

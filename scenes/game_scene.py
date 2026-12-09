@@ -2,6 +2,7 @@ import pygame
 from fonts import get_font
 import random
 import math
+from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
 from characters import create_characters, GUEST_POOL
@@ -26,8 +27,8 @@ CHAIRS = [
     (360, 340), (360, 430), (360, 520),
     (580, 340), (580, 430), (580, 520),
     (720, 340), (720, 430), (720, 520),
-    (940, 340), (940, 430), (940, 520),
-    (1090, 340), (1090, 430), (1090, 520),
+    (400, 340), (400, 430), (400, 520),
+    (800, 340), (800, 430), (800, 520),
 ]
 
 CHAR_SCALE = 0.1
@@ -38,6 +39,8 @@ class GameScene:
         self.game = game
         self.story_panel = None
         self.cast_panel = None
+        self.available_event = None
+        self.location = 'hall'
         self.help_used = False
         self.force_end = False
         self.ended = False
@@ -76,7 +79,7 @@ class GameScene:
         self.spawn_timer = 0
         self.next_spawn_delay = self._random_spawn_delay()
 
-        self.hint_text = 'Кликни по посетителю, чтобы принять заказ.'
+        self.hint_text = 'WASD — идти · E — взаимодействовать рядом · клик — подойти к гостю'
         self.pending_action = None
         self.pending_visitor = None
 
@@ -94,13 +97,61 @@ class GameScene:
                                      self.font_small, callback=self._journal)
 
         self.kitchen_icon = Button(380, 15, 120, 35, 'КУХНЯ',
-                                   self.font_small, callback=self._toggle_kitchen)
+                                   self.font_small, callback=self._kitchen_hint)
 
         try:
             self.bg = pygame.image.load(ASSETS['bg_restaurant']).convert()
             self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         except FileNotFoundError:
             self.bg = None
+        if self.chapter.get('mode') != 'search':
+            self.spawn_visitor()
+            if self.visitors:
+                visitor = self.visitors[0]
+                visitor.x, visitor.y = CHAIRS[visitor.chair_index]
+                visitor.state = 'sitting'
+
+    def change_location(self, destination):
+        if destination not in [key for key, _ in DOORS[self.location]]:
+            return False
+        self.location = destination
+        self.player.x, self.player.y = 240, 590
+        self.player.move_to(240, 590)
+        self.pending_action = self.pending_visitor = None
+        self.hint_text = NAMES[destination] + ' · WASD — идти · E — взаимодействовать'
+        return True
+
+    def open_available_story(self):
+        event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
+        if event:
+            self.story_panel = StoryPanel(self, event)
+            self.available_event = None
+            return True
+        return False
+
+    def interact_nearby(self):
+        targets = []
+        for destination, bounds in DOORS[self.location]:
+            rect = pygame.Rect(bounds)
+            targets.append((pygame.Vector2(rect.center), lambda d=destination: self.change_location(d)))
+        for key, x, y in staff(self.location, self.staff_keys):
+            targets.append((pygame.Vector2(x, y), lambda k=key: self._talk_character(k)))
+        if self.location == 'kitchen':
+            targets.append((pygame.Vector2(650, 450), self._toggle_kitchen))
+        for visitor in self.visitors:
+            if guest_room(visitor) == self.location and visitor.state not in ('entering', 'leaving', 'gone'):
+                targets.append((pygame.Vector2(visitor.x, visitor.y), lambda v=visitor: self._interact_visitor(v)))
+        origin = pygame.Vector2(self.player.x, self.player.y)
+        if targets:
+            point, callback = min(targets, key=lambda pair: origin.distance_to(pair[0]))
+            if origin.distance_to(point) <= 115:
+                callback()
+                return
+        self.hint_text = 'Подойди ближе к гостю, двери, сотруднику или раздаче и нажми E.'
+
+    def _interact_visitor(self, visitor):
+        self.pending_action, self.pending_visitor = 'visitor', visitor
+        self._execute_pending_action()
 
     def _request_help(self, key):
         if key not in WAITERS:
@@ -207,6 +258,9 @@ class GameScene:
         else:
             self.story_panel = StoryPanel(self, event)
 
+    def _kitchen_hint(self):
+        self.hint_text = 'К раздаче: дверь «Коридор к кухне» → «Кухня» → E у стойки.'
+
     def _toggle_kitchen(self):
         if self.kitchen_panel:
             self.kitchen_panel = None
@@ -230,6 +284,12 @@ class GameScene:
             return
         if self.cast_panel:
             self.cast_panel.handle_event(event)
+            return
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+            self.open_available_story()
+            return
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.available_event and pygame.Rect(770, 78, 255, 34).collidepoint(event.pos):
+            self.open_available_story()
             return
         if event.type == pygame.KEYDOWN and event.key == pygame.K_c:
             self._open_cast()
@@ -257,6 +317,9 @@ class GameScene:
             return
 
         if self.kitchen_panel:
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_e, pygame.K_ESCAPE):
+                self.kitchen_panel = None
+                return
             if self.kitchen_panel.talk_button.handle_event(event):
                 return
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -283,31 +346,32 @@ class GameScene:
                     self.kitchen_panel = None
             return
 
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_e:
+            self.interact_nearby()
+            return
         if event.type != pygame.MOUSEBUTTONDOWN or event.button != 1:
             return
 
         mx, my = event.pos
-        if abs(mx - 1020) < 55 and abs(my - 220) < 65:
-            self._talk_character('atsuko')
+        for destination, bounds in DOORS[self.location]:
+            if pygame.Rect(bounds).collidepoint(event.pos):
+                self.change_location(destination)
+                return
+        if self.location == 'kitchen' and pygame.Rect(410, 420, 480, 60).collidepoint(event.pos):
+            self._toggle_kitchen()
             return
-        for i, key in enumerate(self.staff_keys):
-            if abs(mx - (440 + i * 130)) < 35 and abs(my - 225) < 55:
+        for key, x, y in staff(self.location, self.staff_keys):
+            if abs(mx - x) < 40 and abs(my - y) < 50:
                 self._talk_character(key)
                 return
 
-        if self.dialogue.visible:
-            self.dialogue.hide()
-            return
-
-        if self.kitchen_icon.rect.collidepoint((mx, my)):
-            self._toggle_kitchen()
-            return
-
         for v in self.visitors:
+            if guest_room(v) != self.location:
+                continue
             if v.state in ('gone', 'leaving', 'entering'):
                 continue
             if abs(mx - v.x) < 30 and abs(my - v.y) < 30:
-                self.player.move_to(v.x, v.y + 30)
+                self.player.move_to(v.x + 60, v.y)
                 self.pending_action = 'visitor'
                 self.pending_visitor = v
                 if self.player.holding_order and self.player.holding_order.visitor is v:
@@ -315,6 +379,10 @@ class GameScene:
                 else:
                     self.hint_text = f'Иду к {v.name}...'
                 return
+
+        if 280 <= my <= 630:
+            self.pending_action = self.pending_visitor = None
+            self.player.move_to(max(25, min(mx, 1250)), my)
 
     def _execute_pending_action(self):
         if self.pending_action is None:
@@ -385,6 +453,8 @@ class GameScene:
         if not free:
             return
 
+        if self.guest_serial == 0:
+            free = [i for i in free if i < 12]
         idx = random.choice(free)
         name = random.choice(VISITOR_NAMES)
         character_key = self._get_next_guest_key()
@@ -403,14 +473,31 @@ class GameScene:
             self._finish_shift()
             return
         event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
-        if event:
-            self.story_panel = StoryPanel(self, event)
+        self.available_event = event
+        if event and event['id'] == 'contract':
+            self.open_available_story()
             return
         if self.chapter.get('mode') == 'search':
             if self.game.story.chapter_complete(self.day.number):
                 self._finish_shift()
             return
-        self.player.update()
+        keys = pygame.key.get_pressed()
+        dx = int(keys[pygame.K_d] or keys[pygame.K_RIGHT]) - int(keys[pygame.K_a] or keys[pygame.K_LEFT])
+        dy = int(keys[pygame.K_s] or keys[pygame.K_DOWN]) - int(keys[pygame.K_w] or keys[pygame.K_UP])
+        obstacles = [rect for _, rect in tables(self.location, CHAIRS)]
+        if move_player(self.player, dx, dy, dt, obstacles):
+            self.pending_action = self.pending_visitor = None
+        else:
+            tx, ty = self.player.target_x, self.player.target_y
+            delta = pygame.Vector2(tx - self.player.x, ty - self.player.y)
+            if delta.length() > 2:
+                before = (self.player.x, self.player.y)
+                move_player(self.player, delta.x, delta.y, min(dt, delta.length() / .28), obstacles)
+                self.player.move_to(tx, ty)
+                if dt > 0 and (self.player.x, self.player.y) == before:
+                    self.player.move_to(self.player.x, self.player.y)
+                    self.pending_action = self.pending_visitor = None
+                    self.hint_text = 'Проход закрывает столик. Обойди его на WASD.'
 
         if self.player.reached_target() and self.pending_action is not None:
             self._execute_pending_action()
@@ -429,7 +516,7 @@ class GameScene:
                     dialogue_text = 'Можно ' + ' и '.join(d.name for d in dishes) + ', пожалуйста?'
                     dialogue_text += f' Место №{v.chair_index + 1}.'
                     guest_char = self.characters.get(v.character_key)
-                    self.dialogue.show(v.name, dialogue_text, character=guest_char)
+                    self.hint_text = f'{v.name}: ' + dialogue_text
                     self.hint_text = f'{v.name}: заказ на кухне. Повторный клик — поговорить.'
                     break
 
@@ -467,39 +554,24 @@ class GameScene:
             self._finish_shift()
 
     def draw(self, surface):
-        if self.bg:
-            surface.blit(self.bg, (0, 0))
-        else:
-            surface.fill((60, 30, 20))
-
-        if self.chapter.get('mode') != 'search':
-            for i, key in enumerate(self.staff_keys):
-                self.characters[key].draw_chibi_centered(surface, 440 + i * 130, 225, CHAR_SCALE)
-                label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
-                surface.blit(label, label.get_rect(center=(440 + i * 130, 165)))
-            self.characters['atsuko'].draw_chibi_centered(
-                surface, 1020 + math.sin(self.day.elapsed / 700) * 12, 220, CHAR_SCALE)
-            bar_label = self.font_small.render('Ацуко · бар', True, COLORS['gold_light'])
-            surface.blit(bar_label, bar_label.get_rect(center=(1020, 165)))
-
-        self.characters['morris'].draw_chibi_centered(surface, 155, 225, CHAR_SCALE)
-        cook_label = self.font_small.render('Моррис · повар', True, COLORS['gold_light'])
-        surface.blit(cook_label, cook_label.get_rect(center=(155, 165)))
-
-        # Олли — сотрудник, не случайный гость в очереди.
-        self.characters['olli'].draw_chibi_centered(surface, 300, 225, CHAR_SCALE)
-        staff_label = self.font_small.render('Олли · персонал', True, COLORS['gold_light'])
-        surface.blit(staff_label, staff_label.get_rect(center=(300, 165)))
+        draw_room(surface, self.location, CHAIRS)
+        for key, x, y in staff(self.location, self.staff_keys):
+            self.characters[key].draw_chibi_centered(surface, x, y, CHAR_SCALE)
+            label = self.font_small.render(self.characters[key].name + ' · E / клик', True, COLORS['cream'])
+            surface.blit(label, label.get_rect(center=(x, y - 57)))
 
         # Посетители
         for v in self.visitors:
-            if v.state == 'gone':
+            if guest_room(v) != self.location or v.state == 'gone':
                 continue
 
             guest_char = self.characters.get(v.character_key)
             if guest_char is None:
                 guest_char = self.characters[self.guest_pool[0]]
             guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE)
+
+            if v.state in ('sitting', 'thinking', 'waiting', 'eating'):
+                pygame.draw.rect(surface, (110, 76, 87), (int(v.x) - 22, int(v.y) + 22, 44, 9), border_radius=4)
 
             # Полоска терпения — только когда ждёт заказ
             if v.state == 'waiting' and GAME_SETTINGS['patience_enabled']:
@@ -560,6 +632,11 @@ class GameScene:
         surface.blit(self.font_small.render(objective, True, COLORS['cream']), (20, 109))
         self.finish_button.text = 'СДАТЬ СМЕНУ' if self.ready_to_finish else 'ЗАДАНИЯ НЕ ЗАВЕРШЕНЫ'
         self.finish_button.draw(surface)
+        if self.available_event:
+            rect = pygame.Rect(770, 78, 255, 34)
+            pygame.draw.rect(surface, (90, 70, 45), rect, border_radius=6)
+            label = self.font_small.render('СЮЖЕТ · R / клик', True, COLORS['gold_light'])
+            surface.blit(label, label.get_rect(center=rect.center))
 
         hint = self.font.render(self.hint_text, True, COLORS['gold_light'])
         hint_bg = pygame.Surface((hint.get_width() + 20, 30), pygame.SRCALPHA)
