@@ -30,6 +30,8 @@ class Game:
         self.scenes['menu'] = MainMenu(self)
         self.scenes['game'] = GameScene(self, day_number=1)
         self.change_scene('menu')
+        from reader_controls import ReaderControls
+        self.controls=ReaderControls(self)
 
     def toggle_fullscreen(self):
         if IS_BROWSER:
@@ -125,16 +127,17 @@ class Game:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     self.running = False
-                if (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
-                        and not getattr(self.current_scene, 'cast_panel', None)
-                        and not getattr(self.current_scene, 'story_panel', None)):
-                    self.toggle_fullscreen()
-                if not self.fade.active:self.current_scene.handle_event(self._map_pointer(event))
+                mapped=self._map_pointer(event)
+                if not self.fade.active and not self.controls.handle_event(mapped):self.current_scene.handle_event(mapped)
 
             if self.fade.active:self.fade.update(dt)
-            else:self.current_scene.update(dt)
+            elif not self.controls.modal:
+                self.controls.update(dt)
+                self.current_scene.update(dt)
+
             self.screen.fill((0, 0, 0))
             self.current_scene.draw(self.screen)
+            self.controls.draw(self.screen)
             self.fade.draw(self.screen)
             self._present()
             await asyncio.sleep(0)

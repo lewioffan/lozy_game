@@ -133,7 +133,7 @@ class StoryPanel:
             draw_novel(surface,self.scene.characters,turn.portrait,turn.speaker,
                        turn.text,self.text_page,self.buttons,
                        expression=expression_for(self.event,self.reply_index) if turn.portrait==self.event.get('portrait') else 'neutral',
-                       remote=turn.remote)
+                       remote=turn.remote,thought=turn.thought)
             if self.effect_label:
                 label=get_font('ui',14).render(self.effect_label,True,COLORS['gold_light'])
                 surface.blit(label,(42,420))

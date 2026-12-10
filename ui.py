@@ -13,16 +13,16 @@ class Button:
 
     def draw(self, surface):
         if self.hovered:
-            bg_color = (60, 40, 80)
+            bg_color = (49, 73, 68)
             border_color = COLORS['gold_light']
             text_color = COLORS['gold_light']
         else:
-            bg_color = COLORS['panel_bg']
-            border_color = COLORS['gold']
+            bg_color = (23,41,42)
+            border_color = (158,140,99)
             text_color = COLORS['cream']
 
         pygame.draw.rect(surface, bg_color, self.rect, border_radius=6)
-        pygame.draw.rect(surface, border_color, self.rect, width=2, border_radius=6)
+        pygame.draw.rect(surface, border_color, self.rect, width=1, border_radius=8)
 
         text_surf = self.font.render(self.text, True, text_color)
         text_rect = text_surf.get_rect(center=self.rect.center)
@@ -190,4 +190,4 @@ class DialogueBox:
 
         from novel_ui import draw_novel
         key = getattr(self.character, 'key', '')
-        draw_novel(surface, {key: self.character}, key,self.name,self.turns[self.paragraph],page=self.page)
+        draw_novel(surface, {key: self.character}, key,self.name,self.turns[self.paragraph],page=self.page,thought=(key=='heroine' and not self.turns[self.paragraph].startswith('—')))

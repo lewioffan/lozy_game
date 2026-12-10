@@ -6,7 +6,9 @@ from copy import deepcopy
 
 
 def with_consequences(event,state):
+    if event.get('_prepared'):return event
     event=dict(event)
+    event['_prepared']=True
     event['choices']=deepcopy(event['choices'])
     key=event.get('portrait','')
     if event['id']=='bouquet' and 'social_olli_boundaries' in state.flags:

@@ -123,6 +123,9 @@ class MainMenu:
         self.transition.start(lambda: setattr(self.game, 'current_scene', Prologue(self.game)))
 
     def open_settings(self):
+        if hasattr(self.game,'controls'):
+            self.game.controls.open('settings')
+            return
         self.settings_dialog = SettingsDialog(self.font_button)
         self.settings_dialog.closed = False
 

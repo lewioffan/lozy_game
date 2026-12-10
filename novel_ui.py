@@ -3,6 +3,7 @@ import pygame
 from config import COLORS
 from fonts import get_font, get_dialogue_font
 from ui import Button
+from reading import READER
 
 DIALOGUE_RECT = pygame.Rect(35, 452, 800, 240)
 CHOICE_RECTS = [pygame.Rect(865, 462 + i * 112, 380, 100) for i in range(2)]
@@ -25,19 +26,19 @@ def wrap(text, font, width):
 
 def text_pages(text, font):
     lines = wrap(text, font, 744)
-    return [lines[i:i + 6] for i in range(0, len(lines), 6)]
+    return [lines[i:i + 5] for i in range(0, len(lines), 5)]
 
 
 class ChoiceButton(Button):
     def __init__(self, rect, text, callback):
-        super().__init__(*rect, text, get_font('ui', 19), callback)
+        super().__init__(*rect, text, get_dialogue_font('heroine',19), callback)
 
     def draw(self, surface):
-        pygame.draw.rect(surface, (59, 43, 65) if self.hovered else (30, 26, 41), self.rect, border_radius=10)
+        pygame.draw.rect(surface, (53, 76, 72) if self.hovered else (24, 42, 42), self.rect, border_radius=10)
         pygame.draw.rect(surface, COLORS['gold'], self.rect, 2, border_radius=10)
         font = self.font
         for size in range(19, 13, -1):
-            font = get_font('ui', size)
+            font=get_dialogue_font('heroine',size)
             lines = wrap(self.text, font, self.rect.width - 30)
             if len(lines) * (size + 5) <= self.rect.height - 16:
                 break
@@ -72,26 +73,23 @@ def draw_portrait(surface, character, expression='neutral', remote=False):
     surface.blit(sprite,sprite.get_rect(midbottom=(290,605+breath)))
 
 
-def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location='', expression='neutral', remote=False):
+def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location='', expression='neutral', remote=False, thought=False):
     font = get_dialogue_font(portrait)
     pages = text_pages(text, font)
     page = min(page, len(pages)-1)
     veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
     veil.fill((9, 10, 20, 125))
     surface.blit(veil, (0,0))
-    draw_portrait(surface, characters.get(portrait), expression, remote)
+    if not thought:draw_portrait(surface,characters.get(portrait),expression,remote)
     # Box drawn after the portrait intentionally covers its lower edge.
     panel = pygame.Surface(DIALOGUE_RECT.size, pygame.SRCALPHA)
-    panel.fill((22, 20, 35, 240))
+    pygame.draw.rect(panel,(18,32,34,245),panel.get_rect(),border_radius=14)
     surface.blit(panel, DIALOGUE_RECT)
-    pygame.draw.rect(surface, COLORS['gold_dark'], DIALOGUE_RECT, 2, border_radius=10)
-    surface.blit(get_font('ui', 23, True).render(speaker, True, COLORS['gold_light']), (62, 464))
-    for i, line in enumerate(pages[page]):
+    pygame.draw.rect(surface, (181,155,100), DIALOGUE_RECT, 1, border_radius=14)
+    surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (62, 464))
+    READER.show(speaker,pages[page],(speaker,text,page,portrait,thought))
+    for i, line in enumerate(READER.shown_lines()):
         surface.blit(font.render(line, True, COLORS['cream']), (62, 504 + i * 27))
-    hint = f'{page+1}/{len(pages)} · Enter / клик — далее' if len(pages)>1 else 'Enter / клик — далее'
-    surface.blit(get_font('ui', 13).render(hint, True, (173,162,145)), (62, 671))
-    if location:
-        surface.blit(get_font('ui', 20).render(location, True, COLORS['gold_light']), (42, 35))
-    for button in buttons:
-        button.draw(surface)
+    if READER.complete:
+        for button in buttons:button.draw(surface)
     return len(pages)

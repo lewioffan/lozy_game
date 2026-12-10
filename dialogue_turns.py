@@ -9,6 +9,7 @@ class Turn:
     portrait: str
     text: str
     remote: bool = False
+    thought: bool = False
 
 
 # Lists attribute spoken lines only; unquoted stage directions belong to Delone.
@@ -91,5 +92,5 @@ def turns_for(event, reply_index=None):
             # declared speaker; prose that frames a conversation is narration.
             is_prose='\n' in text or event['id'] in ('home_bills','chapter_recap')
             key='heroine' if is_prose else primary
-            result.append(Turn(NAMES.get(key,event.get('speaker','Делоне')),key if key in CAST_ASSETS else '',paragraph))
+            result.append(Turn(NAMES.get(key,event.get('speaker','Делоне')),key if key in CAST_ASSETS else '',paragraph,thought=(key=='heroine')))
     return result or [Turn('Делоне','heroine','…')]

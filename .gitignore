@@ -8,3 +8,8 @@ data/savegame.tmp
 downloads/*.zip
 build/
 dist/
+
+data/slot-*.json
+data/slot-*.tmp
+data/preferences.json
+data/preferences.tmp

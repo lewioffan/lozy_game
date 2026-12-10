@@ -9,16 +9,20 @@ from novel_ui import draw_novel, text_pages, ChoiceButton, CHOICE_RECTS, DIALOGU
 from transitions import Fade
 
 
-def beat(speaker,portrait,text,remote=False,location='home',choices=()):
-    return dict(turn=Turn(speaker,portrait,text,remote),location=location,choices=choices)
+def beat(speaker,portrait,text,remote=False,location='home',choices=(),thought=None):
+    thought=(portrait=='heroine') if thought is None else thought
+    return dict(turn=Turn(speaker,portrait,text,remote,thought),location=location,choices=choices)
 
 
 class Prologue:
     pages=[
+        beat('Делоне','heroine','Полтора месяца назад мы ещё спорили из-за обычных вещей: чья очередь мыть посуду, кто снова забыл купить хлеб и почему Марта возвращается из школы позже всех. Мне казалось, что усталость можно исправить выходным, а деньги — следующей зарплатой.',location='before'),
+        beat('Делоне','heroine','Потом маме поставили диагноз. Ей сорок четыре, и я до сих пор не понимаю, как врач мог говорить о её жизни таким ровным голосом. Без лечения — меньше года. Я записала названия лекарств и стоимость обследований, потому что с цифрами хотя бы было понятно, что делать.',location='before'),
+        beat('Делоне','heroine','Гейб взял на себя всё, что мог. Я продолжала писать статьи из дома, отправляла новые резюме и училась не обсуждать счета при маме. С каждым днём становилось яснее: прежней работы не хватит. А жизнь всё равно требовала вставать по утрам, готовить завтрак и отвечать, что всё нормально.',location='before'),
         beat('Делоне','heroine','Пока чайник набирает силу, я помешиваю кашу и стараюсь не смотреть на часы. На подоконнике тянется к свету мамин цветок, в сушилке осталась вчерашняя чашка Марты, а из комнаты доносится кашель. Утро выглядит почти обычным, если не прислушиваться слишком внимательно.'),
         beat('Делоне','heroine','Каша снова выходит жиже, чем на картинке в рецепте, но переделывать уже некогда. Переливаю её в миску, вытираю мокрый след на столе и несу маме завтрак. Она приподнимается на подушках и сразу замечает, как я смотрю на оставленные возле кровати лекарства.'),
         beat('Мама','','Мне сегодня лучше, Ло. Правда. Ты сама-то позавтракала?'),
-        beat('Делоне','heroine','Сейчас поем. Я чай поставила, только допей его, пока тёплый.'),
+        beat('Делоне','heroine','Сейчас поем. Я чай поставила, только допей его, пока тёплый.',thought=False),
         beat('Делоне','heroine','Мама улыбается, а я поправляю край одеяла, хотя с ним всё в порядке. После болезни её рубашка стала слишком свободной в плечах; каждый раз замечаю это заново и каждый раз делаю вид, что занята чем-нибудь другим.'),
         beat('Делоне','heroine','На кухонном столе лежат счета за лекарства. Убираю их под журнал, чтобы мама не увидела, если решит выйти. Гейб обещал оплатить на неделе, но до конца недели ещё нужно дожить, а моей удалённой работы не хватает даже на половину. За последнее время я научилась быстро считать в уме — жаль, сами суммы от этого не меняются.'),
         beat('Делоне','heroine','Телефон звякает рядом с локтем, и я едва не опрокидываю чашку. Собираюсь смахнуть очередную рекламу, но на экране имя Олли. Перед сменой он обычно даже мои сообщения не открывает, поэтому я сразу беру телефон обеими руками.'),
@@ -44,7 +48,7 @@ class Prologue:
                 Turn('Делоне','heroine','То есть соврал?'),Turn('Олли','olli','То есть иди уже. Второй этаж, до конца коридора. И постучи.')]),
             ('«А если меня не возьмут?»',[
                 Turn('Делоне','heroine','А если меня не возьмут?'),Turn('Олли','olli','Тогда выйдешь и скажешь, что это ты передумала.'),
-                Turn('Делоне','heroine','Не выдерживаю и смеюсь. Олли довольно кивает, дожидаясь, пока я перестану мять рукав.'),
+                Turn('Делоне','heroine','Не выдерживаю и смеюсь. Олли довольно кивает, дожидаясь, пока я перестану мять рукав.',thought=True),
                 Turn('Олли','olli','Вот, уже лучше. Наверх и до конца коридора.')]))),
     ]
 
@@ -111,9 +115,12 @@ class Prologue:
 
     def draw(self,surface):
         home=self.pages[self.page]['location']=='home'
-        surface.blit(self.home if home else self.bg,(0,0))
+        if self.pages[self.page]['location']=='before':
+            surface.fill((13,24,29))
+            for y in range(450):pygame.draw.line(surface,(13+y//40,24+y//60,29+y//75),(0,y),(1280,y))
+        else:surface.blit(self.home if home else self.bg,(0,0))
         turn=self.current_turn
         expression='worried' if turn.portrait=='heroine' and self.page<8 else 'warm' if turn.portrait=='olli' else 'relief' if turn.portrait=='heroine' and self.page==9 else 'neutral'
         draw_novel(surface,self.characters,turn.portrait,turn.speaker,turn.text,self.text_page,self.buttons,
-                   'Утро · дома' if home else 'Вечер · у «Лоз»',expression,remote=turn.remote)
+                   'Утро · дома' if home else 'Вечер · у «Лоз»',expression,remote=turn.remote,thought=turn.thought)
         self.fade.draw(surface)
