@@ -11,6 +11,13 @@ def with_consequences(event,state):
     event['_prepared']=True
     event['choices']=deepcopy(event['choices'])
     key=event.get('portrait','')
+    # Authored first-day decisions teach the profile before later stat checks.
+    growth={'contract':('resolve','resolve'),'first_shift':('service','resolve'),
+            'bar_intro':('service','empathy'),'training':('service','resolve'),
+            'ticket':('service','empathy')}
+    if event['id'] in growth:
+        for option,skill in zip(event['choices'],growth[event['id']]):
+            option['skills']={skill:1}
     if event['id']=='bouquet' and 'social_olli_boundaries' in state.flags:
         event['text']='У шкафчиков ждёт Олли с букетом. Дверца моего шкафчика закрыта: он запомнил нашу договорённость.\n— Можно тебе отдать?\n— В руки — можно. Спасибо, что спросил.\n— Я помню, лучик. Больше без спроса не полезу.'
         event['choices'][1]['reply']='— Давай и дальше так: сначала спрашивай.\n— Договорились.\n— Тогда всё хорошо.\nОн отдаёт цветы мне в руки и отходит, пока я убираю вещи.'
