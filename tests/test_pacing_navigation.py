@@ -24,11 +24,11 @@ class PacingNavigationTests(unittest.TestCase):
         self.assertEqual(set(HEAD_CUT),set(CAST_ASSETS)|set(GUEST_POOL))
         for key in HEAD_CUT:
             c=self.scene.characters[key]
-            self.assertEqual(c.world_chibi.get_size(),(40,52))
+            self.assertEqual(c.world_chibi.get_size(),(80,104))
             head,body=body_parts(c.chibi,key)
             self.assertTrue(head.get_bounding_rect().height)
             self.assertTrue(body.get_bounding_rect().height)
-        self.assertEqual((HEAD_RECT.h,BODY_RECT.h,FOOT_LINE),(24,26,50))
+        self.assertEqual((HEAD_RECT.h,BODY_RECT.h,FOOT_LINE),(48,52,100))
         self.assertEqual(HEAD_CUT['konrard'],.38)
 
     def test_student_source_contains_one_figure_not_a_sheet(self):

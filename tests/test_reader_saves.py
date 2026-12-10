@@ -123,6 +123,21 @@ class ReaderSaveTests(unittest.TestCase):
         restored=restore(game,json.loads(json.dumps(snapshot(game))))
         restored.draw(pygame.display.get_surface());self.assertEqual(READER.visible,9)
 
+    def test_old_layout_save_moves_guests_and_unstucks_player(self):
+        from scenes.game_scene import CHAIRS
+        from locations import tables
+        from room_art import furniture
+        from wayfinding import clear
+        game=self.game();data=json.loads(json.dumps(snapshot(game)))
+        data.pop('layout');data['location']='kitchen'
+        data['player']['x']=240;data['player']['y']=590
+        data['visitors'][0]['state']='sitting';data['visitors'][0]['x']=420
+        restored=restore(game,data)
+        obstacles=[r for _,r in tables('kitchen',CHAIRS)]+furniture('kitchen')
+        self.assertTrue(clear((restored.player.x,restored.player.y),obstacles))
+        v=restored.visitors[0]
+        self.assertEqual((v.x,v.y),CHAIRS[v.chair_index])
+
     def test_slots_are_atomic_json_and_corruption_does_not_replace_game(self):
         game=self.game();old=game.current_scene
         with tempfile.TemporaryDirectory() as tmp,patch('manual_saves.slot_path',side_effect=lambda n:Path(tmp)/f'{n}.json'):

@@ -27,7 +27,7 @@ class SocialStagingTests(unittest.TestCase):
     def test_uniform_world_grid_leaves_portraits_and_sources_intact(self):
         for key,c in self.scene.characters.items():
             if key in ('red_girl','blue_girl','hawaii_guy'):continue
-            self.assertEqual(c.world_chibi.get_size(),(40,52),key)
+            self.assertEqual(c.world_chibi.get_size(),(80,104),key)
             self.assertGreater(c.chibi.get_height(),100)
             self.assertEqual(c.world_chibi.get_at((0,0)).a,0)
             self.assertIsNot(c.full,c.world_chibi)

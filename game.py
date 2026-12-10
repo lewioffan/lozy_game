@@ -19,7 +19,7 @@ class Game:
         pygame.display.set_caption('Нефритовые Лозы — Ресторан')
         self.clock = pygame.time.Clock()
         self.running = True
-        self.fade = Fade()
+        self.fade = Fade(duration=650,hold=1800)
         self.fullscreen = not IS_BROWSER
 
         self.story = StoryState()
@@ -114,7 +114,7 @@ class Game:
         self.current_scene = self.scenes['end_day']
 
     def transition_to(self, callback):
-        return self.fade.start(callback)
+        return self.fade.start(callback,'Новый день сам ничего не исправит. Но я всё равно попробую.')
 
     def run(self):
         """Desktop-compatible entry point."""

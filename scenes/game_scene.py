@@ -7,11 +7,10 @@ from campaign import CAMPAIGN_EVENTS
 from fonts import get_font
 import random
 import math
-from room_art import draw_table, draw_foreground
 from bar import Bar
 from transitions import Fade
 from exploration import available_places, place_event, draw_place_hints
-from locations import ROOM_LIGHT, NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
+from locations import ROOM_LIGHT, NAMES, DOORS, guest_room, staff, tables, draw_room, draw_exit_hints, move_player, furniture
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
 from characters import create_characters, GUEST_POOL
@@ -32,8 +31,8 @@ SPAWN_MIN_INTERVAL = 8000
 SPAWN_MAX_INTERVAL = 18000
 
 CHAIRS = [
-    (420, 340), (780, 340), (420, 510), (780, 510),
-    (450, 370), (850, 470),
+    (462,302),(838,302),(457,510),(838,510),
+    (435,420),(843,425),
 ]
 
 CHAR_SCALE = 0.1
@@ -47,7 +46,7 @@ class GameScene:
         self.available_event = None
         self.story_cooldown_ms = 0
         self.location = 'hall'
-        self.fade = Fade()
+        self.fade = Fade(duration=550,hold=2600)
         self.help_used = False
         self.force_end = False
         self.ended = False
@@ -127,19 +126,34 @@ class GameScene:
         if self.fade.active:return False
         def arrive():
             self.location=destination
-            self.player.x,self.player.y=240,590
-            self.player.move_to(240,590)
+            self.player.x,self.player.y=(760,600) if destination=='kitchen' else (240,590)
+            self.player.move_to(self.player.x,self.player.y)
             self.player.moving=False
             self.walk_path=[]
             self.pending_action=self.pending_visitor=None
             self.hint_text=NAMES[destination]+' · WASD — идти · E — взаимодействовать'
-        if animated:self.fade.start(arrive)
+        thoughts={'hall':'Нужно собраться. Один столик, один заказ — со всем сразу я не справлюсь.',
+                  'terrace':'Снаружи прохладнее. На несколько секунд можно просто перевести дыхание.',
+                  'corridor':'Здесь тише, но задерживаться нельзя. Проверю, что мне нужно, и вернусь.',
+                  'kitchen':'На кухне свой ритм. Сначала номер стола, потом готовое — и сразу к гостю.'}
+        if animated:self.fade.start(arrive,thoughts[destination])
         else:arrive()
         return True
 
+    def local_staff(self):
+        actors=list(staff(self.location,self.staff_keys))
+        event=next_beat(self)
+        if event and event.get('room')==self.location:
+            key=event.get('portrait')
+            if key and key!='heroine' and key in self.characters and key not in [k for k,x,y in actors]:
+                actors.append((key,750,330))
+        return actors
+
     def open_available_story(self):
         event = self.game.story.due(self.day.number, self.day.elapsed, self.day.served)
-        if (event and self.story_cooldown_ms <= 0
+        actor=next(((x,y) for k,x,y in self.local_staff() if event and k==event.get('portrait')),None)
+        in_reach=not (event and event.get('room') and actor) or pygame.Vector2(self.player.x,self.player.y).distance_to(actor)<=115
+        if (event and in_reach and self.story_cooldown_ms <= 0
                 and (not event.get('room') or event['room'] == self.location)
                 and self.player.holding_order is None and self.pending_action is None):
             self.story_panel = StoryPanel(self, event)
@@ -152,10 +166,10 @@ class GameScene:
         for destination, bounds in DOORS[self.location]:
             rect = pygame.Rect(bounds)
             targets.append((pygame.Vector2(rect.center), lambda d=destination: self.change_location(d)))
-        for key, x, y in staff(self.location, self.staff_keys):
+        for key, x, y in self.local_staff():
             targets.append((pygame.Vector2(x, y), lambda k=key: self._talk_character(k)))
         if self.location == 'kitchen':
-            targets.append((pygame.Vector2(650, 450), self._toggle_kitchen))
+            targets.append((pygame.Vector2(740, 470), self._toggle_kitchen))
         for visitor in self.visitors:
             if guest_room(visitor) == self.location and visitor.state not in ('entering', 'leaving', 'gone'):
                 targets.append((pygame.Vector2(visitor.x, visitor.y), lambda v=visitor: self._interact_visitor(v)))
@@ -248,6 +262,10 @@ class GameScene:
 
     def _talk_character(self, key):
         if key=='atsuko' and self._serve_bar():return
+        main=next_beat(self)
+        if main and main.get('portrait')==key and main.get('room')==self.location and self.day.served>=main.get('served',0):
+            self.story_panel=StoryPanel(self,main)
+            return
         optional=next((e for e in CAMPAIGN_EVENTS if e.get('optional') and
                        e['day']==self.day.number and e.get('portrait')==key and
                        e['id'] not in self.game.story.seen and
@@ -411,28 +429,25 @@ class GameScene:
             return
 
         mx, my = event.pos
+        for key, x, y in self.local_staff():
+            if abs(mx-x)<48 and -105<=my-y<=42:
+                self.queue_interaction('staff',key,(x,y),(1005,355) if key=='atsuko' else (x,y))
+                return
+
         for place in available_places(self.location):
             if pygame.Rect(place.bounds).collidepoint(event.pos):
-                self.inspect_place(place)
+                self.queue_interaction('place',place,place.point)
                 return
-        for destination, bounds in DOORS[self.location]:
-            if pygame.Rect(bounds).collidepoint(event.pos):
-                self.change_location(destination)
-                return
-        if self.location == 'kitchen' and pygame.Rect(410, 420, 480, 60).collidepoint(event.pos):
-            self._toggle_kitchen()
+        if self.location=='kitchen' and pygame.Rect(600,330,285,110).collidepoint(event.pos):
+            self.queue_interaction('service',None,(740,470))
             return
-        for key, x, y in staff(self.location, self.staff_keys):
-            if abs(mx - x) < 40 and abs(my - y) < 50:
-                self._talk_character(key)
-                return
 
         for v in self.visitors:
             if guest_room(v) != self.location:
                 continue
             if v.state in ('gone', 'leaving', 'entering'):
                 continue
-            if abs(mx - v.x) < 30 and abs(my - v.y) < 30:
+            if abs(mx-v.x)<48 and -105<=my-v.y<=35:
                 if not self.set_destination(v.x+95,v.y):return
                 self.pending_action = 'visitor'
                 self.pending_visitor = v
@@ -445,6 +460,23 @@ class GameScene:
         if 280 <= my <= 630:
             self.pending_action = self.pending_visitor = None
             self.set_destination(max(25,min(mx,1250)),my)
+
+    def queue_interaction(self,kind,payload,point,destination=None):
+        point=tuple(point)
+        if pygame.Vector2(self.player.x,self.player.y).distance_to(point)<=115:
+            self.pending_action=(kind,payload,point,self.location)
+            self._execute_pending_action()
+            return True
+        if not self.set_destination(*(destination or point)):return False
+        self.pending_action=(kind,payload,point,self.location)
+        return True
+
+    def find_staff(self,key):
+        actor=next(((x,y) for k,x,y in self.local_staff() if k==key),None)
+        if actor:
+            self.cast_panel=None
+            self.queue_interaction('staff',key,actor,(1005,355) if key=='atsuko' else actor)
+        else:self.hint_text='Сейчас этого сотрудника здесь нет. Сначала нужно найти его.'
 
     def set_destination(self,x,y):
         obstacles=[r for _,r in tables(self.location,CHAIRS)]+furniture(self.location)
@@ -464,6 +496,16 @@ class GameScene:
             return
 
         action = self.pending_action
+        if isinstance(action,tuple):
+            kind,payload,point,room=action
+            self.pending_action=None
+            if self.location!=room or pygame.Vector2(self.player.x,self.player.y).distance_to(point)>115:
+                self.hint_text='Подойду ближе, прежде чем начинать разговор.'
+                return
+            if kind=='staff':self._talk_character(payload)
+            elif kind=='place':self.inspect_place(payload)
+            elif kind=='service':self._toggle_kitchen()
+            return
 
         if action == 'kitchen':
             if self.player.holding_order and self.player.holding_order.status == OrderStatus.ACCEPTED:
@@ -655,6 +697,7 @@ class GameScene:
             target=self.walk_path[-1] if self.walk_path else (self.player.target_x,self.player.target_y)
             pygame.draw.ellipse(surface,(201,179,126),(round(target[0]-12),round(target[1]+31),24,8),1)
         draw_world_cast(surface,self,CHAIRS)
+        draw_exit_hints(surface,self.location,self.player)
 
         if self.player.holding_order:
             pygame.draw.circle(surface, COLORS['gold_light'],

@@ -51,18 +51,18 @@ def current_objective(scene):
         v=held.visitor
         return Objective(f'Отнести поднос за стол №{v.chair_index+1}','Заказ уже у меня. Сначала обслужу гостя, затем вернусь к разговору.',guest_room(v),(v.x,v.y))
     pending=[v for v in scene.visitors if v.order and v.order.status==OrderStatus.ACCEPTED]
-    if pending:return Objective('Передать напитки Ацуко','Номер столика уже записан. Ацуко приготовит напитки только после передачи заказа.','hall',(1110,315))
+    if pending:return Objective('Передать напитки Ацуко','Номер столика уже записан. Ацуко приготовит напитки только после передачи заказа.','hall',(1110,335))
     ready=[v for v in scene.visitors if v.order and v.order.status==OrderStatus.READY]
     if ready:
         drink=all(d.type=='drink' for d in ready[0].order.dishes)
-        return Objective('Забрать напитки у Ацуко' if drink else 'Забрать готовое на раздаче','Гость ждёт. Отнесу готовое, пока заказ свежий.','hall' if drink else 'kitchen',(1110,315) if drink else (650,450))
+        return Objective('Забрать напитки у Ацуко' if drink else 'Забрать готовое на раздаче','Гость ждёт. Отнесу готовое, пока заказ свежий.','hall' if drink else 'kitchen',(1110,335) if drink else (740,470))
     beat=next_beat(scene)
     # Avoid sending the player to stand idle at a story trigger not yet due.
     if beat and beat['at']<=scene.day.elapsed and scene.day.served>=beat.get('served',0):
         title,reason=BEATS[beat['id']]
         room=beat.get('room',scene.location)
         key=beat.get('portrait')
-        point=next(((x,y) for k,x,y in staff(room,scene.staff_keys) if k==key),())
+        point=next(((x,y) for k,x,y in (scene.local_staff() if room==scene.location else staff(room,scene.staff_keys)) if k==key),())
         if not point and room==scene.location:point=(640,320)
         return Objective(title,reason,room,point)
     if scene.day.served<scene.chapter['target']:

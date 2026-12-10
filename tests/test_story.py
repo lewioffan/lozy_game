@@ -130,7 +130,10 @@ class IntegrationTests(unittest.TestCase):
             button = panel.buttons[i + 1]
             scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
                                                 button=1, pos=button.rect.center))
-            self.assertEqual(scene.story_panel.event['portrait'], key)
+            self.assertIsNone(scene.story_panel)
+            scene.cast_panel=panel
+            scene._talk_character(key)
+            self.assertEqual(scene.story_panel.event['portrait'],key)
             scene.draw(pygame.display.get_surface())
             event = scene.story_panel.event
             while not scene.story_panel.last_text_page:scene.story_panel.advance()

@@ -102,7 +102,7 @@ class ArtUpdateTests(unittest.TestCase):
                 x,y=point
                 return 30<=x<=1250 and 280<=y<=630 and not any(
                     pygame.Rect(x-12,y+12,24,16).colliderect(rect) for rect in obstacles)
-            start=(240,590)
+            start=(760,600) if room=='kitchen' else (240,590)
             self.assertTrue(clear(start),room)
             queue=deque([start]);visited={start}
             while queue:
@@ -112,6 +112,6 @@ class ArtUpdateTests(unittest.TestCase):
                         visited.add(point);queue.append(point)
             targets=[pygame.Rect(bounds).center for _,bounds in doors]
             targets += [CHAIRS[i] for i,_ in tables(room,CHAIRS)]
-            if room=='kitchen':targets.append((650,450))
+            if room=='kitchen':targets.append((740,470))
             for target in targets:
                 self.assertTrue(any(pygame.Vector2(point).distance_to(target)<100 for point in visited),(room,target))

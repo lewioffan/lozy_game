@@ -9,7 +9,7 @@ def walk_frame(sprite,phase):
     result=pygame.Surface((w,h),pygame.SRCALPHA)
     bob=-1 if phase==1 else 0
     result.blit(sprite,(0,bob),pygame.Rect(0,0,w,split))
-    step=1 if phase==1 else -1
-    result.blit(sprite,(0,split+step),pygame.Rect(0,split,middle,h-split))
-    result.blit(sprite,(middle,split-step),pygame.Rect(middle,split,w-middle,h-split))
+    step=5 if phase==1 else -5
+    result.blit(sprite,(-2,split-max(0,step)),pygame.Rect(0,split,middle,h-split))
+    result.blit(sprite,(middle+2,split-min(5,max(0,-step))),pygame.Rect(middle,split,w-middle,h-split))
     return result

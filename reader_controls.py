@@ -71,7 +71,7 @@ class ReaderControls:
             entries=[('Сохранить',lambda:self.open('save')),('Загрузить',lambda:self.open('load')),
                      ('Настройки',lambda:self.open('settings')),('Назад',lambda:self.open('history')),
                      ('Авто: вкл' if self.auto else 'Авто',self.toggle_auto)]
-            for i,(text,fn) in enumerate(entries):add((53+i*152,653,142,27),text,fn)
+            for i,(text,fn) in enumerate(entries):add((52+i*152,666,142,26),text,fn)
         else:
             for i,(text,kind) in enumerate((('Сохранить','save'),('Загрузить','load'),('Настройки','settings'))):
                 add((920+i*115,153,108,30),text,lambda k=kind:self.open(k))
@@ -90,6 +90,7 @@ class ReaderControls:
     def toggle_auto(self):self.auto=not self.auto;READER.idle=0
 
     def handle_event(self,event):
+        if getattr(getattr(self.game.current_scene,'fade',None),'active',False):return True
         if event.type==pygame.KEYDOWN and event.key==pygame.K_ESCAPE:
             self.modal=None if self.modal else 'settings';return True
         for button in self.buttons():
@@ -113,6 +114,7 @@ class ReaderControls:
             READER.idle=0;target.advance()
 
     def draw(self,surface):
+        if getattr(getattr(self.game.current_scene,'fade',None),'active',False) and not self.modal:return
         if self.modal:
             from novel_ui import wrap
             veil=pygame.Surface(surface.get_size(),pygame.SRCALPHA);veil.fill((5,14,17,215));surface.blit(veil,(0,0))

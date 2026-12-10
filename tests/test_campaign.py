@@ -43,6 +43,8 @@ class CampaignTests(unittest.TestCase):
                     upcoming = state.due(day, scene.day.elapsed, scene.day.served)
                     if upcoming and upcoming.get('room'):
                         scene.location = upcoming['room']
+                        actor=next(((x,y) for k,x,y in scene.local_staff() if k==upcoming.get('portrait')),None)
+                        if actor:scene.player.x,scene.player.y=actor
                     scene.update(3000)
                     if scene.story_panel:
                         scene.draw(pygame.display.get_surface())
@@ -86,7 +88,9 @@ class CampaignTests(unittest.TestCase):
                     scene.pending_visitor = scene.player.holding_order.visitor
                     scene._execute_pending_action()
                 else:
-                    ready = scene.kitchen.take_ready()
+                    for visitor in scene.visitors:
+                        if visitor.order and visitor.order.status==OrderStatus.ACCEPTED and all(d.type=='drink' for d in visitor.order.dishes):scene.bar.submit(visitor.order)
+                    ready = scene.kitchen.take_ready() or scene.bar.pickup()
                     if ready:
                         self.assertEqual(ready.status, OrderStatus.READY)
                         scene.player.holding_order = ready
@@ -103,6 +107,8 @@ class CampaignTests(unittest.TestCase):
             upcoming = game.story.due(1, scene.day.elapsed, scene.day.served)
             if upcoming and upcoming.get('room') and scene.player.holding_order is None:
                 scene.location = upcoming['room']
+                actor=next(((x,y) for k,x,y in scene.local_staff() if k==upcoming.get('portrait')),None)
+                if actor:scene.player.x,scene.player.y=actor
             scene.update(1000)
         self.assertEqual(ended, [1])
         self.assertGreaterEqual(scene.day.served, 2)

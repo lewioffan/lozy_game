@@ -81,11 +81,11 @@ class ObjectExplorationTests(unittest.TestCase):
         place=PLACES[0]
         self.scene.handle_event(pygame.event.Event(pygame.MOUSEMOTION,pos=place.point,rel=(0,0),buttons=(0,0,0)))
         self.assertIsNone(self.scene.story_panel)
-        self.scene.player.x,self.scene.player.y=235,500
+        self.scene.player.x,self.scene.player.y=place.point[0],place.point[1]+65
         self.scene.handle_event(pygame.event.Event(pygame.KEYDOWN,key=pygame.K_e))
         self.assertEqual(self.scene.story_panel.event['id'],place_event(place)['id'])
         self.read_and_answer()
-        self.scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,pos=place.point,button=1))
+        self.scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,pos=(place.bounds[0]+2,place.bounds[1]+2),button=1))
         self.assertTrue(self.scene.dialogue.visible)
 
     def test_object_notes_survive_checkpoint(self):

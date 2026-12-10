@@ -69,7 +69,7 @@ class CastPanel:
         self.buttons = [Button(1040, 40, 190, 40, 'ЗАКРЫТЬ · C', self.small, self.close)]
         for i, key in enumerate(self.visible_keys):
             self.buttons.append(Button(70 + i * 405, 530, 330, 42, 'ПОГОВОРИТЬ', self.font,
-                                       lambda k=key: self.scene._talk_character(k)))
+                                       lambda k=key: self.scene.find_staff(k)))
 
         for i, key in enumerate(self.visible_keys):
             if key in WAITERS:

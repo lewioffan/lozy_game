@@ -5,8 +5,8 @@ from fonts import get_font, get_dialogue_font
 from ui import Button
 from reading import READER
 
-DIALOGUE_RECT = pygame.Rect(35, 452, 800, 240)
-CHOICE_RECTS = [pygame.Rect(865, 462 + i * 112, 380, 100) for i in range(2)]
+DIALOGUE_RECT = pygame.Rect(24, 486, 1232, 218)
+CHOICE_RECTS = [pygame.Rect(816, 324 + i * 76, 438, 68) for i in range(2)]
 
 
 def wrap(text, font, width):
@@ -25,8 +25,8 @@ def wrap(text, font, width):
 
 
 def text_pages(text, font):
-    lines = wrap(text, font, 744)
-    return [lines[i:i + 5] for i in range(0, len(lines), 5)]
+    lines = wrap(text, font, 1176)
+    return [lines[i:i + 4] for i in range(0, len(lines), 4)]
 
 
 class ChoiceButton(Button):
@@ -86,10 +86,10 @@ def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(),
     pygame.draw.rect(panel,(18,32,34,245),panel.get_rect(),border_radius=14)
     surface.blit(panel, DIALOGUE_RECT)
     pygame.draw.rect(surface, (181,155,100), DIALOGUE_RECT, 1, border_radius=14)
-    surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (62, 464))
+    surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (52, 499))
     READER.show(speaker,pages[page],(speaker,text,page,portrait,thought))
     for i, line in enumerate(READER.shown_lines()):
-        surface.blit(font.render(line, True, COLORS['cream']), (62, 504 + i * 27))
+        surface.blit(font.render(line, True, COLORS['cream']), (52, 539 + i * 27))
     if READER.complete:
         for button in buttons:button.draw(surface)
     return len(pages)

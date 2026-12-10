@@ -1,7 +1,7 @@
-"""Walkable rooms, visible doors and furniture shared by mouse and E interaction."""
+"""Walkable rooms, proximity-only exits and furniture shared by mouse and E interaction."""
 import pygame
 from fonts import get_font
-from room_art import room_background, draw_table, furniture, WOOD, INK, BRASS, CREAM
+from room_art import room_background, furniture, WOOD, INK, BRASS, CREAM
 
 NAMES = {'hall': 'Обеденный зал', 'terrace': 'Терраса',
          'corridor': 'Коридор к кухне', 'kitchen': 'Кухня'}
@@ -9,8 +9,8 @@ NAMES = {'hall': 'Обеденный зал', 'terrace': 'Терраса',
 DOORS = {
     'hall': [('terrace', (25, 510, 145, 85)), ('corridor', (25, 265, 145, 85))],
     'terrace': [('hall', (25, 510, 145, 85))],
-    'corridor': [('hall', (25, 510, 145, 85)), ('kitchen', (1080, 270, 165, 85))],
-    'kitchen': [('corridor', (25, 510, 145, 85))],
+    'corridor': [('hall', (25, 510, 145, 85)), ('kitchen', (1100, 390, 145, 85))],
+    'kitchen': [('corridor', (1080, 570, 165, 65))],
 }
 
 
@@ -19,45 +19,31 @@ def guest_room(visitor):
 
 
 def staff(room, keys):
-    return {'hall': [(keys[0], 300, 315), (keys[1], 900, 320), ('atsuko', 1110, 315)],
+    return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 335)],
             'corridor': [('olli', 630, 330)],
-            'kitchen': [('morris', 760, 260)], 'terrace': [('konrard', 1020, 325)]}[room]
+            'kitchen': [('morris', 720, 450)], 'terrace': [('konrard', 1020, 325)]}[room]
 
 
 ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),
             'corridor':(243,237,220),'kitchen':(244,255,239)}
 
 def tables(room, chairs):
-    indices = range(4) if room == 'hall' else range(4, 6) if room == 'terrace' else []
-    return [(i, pygame.Rect(chairs[i][0] - 64, chairs[i][1] + 12, 128, 62)) for i in indices]
+    from scenic_objects import table_bounds
+    return table_bounds(room)
 
 
-def draw_room(surface, room, chairs):
+def draw_room(surface,room,chairs):
     surface.blit(room_background(room),(0,0))
-    font=get_font('ui',16)
-    title=get_font('ui',25,True).render(NAMES[room],True,CREAM)
-    plaque=pygame.Rect(24,153,title.get_width()+30,39)
-    pygame.draw.rect(surface,INK,plaque)
-    pygame.draw.rect(surface,BRASS,plaque,2)
-    surface.blit(title,(39,160))
-    for i,rect in tables(room,chairs):
-        cx,cy=chairs[i]
-        pygame.draw.rect(surface,INK,(cx-24,cy-13,48,33),border_radius=9)
-        pygame.draw.rect(surface,(99,49,68),(cx-20,cy-10,40,27),border_radius=7)
-        pygame.draw.rect(surface,BRASS,(cx-24,cy-13,48,33),1,border_radius=9)
-        draw_table(surface,rect,i+1)
-        surface.blit(font.render(str(i+1),True,CREAM),(rect.x,rect.bottom+5))
-    if room=='kitchen':
-        label=font.render('РАЗДАЧА · E / клик',True,CREAM)
-        surface.blit(label,label.get_rect(center=(650,452)))
+
+
+def draw_exit_hints(surface,room,player):
     for destination,bounds in DOORS[room]:
         rect=pygame.Rect(bounds)
-        # Compact doorway plaque rather than a flat wall-sized button.
-        label=get_font('ui',14).render(NAMES[destination]+'  →',True,CREAM)
-        plaque=pygame.Rect(rect.x,rect.centery-18,rect.w,36)
-        pygame.draw.rect(surface,(23,35,36),plaque,border_radius=5)
-        pygame.draw.line(surface,BRASS,(plaque.x+8,plaque.bottom),(plaque.right-8,plaque.bottom),1)
-        surface.blit(label,label.get_rect(center=plaque.center))
+        if pygame.Vector2(player.x,player.y).distance_to(rect.center)<=105:
+            center=rect.center
+            pygame.draw.circle(surface,(20,37,38),center,16)
+            label=get_font('ui',17).render('E',True,CREAM)
+            surface.blit(label,label.get_rect(center=center))
 
 
 def move_player(player, dx, dy, dt, obstacles):

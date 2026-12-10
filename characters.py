@@ -58,17 +58,17 @@ class Character:
             # Scale the common canvas, not individual opaque bounds: preserving
             # the neck and foot lines is essential to matching proportions.
             sprite=self.world_chibi
-            scaled=pygame.transform.scale(sprite,(64,83))
+            scaled=pygame.transform.scale(sprite,(104,136))
             if facing != self.native_facing:
                 scaled = pygame.transform.flip(scaled, True, False)
             self._world_frames[facing] = scaled
         sprite = self._world_frames[facing]
         if moving:
-            phase=int(animation_ms//110)%4
+            phase=int(animation_ms//140)%4
             key=(facing,phase)
             if key not in self._walk_frames:self._walk_frames[key]=walk_frame(sprite,phase)
             sprite=self._walk_frames[key]
-        ground_shadow(surface,center_x,center_y+39)
+        ground_shadow(surface,center_x,center_y+39,width=48)
         if not moving:
             # Tiny breathing/weight shift, deterministically staggered per actor.
             now=pygame.time.get_ticks()+sum(map(ord,self.name))*31

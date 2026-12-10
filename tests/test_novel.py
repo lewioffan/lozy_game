@@ -64,7 +64,8 @@ class NovelTests(unittest.TestCase):
             panel=StoryPanel(self.scene,dict(event,source='SECRET MANUSCRIPT FILE'))
             self.finish_reading(panel)
             for button in panel.buttons:
-                self.assertGreater(button.rect.left,DIALOGUE_RECT.right)
+                self.assertLessEqual(button.rect.bottom,DIALOGUE_RECT.top)
+                self.assertGreater(button.rect.left,DIALOGUE_RECT.centerx)
                 self.assertLessEqual(button.rect.right,1280)
                 self.assertLessEqual(button.rect.bottom,720)
             with patch('story_ui.draw_novel') as render:
@@ -75,6 +76,7 @@ class NovelTests(unittest.TestCase):
         self.state.seen.add('contract')
         self.scene.day.elapsed=6000
         self.scene.location='corridor'
+        self.scene.player.x,self.scene.player.y=630,360
         self.scene.story_cooldown_ms=2000
         self.scene.update(1000)
         self.assertIsNone(self.scene.story_panel)

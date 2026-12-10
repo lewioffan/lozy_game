@@ -23,7 +23,7 @@ def snapshot(game):
     from scenes.prologue import Prologue
     from scenes.game_scene import GameScene
     scene=game.current_scene
-    result={'version':1,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
+    result={'version':1,'layout':2,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
             'story':plain(asdict(game.story))}
     if isinstance(scene,Prologue):
         result.update(kind='prologue',page=scene.page,text_page=scene.text_page,
@@ -97,6 +97,22 @@ def restore(game,data):
         scene.player.moving=False;scene.player.rect=pygame.Rect(scene.player.x,scene.player.y,40,40)
         scene.player.holding_order=scene.visitors[data['holding']].order if data['holding'] is not None else None
         for key,value in data['timers'].items():setattr(scene,key,value)
+        if data.get('layout',1)<2:
+            from scenes.game_scene import CHAIRS
+            from locations import tables
+            from room_art import furniture
+            from wayfinding import clear
+            for visitor in scene.visitors:
+                if visitor.state in ('sitting','thinking','waiting','eating'):
+                    visitor.x,visitor.y=CHAIRS[visitor.chair_index]
+                    visitor.target_x,visitor.target_y=visitor.x,visitor.y
+            obstacles=[r for _,r in tables(scene.location,CHAIRS)]+furniture(scene.location)
+            if not clear((scene.player.x,scene.player.y),obstacles):
+                legal=[(x,y) for x in range(30,1251,20) for y in range(280,631,20) if clear((x,y),obstacles)]
+                if legal:
+                    scene.player.x,scene.player.y=min(legal,key=lambda p:(p[0]-scene.player.x)**2+(p[1]-scene.player.y)**2)
+                    scene.player.move_to(scene.player.x,scene.player.y)
+                    scene.player.rect.topleft=(scene.player.x,scene.player.y)
         if data.get('panel'):
             saved=data['panel'];event=dict(saved['event'])
             if saved['visitor'] is not None:event['visitor']=scene.visitors[saved['visitor']]
