@@ -77,7 +77,7 @@ class ObjectExplorationTests(unittest.TestCase):
         self.assertIs(self.scene.player.holding_order,order)
         self.assertEqual(self.state.clues,[])
 
-    def test_nearby_e_and_click_work_hover_does_not(self):
+    def test_nearby_e_works_click_and_hover_do_not(self):
         place=PLACES[0]
         self.scene.handle_event(pygame.event.Event(pygame.MOUSEMOTION,pos=place.point,rel=(0,0),buttons=(0,0,0)))
         self.assertIsNone(self.scene.story_panel)
@@ -86,6 +86,8 @@ class ObjectExplorationTests(unittest.TestCase):
         self.assertEqual(self.scene.story_panel.event['id'],place_event(place)['id'])
         self.read_and_answer()
         self.scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,pos=(place.bounds[0]+2,place.bounds[1]+2),button=1))
+        self.assertFalse(self.scene.dialogue.visible)
+        self.scene.handle_event(pygame.event.Event(pygame.KEYDOWN,key=pygame.K_e))
         self.assertTrue(self.scene.dialogue.visible)
 
     def test_object_notes_survive_checkpoint(self):
@@ -99,7 +101,7 @@ class ObjectExplorationTests(unittest.TestCase):
 
     def test_new_emotions_are_tied_to_choices(self):
         expected=[('fireplace','bri','neutral','warm'),('spoons','reyn','stern','stern'),
-                  ('liam_contacts','liam','wary','neutral'),('contract','faas','neutral','amused')]
+                  ('liam_contacts','liam','wary','neutral'),('contract','faas','neutral','neutral')]
         for event_id,actor,opening,reply in expected:
             self.assertEqual(expression_for({'id':event_id}),opening)
             self.assertEqual(expression_for({'id':event_id},0),reply)

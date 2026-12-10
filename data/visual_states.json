@@ -1,0 +1,17 @@
+{
+  "heroine": {
+    "back": "heroine_back.png",
+    "turn": "heroine_turn.png"
+  },
+  "olli": {
+    "back": "olli_back.png",
+    "turn": "olli_turn.png"
+  },
+  "atsuko": {
+    "back": "atsuko_back.png",
+    "turn": "atsuko_turn.png"
+  },
+  "morris": {
+    "back": "morris_back.png"
+  }
+}

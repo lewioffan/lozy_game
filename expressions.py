@@ -11,7 +11,7 @@ PORTRAITS = {
 }
 # opening expression, reactions for choice 1 and choice 2
 SCENE_EXPRESSIONS = {
-    'contract': ('neutral', ('amused', 'neutral')),
+    'contract': ('neutral', ('neutral', 'neutral')),
     'fireplace': ('neutral', ('warm', 'neutral')),
     'fringe': ('amused', ('neutral', 'amused')),
     'liam_contacts': ('wary', ('neutral', 'neutral')),
@@ -20,8 +20,8 @@ SCENE_EXPRESSIONS = {
     'knife': ('stern', ('stern', 'stern')),
     'flyers': ('warm', ('warm', 'warm')),
     'own_records': ('wary', ('neutral', 'wary')),
-    'first_shift': ('warm', ('warm', 'warm')),
-    'bar_intro': ('neutral', ('amused', 'neutral')),
+    'first_shift': ('neutral', ('neutral', 'neutral')),
+    'bar_intro': ('neutral', ('neutral', 'neutral')),
     'ticket': ('concerned', ('neutral', 'neutral')),
     'home_bills': ('worried', ('worried', 'neutral')),
     'bouquet': ('warm', ('warm', 'serious')),

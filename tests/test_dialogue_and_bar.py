@@ -24,9 +24,9 @@ class DialogueBarTests(unittest.TestCase):
     def test_contract_attributes_each_spoken_line(self):
         event=next(e for e in CAMPAIGN_EVENTS if e['id']=='contract')
         turns=turns_for(event)
-        self.assertEqual([t.portrait for t in turns if t.text.startswith('—')],['faas','faas','heroine'])
+        self.assertEqual([t.portrait for t in turns if t.text.startswith('—')],['faas','faas','heroine','faas','faas'])
         self.assertTrue(all(t.text.count('\n')==0 for t in turns))
-        self.assertEqual([t.portrait for t in turns_for(event,0) if t.text.startswith('—')],['heroine','faas'])
+        self.assertEqual([t.portrait for t in turns_for(event,0) if t.text.startswith('—')],['heroine','faas','heroine','faas','faas'])
 
     def test_all_authored_events_split_at_line_breaks(self):
         for event in CAMPAIGN_EVENTS:

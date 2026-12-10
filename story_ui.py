@@ -11,7 +11,8 @@ from novel_ui import wrap, text_pages, draw_novel, ChoiceButton, CHOICE_RECTS, D
 
 def journal_entries(state):
     # No outline, future chapters, hidden factions, route labels or source notes.
-    return ['Записи Делоне',f"Сервис: {state.skills.get('service',0)} · Чуткость: {state.skills.get('empathy',0)} · Самообладание: {state.skills.get('resolve',0)}", ''] + (list(state.clues) or ['Пока нечего записывать.'])
+    from progression import profile_entries
+    return ['Записи Делоне']+profile_entries(state)+['']+(list(state.clues) or ['Пока нечего записывать.'])
 
 
 class StoryPanel:
@@ -67,7 +68,7 @@ class StoryPanel:
         elif self.reply is not None:
             self.buttons = [ChoiceButton(CHOICE_RECTS[0], 'Далее · Enter', self.close)]
         else:
-            self.buttons = [ChoiceButton(CHOICE_RECTS[i], f"{i+1}. {option['text']}",
+            self.buttons = [ChoiceButton(CHOICE_RECTS[i], f"{i+1}. {option['text']}" + (' ['+__import__('progression').requirement_label(option)+']' if option.get('requires') else ''),
                                         lambda o=option: self.select(o))
                             for i, option in enumerate(self.event['choices'])]
 
@@ -81,6 +82,10 @@ class StoryPanel:
 
     def select(self, option):
         if self.reply is not None or not self.last_text_page:
+            return
+        from progression import requirements_met,requirement_label
+        if not requirements_met(self.scene.game.story,option):
+            self.effect_label='Нужно: '+requirement_label(option)
             return
         if self.scene.game.story.apply(self.event['id'], option):
             self.effect_label=consequence_text(option)

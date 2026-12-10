@@ -79,7 +79,8 @@ def restore(game,data):
         number=data['day']['number']
         if type(number) is not int or not 1<=number<=10:raise ValueError('Неверная глава.')
         scene=GameScene(context,number);vars(scene.day).update(data['day'])
-        if data['location'] not in ('hall','terrace','corridor','kitchen'):raise ValueError('Неверная комната.')
+        from locations import NAMES
+        if data['location'] not in NAMES:raise ValueError('Неверная комната.')
         scene.location=data['location'];scene.visitors=[]
         menu={d.id:d for d in scene.dishes}
         for item in data['visitors']:

@@ -22,6 +22,10 @@ def with_consequences(event,state):
     first,second=event['choices']
     first['skills']={'service':1,'empathy':1}
     second['skills']={'resolve':1}
+    # Later-day cooperation offers real stat-gated alternatives; boundaries stay open.
+    if event.get('day',1)>=2:
+        skill='resolve' if event['day']%3==0 else 'service' if key in ('morris','liam','atsuko') else 'empathy'
+        first['requires']={skill:min(5,2+(event['day']-2)//2)}
     first['trust']={name:2}
     # Firm boundaries are not punished; they build a different sort of rapport.
     second['trust']={name:1}
@@ -36,7 +40,7 @@ def with_consequences(event,state):
 
 def consequence_text(option):
     labels={'service':'Сервис','empathy':'Чуткость','resolve':'Самообладание'}
-    parts=[f'{name}: доверие +{n}' for name,n in option.get('trust',{}).items() if n>0]
+    parts=[f'{name}: доверие {n:+}' for name,n in option.get('trust',{}).items() if n]
     parts += [f'{labels[k]} +{n}' for k,n in option.get('skills',{}).items() if n]
     if option.get('suspicion'):parts.append(f"Подозрение {option['suspicion']:+}")
     return ' · '.join(parts)

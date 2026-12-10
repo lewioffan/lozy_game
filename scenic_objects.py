@@ -39,7 +39,14 @@ OBJECTS={
 }
 
 
-def objects(room):return OBJECTS[room]
+OBJECTS['foyer']=(
+ PaintedObject('reception',((590,315),(795,315),(795,435),(590,435)),(590,360,205,75),435),
+ PaintedObject('stairs_left',((380,160),(580,160),(580,420),(380,420)),(380,280,200,115),420),
+ PaintedObject('stairs_right',((860,160),(1060,160),(1060,470),(860,470)),(860,280,200,150),470),
+)
+
+
+def objects(room):return OBJECTS.get(room,())
 
 
 def table_bounds(room):

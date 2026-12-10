@@ -68,7 +68,7 @@ class CastPanel:
     def _build_buttons(self):
         self.buttons = [Button(1040, 40, 190, 40, 'ЗАКРЫТЬ · C', self.small, self.close)]
         for i, key in enumerate(self.visible_keys):
-            self.buttons.append(Button(70 + i * 405, 530, 330, 42, 'ПОГОВОРИТЬ', self.font,
+            self.buttons.append(Button(70 + i * 405, 530, 330, 42, 'НАЙТИ НА КАРТЕ', self.font,
                                        lambda k=key: self.scene.find_staff(k)))
 
         for i, key in enumerate(self.visible_keys):
@@ -107,6 +107,11 @@ class CastPanel:
             name = self.font.render(character.name, True, COLORS['gold_light'])
             surface.blit(name, name.get_rect(center=(card.centerx, 145)))
             role = {'morris': 'Шеф-повар', 'olli': 'Старший официант', 'atsuko': 'Бар', 'konrard': 'Охрана', 'faas': 'Бухгалтерия', 'bri': 'Руководство', 'reyn': 'Руководство'}.get(key, 'Сотрудник')
+            from progression import relationship_status
+            status=relationship_status(self.scene.game.story.trust.get(character.name,0))
+            surface.blit(self.small.render(status,True,COLORS['cream']),(x+18,487))
+            note='Помнит мои границы.' if f'social_{key}_boundaries' in self.scene.game.story.flags else 'Мы помогали друг другу.' if f'social_{key}_cooperate' in self.scene.game.story.flags else 'Пока только знакомимся.'
+            surface.blit(self.small.render(note,True,COLORS['cream']),(x+18,510))
             role_label = self.small.render(role, True, COLORS['cream'])
             surface.blit(role_label, role_label.get_rect(center=(card.centerx, 177)))
             for image, box in [(character.full, pygame.Rect(x + 110, 200, 225, 310)),

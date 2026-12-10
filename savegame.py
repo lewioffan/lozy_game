@@ -52,7 +52,7 @@ def read_checkpoint(path=None):
         skills=raw.get('skills',dict(service=0,empathy=0,resolve=0))
         if not isinstance(skills,dict) or any(k not in ('service','empathy','resolve') or type(v) is not int or not 0<=v<=10 for k,v in skills.items()):return None
         trust = raw['trust']
-        if not isinstance(trust, dict) or any(not isinstance(k, str) or type(v) is not int or not 0 <= v <= 10 for k, v in trust.items()):
+        if not isinstance(trust, dict) or any(not isinstance(k, str) or type(v) is not int or not -5 <= v <= 10 for k, v in trust.items()):
             return None
         for key in ['clues', 'seen', 'history', 'flags']:
             if not isinstance(raw[key], list) or not all(isinstance(v, str) for v in raw[key]):

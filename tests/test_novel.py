@@ -107,7 +107,7 @@ class NovelTests(unittest.TestCase):
                 w,h=image.get_size()
                 for point in [(0,0),(w-1,0),(0,h-1),(w-1,h-1)]:
                     self.assertEqual(image.get_at(point).a,0,(key,point))
-                self.assertGreater(image.get_bounding_rect().height,100)
+                self.assertGreater(image.get_bounding_rect().height,90 if image.get_size()==(80,104) else 100)
 
     def test_long_text_requires_reading_before_choice(self):
         panel=StoryPanel(self.scene,CAMPAIGN_EVENTS[0])

@@ -66,6 +66,9 @@ OPTIONAL_VOICES={
 
 
 def turns_for(event, reply_index=None):
+    from chapter_one import FIRST_CHAPTER
+    if event['id'] in FIRST_CHAPTER:
+        return [Turn(**turn) for turn in FIRST_CHAPTER[event['id']][0 if reply_index is None else reply_index+1]]
     text=event['text'] if reply_index is None else event['choices'][reply_index]['reply']
     primary=event.get('portrait','heroine')
     slot=0 if reply_index is None else reply_index+1

@@ -1,4 +1,6 @@
 import math
+import json
+from pathlib import Path
 from functools import lru_cache
 import pygame
 from sprite_style import unified_chibi, ground_shadow
@@ -17,6 +19,7 @@ class Character:
         self.native_facing = 'right'
         self._world_frames = {}
         self._walk_frames = {}
+        self.states = {}
 
     def _load(self,path):
         return load_character_image(path)
@@ -47,25 +50,26 @@ class Character:
     def portrait_for(self, expression='neutral'):
         return self.expressions.get(expression) or self.full
 
-    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None, moving=False, animation_ms=0, ambient=None):
+    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None, moving=False, animation_ms=0, ambient=None, state='idle'):
         """Рисует чиби с центром в точке (center_x, center_y)."""
         if self.chibi is None:
             pygame.draw.rect(surface, (100, 100, 200),
                              (center_x - 15, center_y - 20, 30, 40))
             return
         facing = facing or self.native_facing
-        if facing not in self._world_frames:
+        cache_key=facing if state=='idle' else (state,facing)
+        if cache_key not in self._world_frames:
             # Scale the common canvas, not individual opaque bounds: preserving
             # the neck and foot lines is essential to matching proportions.
-            sprite=self.world_chibi
+            sprite=self.states.get(state,self.world_chibi)
             scaled=pygame.transform.scale(sprite,(104,136))
             if facing != self.native_facing:
                 scaled = pygame.transform.flip(scaled, True, False)
-            self._world_frames[facing] = scaled
-        sprite = self._world_frames[facing]
+            self._world_frames[cache_key] = scaled
+        sprite = self._world_frames[cache_key]
         if moving:
             phase=int(animation_ms//140)%4
-            key=(facing,phase)
+            key=(cache_key,phase)
             if key not in self._walk_frames:self._walk_frames[key]=walk_frame(sprite,phase)
             sprite=self._walk_frames[key]
         ground_shadow(surface,center_x,center_y+39,width=48)
@@ -124,6 +128,9 @@ def create_characters():
         if key not in ('red_girl', 'blue_girl', 'hawaii_guy'):
             character.key = key
             if character.chibi is not None:character.world_chibi=unified_chibi(character.chibi,key)
+            for state,filename in state_registry().get(key,{}).items():
+                image=character._load(str(Path(__file__).resolve().parent/'assets/images'/filename))
+                if image is not None:character.states[state]=image
             character.native_facing = NATIVE_FACING.get(key, 'right')
             for expression, filename in PORTRAITS.get(key, {}).items():
                 image = character._load(f'assets/images/{filename}')
@@ -140,3 +147,10 @@ def load_character_image(path):
         return Character._remove_solid_bg(None,image)
     except FileNotFoundError:
         return None
+
+
+@lru_cache(maxsize=1)
+def state_registry():
+    path=Path(__file__).resolve().parent/'data/visual_states.json'
+    if not path.exists():return {}
+    return json.loads(path.read_text(encoding='utf-8'))

@@ -22,6 +22,7 @@ def body_parts(source,key):
 
 
 def unified_chibi(source,key):
+    if source.get_size()==(80,104):return source.copy()
     bounds=source.get_bounding_rect(min_alpha=10)
     if not bounds.width or not bounds.height:return source
     head,body=body_parts(source,key)

@@ -149,6 +149,8 @@ class CampaignTests(unittest.TestCase):
         from models import OrderStatus
         game = SimpleNamespace(story=StoryState())
         scene = GameScene(game)
+        scene.local_staff=lambda:[('phil',300,400),('polly',300,400)]
+        scene.player.x,scene.player.y=300,450
         self.assertIn('Сначала', scene._request_help('phil'))
         game.story.trust['Фил'] = 1
         self.assertIn('не потрачена', scene._request_help('phil'))
@@ -196,9 +198,12 @@ class CampaignTests(unittest.TestCase):
         from fonts import get_font
         font = get_font('ui', 20)
         for event in EVENTS:
-            self.assertLessEqual(len(wrap(event['text'], font, 850)), 9, event['id'])
+            from dialogue_turns import turns_for
+            for turn in turns_for(event):
+                self.assertLessEqual(len(wrap(turn.text, font, 850)), 9, event['id'])
             for option in event['choices']:
-                self.assertLessEqual(len(wrap(option['reply'], font, 850)), 10, event['id'])
+                for turn in turns_for(event,event['choices'].index(option)):
+                    self.assertLessEqual(len(wrap(turn.text, font, 850)), 10, event['id'])
                 self.assertLessEqual(font.size(option['text'])[0], 820, event['id'])
 
 

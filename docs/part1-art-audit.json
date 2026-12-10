@@ -1,0 +1,2848 @@
+{
+  "heroine_full.png": {
+    "kind": "portrait",
+    "character": "heroine",
+    "before": {
+      "size": [
+        768,
+        1376
+      ],
+      "bounds": [
+        0,
+        0,
+        768,
+        1376
+      ],
+      "foot": 1376,
+      "opaque_pixels": 1056768,
+      "transparent_pixels": 0,
+      "corner_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "pure_magenta_pixels": 804959,
+      "exposed_white": 0,
+      "exposed_purple": 4285
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        101,
+        24,
+        183,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 75071,
+      "transparent_pixels": 219841,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "c06e49fe20bbb9f22bcbd9ae87ad61b49b057564b1cdf4e52b20fe8f0a167807"
+  },
+  "heroine_chibi.png": {
+    "kind": "chibi",
+    "character": "heroine",
+    "before": {
+      "size": [
+        1239,
+        1269
+      ],
+      "bounds": [
+        339,
+        208,
+        596,
+        973
+      ],
+      "foot": 1181,
+      "opaque_pixels": 370163,
+      "transparent_pixels": 1202128,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3234,
+      "transparent_pixels": 5086,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "2b4f703b982c172dd7acb31137262489640ddc5647f159ad1ff4fbca6715adfd"
+  },
+  "guest_red_full.png": {
+    "kind": "portrait",
+    "character": "bri",
+    "before": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bounds": [
+        312,
+        41,
+        400,
+        1460
+      ],
+      "foot": 1501,
+      "opaque_pixels": 319895,
+      "transparent_pixels": 1252969,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        95,
+        25,
+        196,
+        719
+      ],
+      "foot": 744,
+      "opaque_pixels": 77690,
+      "transparent_pixels": 217222,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "de08edc347447f7a17816f5f25b87e1b702ddf38c63a6e989c165c25a1e5a5d5"
+  },
+  "guest_red_chibi.png": {
+    "kind": "chibi",
+    "character": "bri",
+    "before": {
+      "size": [
+        1240,
+        1269
+      ],
+      "bounds": [
+        336,
+        216,
+        576,
+        912
+      ],
+      "foot": 1128,
+      "opaque_pixels": 336855,
+      "transparent_pixels": 1236705,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3203,
+      "transparent_pixels": 5117,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "49abbfc505afe1f0a6853f266cabf2149c8cb46ed863dc31d22079399e67dc11"
+  },
+  "guest_blue_full.png": {
+    "kind": "portrait",
+    "character": "reyn",
+    "before": {
+      "size": [
+        1024,
+        1536
+      ],
+      "bounds": [
+        286,
+        85,
+        442,
+        1430
+      ],
+      "foot": 1515,
+      "opaque_pixels": 346751,
+      "transparent_pixels": 1226113,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1990,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        81,
+        24,
+        223,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 88039,
+      "transparent_pixels": 206873,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "30242fd2cf00ca0314c0863f929907783f730f5f28345d8f9fcf82382b3e4a72"
+  },
+  "guest_blue_chibi.png": {
+    "kind": "chibi",
+    "character": "reyn",
+    "before": {
+      "size": [
+        1239,
+        1269
+      ],
+      "bounds": [
+        344,
+        222,
+        553,
+        911
+      ],
+      "foot": 1133,
+      "opaque_pixels": 295758,
+      "transparent_pixels": 1276533,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1275,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3317,
+      "transparent_pixels": 5003,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "ca16f3352f3da78af339497b73b1004eb4b60579bfc69213f66bbd6cce0b18cf"
+  },
+  "guest_hawaii_full.png": {
+    "kind": "portrait",
+    "character": "faas",
+    "before": {
+      "size": [
+        1024,
+        1535
+      ],
+      "bounds": [
+        346,
+        45,
+        406,
+        1434
+      ],
+      "foot": 1479,
+      "opaque_pixels": 372997,
+      "transparent_pixels": 1198843,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1661,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        90,
+        24,
+        203,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 94023,
+      "transparent_pixels": 200889,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "054496e79078545375c4dd9ce496393776b9bcdfe16dc76b87d00a15f68b259c"
+  },
+  "guest_hawaii_chibi.png": {
+    "kind": "chibi",
+    "character": "faas",
+    "before": {
+      "size": [
+        1239,
+        1269
+      ],
+      "bounds": [
+        342,
+        235,
+        565,
+        936
+      ],
+      "foot": 1171,
+      "opaque_pixels": 322240,
+      "transparent_pixels": 1250051,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1231,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3096,
+      "transparent_pixels": 5224,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "f43c7bdaf81760d3c2480ad0491b873d4abd725b6142ac277aa03f3de6a56335"
+  },
+  "phil_full.png": {
+    "kind": "portrait",
+    "character": "phil",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        244,
+        46,
+        403,
+        1188
+      ],
+      "foot": 1234,
+      "opaque_pixels": 236471,
+      "transparent_pixels": 829081,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1950
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        244,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 86757,
+      "transparent_pixels": 208155,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "dc41e1d8a46fbea5065208132ad2bad792ffa363d6553643029c890478977ec4"
+  },
+  "phil_chibi.png": {
+    "kind": "chibi",
+    "character": "phil",
+    "before": {
+      "size": [
+        1024,
+        1049
+      ],
+      "bounds": [
+        261,
+        115,
+        501,
+        847
+      ],
+      "foot": 962,
+      "opaque_pixels": 256818,
+      "transparent_pixels": 817358,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        13,
+        4,
+        54,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3103,
+      "transparent_pixels": 5217,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "25dc418941123606084f819135bb1eaa87dc795b6c0e4271d7671a00c29c9786"
+  },
+  "ruby_full.png": {
+    "kind": "portrait",
+    "character": "ruby",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        256,
+        47,
+        360,
+        1187
+      ],
+      "foot": 1234,
+      "opaque_pixels": 239262,
+      "transparent_pixels": 826290,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2059
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        83,
+        24,
+        218,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 87888,
+      "transparent_pixels": 207024,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "65a093d2ebf0c0cc53fd44003bb77f75d61b44426e6f093f74e9862f10e116ab"
+  },
+  "ruby_chibi.png": {
+    "kind": "chibi",
+    "character": "ruby",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        160,
+        90,
+        562,
+        1075
+      ],
+      "foot": 1165,
+      "opaque_pixels": 373740,
+      "transparent_pixels": 691812,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        16,
+        4,
+        49,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3243,
+      "transparent_pixels": 5077,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "3fd1eac60d5f080bfb4fc31828fc51ffae239b4220dc3c2a4fba520f8363298f"
+  },
+  "dori_full.png": {
+    "kind": "portrait",
+    "character": "dori",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        234,
+        17,
+        417,
+        1219
+      ],
+      "foot": 1236,
+      "opaque_pixels": 260181,
+      "transparent_pixels": 805371,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 3364
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        69,
+        24,
+        246,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 90675,
+      "transparent_pixels": 204237,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "ea55e1802caf4a6fd8871e82a7ffcc9be011e267e9803b8137e9387283cacb67"
+  },
+  "dori_chibi.png": {
+    "kind": "chibi",
+    "character": "dori",
+    "before": {
+      "size": [
+        1024,
+        1049
+      ],
+      "bounds": [
+        245,
+        57,
+        613,
+        918
+      ],
+      "foot": 975,
+      "opaque_pixels": 348971,
+      "transparent_pixels": 725205,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 2970,
+      "transparent_pixels": 5350,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "c360e92f94f87468b4ab9d152b25e64b5f2ac2c0993c66f60eaef06cd3c3061e"
+  },
+  "julie_full.png": {
+    "kind": "portrait",
+    "character": "julie",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        213,
+        46,
+        434,
+        1186
+      ],
+      "foot": 1232,
+      "opaque_pixels": 244823,
+      "transparent_pixels": 820729,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2688
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        61,
+        24,
+        263,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 90085,
+      "transparent_pixels": 204827,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "60488510e7ac66a261a8d2dfb8ae4898ce3760e749223d0adc63f504d7490fa1"
+  },
+  "julie_chibi.png": {
+    "kind": "chibi",
+    "character": "julie",
+    "before": {
+      "size": [
+        1024,
+        1049
+      ],
+      "bounds": [
+        250,
+        90,
+        557,
+        891
+      ],
+      "foot": 981,
+      "opaque_pixels": 347809,
+      "transparent_pixels": 726367,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        55,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3220,
+      "transparent_pixels": 5100,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "6c25135acab810338e5ccc7cabd4ceb9d1ac502bcceda87b5143f6f85b519d8f"
+  },
+  "polly_full.png": {
+    "kind": "portrait",
+    "character": "polly",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        76,
+        46,
+        593,
+        1187
+      ],
+      "foot": 1233,
+      "opaque_pixels": 315704,
+      "transparent_pixels": 749848,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 3101
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        20,
+        55,
+        344,
+        689
+      ],
+      "foot": 744,
+      "opaque_pixels": 106174,
+      "transparent_pixels": 188738,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "fc0cd6d7e116d1f6f188203b8aa285fb61c23a9c1d044748cde350d3fb98c7cf"
+  },
+  "polly_chibi.png": {
+    "kind": "chibi",
+    "character": "polly",
+    "before": {
+      "size": [
+        1024,
+        1049
+      ],
+      "bounds": [
+        237,
+        107,
+        576,
+        868
+      ],
+      "foot": 975,
+      "opaque_pixels": 324426,
+      "transparent_pixels": 749750,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3092,
+      "transparent_pixels": 5228,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "b7321f6e4df6fa052d3e3ee1a195a6b08203b788c5ac6355d68e6f252744dd49"
+  },
+  "iva_full.png": {
+    "kind": "portrait",
+    "character": "iva",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        277,
+        42,
+        315,
+        1194
+      ],
+      "foot": 1236,
+      "opaque_pixels": 238114,
+      "transparent_pixels": 827438,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2857
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        97,
+        24,
+        190,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 86625,
+      "transparent_pixels": 208287,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "7b7d6d080ebc48ce390ec83c2e9e844111abfdc5238a1b90cb026319aacfac6f"
+  },
+  "iva_chibi.png": {
+    "kind": "chibi",
+    "character": "iva",
+    "before": {
+      "size": [
+        203,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        195,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 48088,
+      "transparent_pixels": 18496,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        14,
+        4,
+        52,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3428,
+      "transparent_pixels": 4892,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "9710a81bb4251dea652b3b10d1a0d59968fbf5b5f319d9a42ec9a7d30e6815ff"
+  },
+  "olli_full.png": {
+    "kind": "portrait",
+    "character": "olli",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        256,
+        42,
+        362,
+        1192
+      ],
+      "foot": 1234,
+      "opaque_pixels": 243106,
+      "transparent_pixels": 822446,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        83,
+        24,
+        219,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 88841,
+      "transparent_pixels": 206071,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "728b9b8229e5d11145c496be867db7802c3542ef4a93e7f75300088a92f738f8"
+  },
+  "olli_chibi.png": {
+    "kind": "chibi",
+    "character": "olli",
+    "before": {
+      "size": [
+        229,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        221,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 40135,
+      "transparent_pixels": 34977,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 2,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3342,
+      "transparent_pixels": 4978,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "e88820f6721b2bcfff54e6b7aabab1ce7e4f70527f31d0759588e230838cf277"
+  },
+  "morris_full.png": {
+    "kind": "portrait",
+    "character": "morris",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        225,
+        46,
+        527,
+        1188
+      ],
+      "foot": 1234,
+      "opaque_pixels": 292958,
+      "transparent_pixels": 772594,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        33,
+        24,
+        319,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 107452,
+      "transparent_pixels": 187460,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "051e447cc8d94de2ee8a9a8e583a1d6b13c1696ac9e63a7bc95e2ea97f525dc4"
+  },
+  "morris_chibi.png": {
+    "kind": "chibi",
+    "character": "morris",
+    "before": {
+      "size": [
+        210,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        202,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 41865,
+      "transparent_pixels": 27015,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        15,
+        4,
+        50,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3355,
+      "transparent_pixels": 4965,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "07e18aa2e30b6c13a9aedecc71fa162eef089f3910b4f2b6f4827a96b5a1d5c6"
+  },
+  "liam_full.png": {
+    "kind": "portrait",
+    "character": "liam",
+    "before": {
+      "size": [
+        117,
+        389
+      ],
+      "bounds": [
+        12,
+        12,
+        93,
+        365
+      ],
+      "foot": 377,
+      "opaque_pixels": 21823,
+      "transparent_pixels": 23690,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        101,
+        24,
+        183,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 84766,
+      "transparent_pixels": 210146,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "c9ac52d42b4a7a1c5a09c77d053b3b0026c23a15249718fb5ae9756255804c43"
+  },
+  "liam_chibi.png": {
+    "kind": "chibi",
+    "character": "liam",
+    "before": {
+      "size": [
+        147,
+        285
+      ],
+      "bounds": [
+        4,
+        4,
+        139,
+        277
+      ],
+      "foot": 281,
+      "opaque_pixels": 27038,
+      "transparent_pixels": 14857,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        44,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3189,
+      "transparent_pixels": 5131,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "7ad565a482aeb240c619d161c6fd9add26186390a6b7d4af27b91e23ae375670"
+  },
+  "atsuko_full.png": {
+    "kind": "portrait",
+    "character": "atsuko",
+    "before": {
+      "size": [
+        160,
+        389
+      ],
+      "bounds": [
+        12,
+        12,
+        136,
+        365
+      ],
+      "foot": 377,
+      "opaque_pixels": 31119,
+      "transparent_pixels": 31121,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 1,
+      "exposed_purple": 193
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        58,
+        24,
+        268,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 120984,
+      "transparent_pixels": 173928,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "7efd06506811ea9e57e36887ccb089f4f6b91b62eef31ef2b5bd9c3d6fa53a9a"
+  },
+  "atsuko_chibi.png": {
+    "kind": "chibi",
+    "character": "atsuko",
+    "before": {
+      "size": [
+        223,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        215,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 47400,
+      "transparent_pixels": 25744,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3338,
+      "transparent_pixels": 4982,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "f031753464ceb99348eed7c0e82821cda7f85434c9b07d264da9cf9dbf4f7927"
+  },
+  "konrard_full.png": {
+    "kind": "portrait",
+    "character": "konrard",
+    "before": {
+      "size": [
+        1376,
+        768
+      ],
+      "bounds": [
+        535,
+        29,
+        302,
+        739
+      ],
+      "foot": 768,
+      "opaque_pixels": 131049,
+      "transparent_pixels": 925719,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        45,
+        24,
+        294,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 124256,
+      "transparent_pixels": 170656,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "78297c71126ff932e68c1e881628c332472ee9c3a1282c18bda810e5a6b14d4f"
+  },
+  "konrard_chibi.png": {
+    "kind": "chibi",
+    "character": "konrard",
+    "before": {
+      "size": [
+        153,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        145,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 31338,
+      "transparent_pixels": 18846,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        47,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3076,
+      "transparent_pixels": 5244,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "5e4d678e02823b01d12c5d1d08e495edfbfacadde8ef0a211ecdafaac5eb3782"
+  },
+  "visitor_trade.png": {
+    "kind": "portrait",
+    "character": "visitor_trade",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        574,
+        58,
+        236,
+        693
+      ],
+      "foot": 751,
+      "opaque_pixels": 105005,
+      "transparent_pixels": 976339,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1636
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        245,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 113314,
+      "transparent_pixels": 181598,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "3e40af47844274517625f804dc20415a4a956f675707116184298542bf722a4f"
+  },
+  "visitor_trade_chibi.png": {
+    "kind": "chibi",
+    "character": "visitor_trade",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        542,
+        70,
+        315,
+        637
+      ],
+      "foot": 707,
+      "opaque_pixels": 130460,
+      "transparent_pixels": 950884,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1750
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        13,
+        4,
+        54,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3464,
+      "transparent_pixels": 4856,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "8a6e00f0937cdc4b5928279b3057eec9638b9a2f2b168102fd447d2c5d0f87e7"
+  },
+  "visitor_night.png": {
+    "kind": "portrait",
+    "character": "visitor_night",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        589,
+        61,
+        218,
+        690
+      ],
+      "foot": 751,
+      "opaque_pixels": 91512,
+      "transparent_pixels": 989832,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1318
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        79,
+        24,
+        227,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 99518,
+      "transparent_pixels": 195394,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "0dd3bcca4a9fa51ee4728e1ade95c0ce5cb8bce72348476bd1ef1c98d7fa0012"
+  },
+  "visitor_night_chibi.png": {
+    "kind": "chibi",
+    "character": "visitor_night",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        589,
+        85,
+        224,
+        598
+      ],
+      "foot": 683,
+      "opaque_pixels": 102597,
+      "transparent_pixels": 978747,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1329
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        44,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3147,
+      "transparent_pixels": 5173,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "807d97fb6e1ab58e96cb867320aac1d1b4dc4fb18f3a400eac275312df112ad8"
+  },
+  "visitor_island.png": {
+    "kind": "portrait",
+    "character": "visitor_island",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        568,
+        58,
+        268,
+        693
+      ],
+      "foot": 751,
+      "opaque_pixels": 113795,
+      "transparent_pixels": 967549,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1578
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        53,
+        24,
+        278,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 122736,
+      "transparent_pixels": 172176,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "1def9b877dcd72bc752e6309fa34206a0d1e6be775e125a6bcb896244f304b7d"
+  },
+  "visitor_island_chibi.png": {
+    "kind": "chibi",
+    "character": "visitor_island",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        566,
+        64,
+        268,
+        687
+      ],
+      "foot": 751,
+      "opaque_pixels": 126082,
+      "transparent_pixels": 955262,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 1899
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        15,
+        4,
+        50,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3402,
+      "transparent_pixels": 4918,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "47340ffdc5a98fbe56a24c6acb192afc3c98a772fdbd8ec61803d2fc415b1252"
+  },
+  "visitor_artist.png": {
+    "kind": "portrait",
+    "character": "visitor_artist",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        575,
+        60,
+        235,
+        690
+      ],
+      "foot": 750,
+      "opaque_pixels": 112230,
+      "transparent_pixels": 969114,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        245,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 122012,
+      "transparent_pixels": 172900,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "24f317d5e908afbac41d4cc1a48c99c392b285a0816e570fc2997ab332130d98"
+  },
+  "visitor_artist_chibi.png": {
+    "kind": "chibi",
+    "character": "visitor_artist",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        561,
+        78,
+        277,
+        590
+      ],
+      "foot": 668,
+      "opaque_pixels": 112235,
+      "transparent_pixels": 969109,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        14,
+        4,
+        52,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3567,
+      "transparent_pixels": 4753,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "62155902e5a5a64ff3c9fb721f8889763e040dc6ca7ebdc600c37b6682e69991"
+  },
+  "visitor_student.png": {
+    "kind": "portrait",
+    "character": "visitor_student",
+    "before": {
+      "size": [
+        1408,
+        768
+      ],
+      "bounds": [
+        564,
+        56,
+        269,
+        694
+      ],
+      "foot": 750,
+      "opaque_pixels": 113579,
+      "transparent_pixels": 967765,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        53,
+        24,
+        279,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 122183,
+      "transparent_pixels": 172729,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "fee0c0f78090f83b82e5e493c731d0881050926855a0d79449462ac8029ad575"
+  },
+  "visitor_student_chibi.png": {
+    "kind": "chibi",
+    "character": "visitor_student",
+    "before": {
+      "size": [
+        157,
+        328
+      ],
+      "bounds": [
+        4,
+        4,
+        149,
+        320
+      ],
+      "foot": 324,
+      "opaque_pixels": 32347,
+      "transparent_pixels": 19149,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        15,
+        4,
+        51,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3380,
+      "transparent_pixels": 4940,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "8d52a36332d6add8fbbe818165e3f5fc6bae9fb6079d5c56e7411e2dadbd11b6"
+  },
+  "heroine_worried.png": {
+    "kind": "portrait",
+    "character": "heroine",
+    "before": {
+      "size": [
+        768,
+        1376
+      ],
+      "bounds": [
+        0,
+        0,
+        768,
+        1376
+      ],
+      "foot": 1376,
+      "opaque_pixels": 1056768,
+      "transparent_pixels": 0,
+      "corner_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "pure_magenta_pixels": 800310,
+      "exposed_white": 0,
+      "exposed_purple": 4285
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        46,
+        24,
+        293,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 73589,
+      "transparent_pixels": 221323,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "adeef9a128a7397933fb6eb5aeb52abed06b9d8e1eb079c7d846e4aa2fc3dd64"
+  },
+  "heroine_relief.png": {
+    "kind": "portrait",
+    "character": "heroine",
+    "before": {
+      "size": [
+        768,
+        1376
+      ],
+      "bounds": [
+        0,
+        0,
+        768,
+        1376
+      ],
+      "foot": 1376,
+      "opaque_pixels": 1056768,
+      "transparent_pixels": 0,
+      "corner_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "pure_magenta_pixels": 799866,
+      "exposed_white": 0,
+      "exposed_purple": 4285
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        46,
+        24,
+        293,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 73586,
+      "transparent_pixels": 221326,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "0d8d0fae547a751b479c2cc9aa9141d63486e6ee902e3ba4a3791d89fa71618e"
+  },
+  "olli_warm.png": {
+    "kind": "portrait",
+    "character": "olli",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        257,
+        42,
+        361,
+        1192
+      ],
+      "foot": 1234,
+      "opaque_pixels": 241761,
+      "transparent_pixels": 823791,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 3
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        83,
+        24,
+        218,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 88219,
+      "transparent_pixels": 206693,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "951fb377581e18cab8734f1000e53e929c9c755f1797604ebfece7f159b63ef4"
+  },
+  "olli_serious.png": {
+    "kind": "portrait",
+    "character": "olli",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        257,
+        42,
+        361,
+        1192
+      ],
+      "foot": 1234,
+      "opaque_pixels": 242006,
+      "transparent_pixels": 823546,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 2
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        83,
+        24,
+        218,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 88307,
+      "transparent_pixels": 206605,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "f0c00da7ab19ecad7b24577dc6dc756c7d2a9f3d3791f02c19c5878c58adc92f"
+  },
+  "morris_concerned.png": {
+    "kind": "portrait",
+    "character": "morris",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        226,
+        46,
+        526,
+        1188
+      ],
+      "foot": 1234,
+      "opaque_pixels": 291572,
+      "transparent_pixels": 773980,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 3
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        33,
+        24,
+        319,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 107198,
+      "transparent_pixels": 187714,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "2564574c0894967b5635ce6a978400a6c91878e4d2b713ea7fd2781e21b5826e"
+  },
+  "atsuko_amused.png": {
+    "kind": "portrait",
+    "character": "atsuko",
+    "before": {
+      "size": [
+        656,
+        1595
+      ],
+      "bounds": [
+        46,
+        48,
+        565,
+        1514
+      ],
+      "foot": 1562,
+      "opaque_pixels": 532685,
+      "transparent_pixels": 513635,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 5,
+      "exposed_purple": 9
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        58,
+        24,
+        269,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 120612,
+      "transparent_pixels": 174300,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "0f57d26e86726240a8f958b4aeedfa8773b0349a5ca2e6502e6269eb09438601"
+  },
+  "bri_warm.png": {
+    "kind": "portrait",
+    "character": "bri",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        259,
+        36,
+        326,
+        1198
+      ],
+      "foot": 1234,
+      "opaque_pixels": 214922,
+      "transparent_pixels": 850630,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 99
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        94,
+        24,
+        196,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 77699,
+      "transparent_pixels": 217213,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "b2ebf22f32e2405fec8338eff4a1272b941b644876b66940f0151bb7951ade66"
+  },
+  "reyn_stern.png": {
+    "kind": "portrait",
+    "character": "reyn",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        237,
+        72,
+        361,
+        1174
+      ],
+      "foot": 1246,
+      "opaque_pixels": 225106,
+      "transparent_pixels": 840446,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 3
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        221,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 84580,
+      "transparent_pixels": 210332,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "2e968d9ff234fe9eced58742beb26e6316e61caa52d07d3a755d792e0491df26"
+  },
+  "liam_wary.png": {
+    "kind": "portrait",
+    "character": "liam",
+    "before": {
+      "size": [
+        560,
+        1862
+      ],
+      "bounds": [
+        54,
+        56,
+        453,
+        1767
+      ],
+      "foot": 1823,
+      "opaque_pixels": 512722,
+      "transparent_pixels": 529998,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        100,
+        24,
+        185,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 85102,
+      "transparent_pixels": 209810,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "b6372eca4ecbc5bee8b9bb648a2b9b8b17b46cc1c51c115677ec709a804e7fb8"
+  },
+  "faas_amused.png": {
+    "kind": "portrait",
+    "character": "faas",
+    "before": {
+      "size": [
+        843,
+        1264
+      ],
+      "bounds": [
+        286,
+        38,
+        331,
+        1179
+      ],
+      "foot": 1217,
+      "opaque_pixels": 248530,
+      "transparent_pixels": 817022,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "after": {
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        91,
+        24,
+        202,
+        720
+      ],
+      "foot": 744,
+      "opaque_pixels": 92641,
+      "transparent_pixels": 202271,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    },
+    "source_sha256": "065e673f2e1bdf601d09ae440765b533d9e2c9a472477dc9fbf4794179bcb0d3"
+  },
+  "heroine_back.png": {
+    "kind": "map_state",
+    "character": "heroine",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3309,
+      "transparent_pixels": 5011,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "heroine_turn.png": {
+    "kind": "map_state",
+    "character": "heroine",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        13,
+        4,
+        54,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3213,
+      "transparent_pixels": 5107,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "olli_back.png": {
+    "kind": "map_state",
+    "character": "olli",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3351,
+      "transparent_pixels": 4969,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "olli_turn.png": {
+    "kind": "map_state",
+    "character": "olli",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3343,
+      "transparent_pixels": 4977,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "atsuko_back.png": {
+    "kind": "map_state",
+    "character": "atsuko",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3347,
+      "transparent_pixels": 4973,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "atsuko_turn.png": {
+    "kind": "map_state",
+    "character": "atsuko",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        13,
+        4,
+        54,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3333,
+      "transparent_pixels": 4987,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  },
+  "morris_back.png": {
+    "kind": "map_state",
+    "character": "morris",
+    "after": {
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        12,
+        4,
+        56,
+        96
+      ],
+      "foot": 100,
+      "opaque_pixels": 3519,
+      "transparent_pixels": 4801,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pure_magenta_pixels": 0,
+      "exposed_white": 0,
+      "exposed_purple": 0
+    }
+  }
+}

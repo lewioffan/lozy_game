@@ -129,8 +129,11 @@ SCENES = {
 
 
 def revise(events):
+    from chapter_one import FIRST_CHAPTER
     for event in events:
-        text, first, second = SCENES[event['id']]
+        if event['id'] in FIRST_CHAPTER:
+            text,first,second=('\n'.join(t['text'] for t in turns) for turns in FIRST_CHAPTER[event['id']])
+        else:text,first,second=SCENES[event['id']]
         event['text'] = text
         event['choices'][0]['reply'] = first
         event['choices'][1]['reply'] = second
@@ -172,6 +175,7 @@ CHOICES = {
 
 
 def apply_choices(events):
+    from chapter_one import CHOICE_LABELS
     for event in events:
-        for option, text in zip(event['choices'], CHOICES[event['id']]):
+        for option, text in zip(event['choices'],CHOICE_LABELS.get(event['id'],CHOICES[event['id']])):
             option['text'] = text

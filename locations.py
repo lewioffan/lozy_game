@@ -14,6 +14,24 @@ DOORS = {
 }
 
 
+# Two stair interaction zones share the upstairs landing, with reciprocal arrivals.
+NAMES.update(foyer='Прихожая',street='Улица',upstairs='Этаж работников')
+DOORS['hall'].append(('foyer',(1100,510,145,85)))
+DOORS['kitchen'].append(('foyer',(920,570,130,65)))
+DOORS['terrace'].append(('street',(1100,510,145,85)))
+DOORS.update({
+ 'street':[('foyer',(260,540,130,65)),('terrace',(800,535,140,70))],
+ 'foyer':[('hall',(140,410,130,85)),('kitchen',(1100,450,130,85)),
+          ('street',(440,555,130,65)),('upstairs',(420,400,115,75)),('upstairs',(910,450,115,75))],
+ 'upstairs':[('foyer',(100,520,115,75)),('foyer',(1090,520,115,75))],
+})
+for index in range(1,5):
+ key=f'staff_room_{index}'
+ NAMES[key]=f'Комната работников {index}'
+ DOORS['upstairs'].append((key,(270+(index-1)*210,440,95,70)))
+ DOORS[key]=[('upstairs',(120,500,130,85))]
+
+
 def guest_room(visitor):
     return 'terrace' if visitor.chair_index >= 4 else 'hall'
 
@@ -21,11 +39,14 @@ def guest_room(visitor):
 def staff(room, keys):
     return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 335)],
             'corridor': [('olli', 630, 330)],
-            'kitchen': [('morris', 720, 450)], 'terrace': [('konrard', 1020, 325)]}[room]
+            'kitchen': [('morris', 720, 450)], 'terrace': [('konrard', 1020, 325)]}.get(room,[])
 
 
 ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),
             'corridor':(243,237,220),'kitchen':(244,255,239)}
+
+ROOM_LIGHT.update({key:(250,240,220) for key in NAMES if key not in ROOM_LIGHT})
+
 
 def tables(room, chairs):
     from scenic_objects import table_bounds
@@ -62,3 +83,13 @@ def move_player(player, dx, dy, dt, obstacles):
     player.move_to(player.x, player.y)
     player.rect.topleft = (player.x, player.y)
     return True
+
+
+def station_note(key,room,name):
+    """Observed work staging, not undiscovered personal biography."""
+    if key=='atsuko':return 'Ацуко работает за баром: передаю ей напитки и забираю готовый поднос здесь.'
+    if key=='morris':return 'Моррис у кухонной раздачи: сверяет блюда перед подачей.'
+    if key=='konrard':return 'Конрард дежурит у террасы: отсюда виден отдельный уличный вход.'
+    if key=='olli' and room=='corridor':return 'Олли проверяет проход между залом и кухней; здесь можно уточнить рабочий вопрос.'
+    if room=='hall':return name+' сегодня в зале: у каждого свой участок, поэтому не нужно звать всех к одному столику.'
+    return name+' здесь для рабочего разговора. Личные вопросы оставлю до подходящего момента.'

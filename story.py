@@ -47,6 +47,9 @@ class StoryState:
     completed_days: set = field(default_factory=set)
     total_earned: int = 0
 
+    def __post_init__(self):
+        self.skills={k:max(0,min(5,int(self.skills.get(k,0)))) for k in ('service','empathy','resolve')}
+
     def due(self, day, elapsed, served=0):
         return next((e for e in EVENTS if e['day'] == day and not e.get('optional') and e['at'] <= elapsed
                      and e.get('served', 0) <= served
@@ -66,6 +69,8 @@ class StoryState:
             self.total_earned += earned
 
     def apply(self, event_id, option):
+        from progression import requirements_met
+        if not requirements_met(self,option):return False
         if event_id in self.seen:
             return False
         self.seen.add(event_id)
@@ -73,9 +78,9 @@ class StoryState:
         if learned and learned not in self.clues:
             self.clues.append(learned)
         for name, amount in option['trust'].items():
-            self.trust[name] = max(0, min(10, self.trust.get(name, 0) + amount))
+            self.trust[name] = max(-5, min(10, self.trust.get(name, 0) + amount))
         for skill,amount in option.get('skills',{}).items():
-            self.skills[skill]=max(0,min(10,self.skills.get(skill,0)+amount))
+            self.skills[skill]=max(0,min(5,self.skills.get(skill,0)+amount))
         self.suspicion = max(0, min(10, self.suspicion + option['suspicion']))
         if option['clue'] and option['clue'] not in self.clues:
             self.clues.append(option['clue'])
@@ -140,9 +145,11 @@ CHARACTER_TALKS = {
 
 def character_conversation(key, day):
     if key == 'morris':
-        return morris_conversation(day)
+        event=morris_conversation(day)
+        event['day']=day
+        return event
     talk = CHARACTER_TALKS[key]
-    return dict(id=f'character_{key}_{day}', arc='Между делом', portrait=key,
+    return dict(id=f'character_{key}_{day}', day=day, arc='Между делом', portrait=key,
                 **talk)
 
 

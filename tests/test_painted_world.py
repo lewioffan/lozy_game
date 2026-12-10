@@ -25,21 +25,22 @@ class PaintedWorldTests(unittest.TestCase):
         scene.game.story.seen.update(e['id'] for e in CAMPAIGN_EVENTS)
         return scene
 
-    def test_far_character_click_routes_instead_of_talking(self):
+    def test_far_character_click_never_moves_or_talks(self):
         scene=self.scene();key,x,y=scene.local_staff()[0]
         scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,pos=(x,y-75),button=1))
         self.assertIsNone(scene.story_panel);self.assertFalse(scene.dialogue.visible)
-        self.assertIsInstance(scene.pending_action,tuple)
-        self.assertEqual(scene.pending_action[0],'staff')
+        self.assertIsNone(scene.pending_action)
+        self.assertEqual(scene.walk_path,[])
         scene.player.x,scene.player.y=x,y
-        scene._execute_pending_action()
+        scene.interact_nearby()
         self.assertTrue(scene.story_panel is not None or scene.dialogue.visible)
 
     def test_far_object_click_waits_for_arrival(self):
         scene=self.scene()
         scene.handle_event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,pos=(248,215),button=1))
         self.assertIsNone(scene.story_panel)
-        self.assertEqual(scene.pending_action[0],'place')
+        self.assertIsNone(scene.pending_action)
+        self.assertEqual(scene.walk_path,[])
         self.assertNotIn('place_service_cabinet',scene.game.story.seen)
 
     def test_doors_require_nearby_e_not_remote_click(self):
@@ -98,6 +99,7 @@ class PaintedWorldTests(unittest.TestCase):
 
     def test_no_exit_hint_or_label_until_in_reach(self):
         surface=pygame.Surface((1280,720));scene=self.scene()
+        scene.player.x,scene.player.y=640,500
         with patch('locations.get_font',wraps=__import__('fonts').get_font) as font:
             draw_exit_hints(surface,'hall',scene.player)
             font.assert_not_called()

@@ -169,7 +169,7 @@ apply_choices(CAMPAIGN_EVENTS)
 
 # A room visit and a completed piece of service place a scene in the world.
 EVENT_ROOMS = {
-    'first_shift': 'corridor', 'bar_intro': 'hall', 'training': 'hall',
+    'contract': 'upstairs', 'first_shift': 'corridor', 'bar_intro': 'hall', 'training': 'hall',
     'ticket': 'kitchen', 'confidentiality': 'hall', 'fireplace': 'corridor',
     'bouquet': 'corridor', 'fringe': 'corridor', 'liam_contacts': 'corridor',
     'spoons': 'corridor', 'duck': 'hall', 'knife': 'corridor',
