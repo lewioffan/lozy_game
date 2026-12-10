@@ -1,4 +1,5 @@
 import math
+from functools import lru_cache
 import pygame
 from sprite_style import unified_chibi, ground_shadow
 from config import ASSETS, SCREEN_HEIGHT
@@ -17,12 +18,8 @@ class Character:
         self._world_frames = {}
         self._walk_frames = {}
 
-    def _load(self, path):
-        try:
-            img = pygame.image.load(path).convert_alpha()
-            return self._remove_solid_bg(img)
-        except FileNotFoundError:
-            return None
+    def _load(self,path):
+        return load_character_image(path)
 
     def _remove_solid_bg(self, image):
         """Remove only near-white background connected to a corner, not clothing.
@@ -58,13 +55,10 @@ class Character:
             return
         facing = facing or self.native_facing
         if facing not in self._world_frames:
-            bounds = self.world_chibi.get_bounding_rect(min_alpha=10)
-            if not bounds.width or not bounds.height:
-                return
-            sprite = self.world_chibi.subsurface(bounds)
-            height = 82
-            width = max(1, round(sprite.get_width() * height / sprite.get_height()))
-            scaled = pygame.transform.scale(sprite, (width, height))
+            # Scale the common canvas, not individual opaque bounds: preserving
+            # the neck and foot lines is essential to matching proportions.
+            sprite=self.world_chibi
+            scaled=pygame.transform.scale(sprite,(64,83))
             if facing != self.native_facing:
                 scaled = pygame.transform.flip(scaled, True, False)
             self._world_frames[facing] = scaled
@@ -136,3 +130,13 @@ def create_characters():
                 if image is not None:
                     character.expressions[expression] = image
     return characters
+
+
+@lru_cache(maxsize=128)
+def load_character_image(path):
+    """Read-only source surfaces shared across scenes; transformed frames are local."""
+    try:
+        image=pygame.image.load(path).convert_alpha()
+        return Character._remove_solid_bg(None,image)
+    except FileNotFoundError:
+        return None

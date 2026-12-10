@@ -52,13 +52,12 @@ def draw_room(surface, room, chairs):
         surface.blit(label,label.get_rect(center=(650,452)))
     for destination,bounds in DOORS[room]:
         rect=pygame.Rect(bounds)
-        pygame.draw.rect(surface,INK,rect.inflate(8,8))
-        pygame.draw.rect(surface,WOOD,rect)
-        pygame.draw.rect(surface,BRASS,rect,2)
-        pygame.draw.rect(surface,(51,69,60),rect.inflate(-15,-15))
-        pygame.draw.line(surface,BRASS,(rect.right-13,rect.centery+13),(rect.right-13,rect.centery+23),3)
-        label=get_font('ui',14).render(NAMES[destination],True,CREAM)
-        surface.blit(label,label.get_rect(center=rect.center))
+        # Compact doorway plaque rather than a flat wall-sized button.
+        label=get_font('ui',14).render(NAMES[destination]+'  →',True,CREAM)
+        plaque=pygame.Rect(rect.x,rect.centery-18,rect.w,36)
+        pygame.draw.rect(surface,(23,35,36),plaque,border_radius=5)
+        pygame.draw.line(surface,BRASS,(plaque.x+8,plaque.bottom),(plaque.right-8,plaque.bottom),1)
+        surface.blit(label,label.get_rect(center=plaque.center))
 
 
 def move_player(player, dx, dy, dt, obstacles):

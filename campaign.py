@@ -179,3 +179,19 @@ EVENT_ROOMS = {
 for _event in CAMPAIGN_EVENTS:
     if _event['id'] in EVENT_ROOMS:
         _event['room'] = EVENT_ROOMS[_event['id']]
+
+# Small workplace vignettes are optional, not gates on the central plot.
+OPTIONAL_EVENTS={'training','ticket','confidentiality','phil_closed','spoons',
+                 'duck','rollers','ruby_shift','dori_tables'}
+for _event in CAMPAIGN_EVENTS:
+    _event['optional']=_event['id'] in OPTIONAL_EVENTS
+    _event['after']=[key for key in _event.get('after',[]) if key not in OPTIONAL_EVENTS]
+
+# Replace long idle timer gates with understandable pieces of completed work.
+# The opening still gives the player a few seconds between introductions.
+SERVICE_BEATS={'fireplace':1,'fringe':1,'liam_contacts':1,'knife':2,
+               'basement':1,'missing_marta':2}
+for _event in CAMPAIGN_EVENTS:
+    if _event['id'] in SERVICE_BEATS:
+        _event['at']=0
+        _event['served']=SERVICE_BEATS[_event['id']]

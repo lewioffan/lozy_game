@@ -26,8 +26,8 @@ class CampaignTests(unittest.TestCase):
             self.assertEqual(event['id'], event_id)
             state.apply(event['id'], event['choices'][0])
         self.assertIsNone(state.due(1, 999999, served=0))
-        self.assertEqual(state.due(1, 999999, served=1)['id'], 'training')
-        self.assertFalse(state.chapter_complete(1))
+        self.assertIsNone(state.due(1,999999,served=1))
+        self.assertTrue(state.chapter_complete(1))
 
     def test_all_ten_chapters_both_choice_paths(self):
         from scenes.game_scene import GameScene
@@ -63,7 +63,7 @@ class CampaignTests(unittest.TestCase):
             self.assertIn('marta_missing', state.flags)
             self.assertIn('search_network', state.flags)
             self.assertEqual(len(ended), 10)
-            self.assertEqual(len(state.seen), len(EVENTS))
+            self.assertEqual(len(state.seen),len([e for e in EVENTS if not e.get('optional')]))
 
     def test_first_shift_with_real_orders_and_finish_button(self):
         from scenes.game_scene import GameScene

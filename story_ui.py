@@ -33,7 +33,10 @@ class StoryPanel:
             self._build_choices()
         else:
             lines = []
-            for entry in journal_entries(scene.game.story):
+            from objectives import current_objective
+            goal=current_objective(scene)
+            entries=['Сейчас: '+goal.title,goal.reason,'Разговоры с коллегами и осмотр предметов — по желанию.','']+journal_entries(scene.game.story)
+            for entry in entries:
                 lines.extend(wrap(entry, self.font, 1000))
                 lines.append('')
             self.pages = [lines[i:i+12] for i in range(0,len(lines),12)] or [[]]

@@ -48,16 +48,16 @@ class StoryState:
     total_earned: int = 0
 
     def due(self, day, elapsed, served=0):
-        return next((e for e in EVENTS if e['day'] == day and e['at'] <= elapsed
+        return next((e for e in EVENTS if e['day'] == day and not e.get('optional') and e['at'] <= elapsed
                      and e.get('served', 0) <= served
                      and all(required in self.seen for required in e.get('after', []))
                      and e['id'] not in self.seen), None)
 
     def chapter_complete(self, day):
-        return all(e['id'] in self.seen for e in EVENTS if e['day'] == day)
+        return all(e['id'] in self.seen for e in EVENTS if e['day'] == day and not e.get('optional'))
 
     def chapter_progress(self, day):
-        events = [e for e in EVENTS if e['day'] == day]
+        events = [e for e in EVENTS if e['day'] == day and not e.get('optional')]
         return sum(e['id'] in self.seen for e in events), len(events)
 
     def record_shift(self, day, earned):

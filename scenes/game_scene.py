@@ -1,4 +1,9 @@
 import pygame
+from objectives import current_objective, next_beat
+from presentation import draw_focus, draw_footer, draw_feedback
+from wayfinding import find_path
+from world_cast import draw_world_cast
+from campaign import CAMPAIGN_EVENTS
 from fonts import get_font
 import random
 import math
@@ -22,7 +27,7 @@ from story_ui import StoryPanel, wrap
 VISITOR_NAMES = ['Луиза Эрве', 'Марк Вандер', 'Софи Лоран',
                  'Анри Дюваль', 'Клэр Монро', 'Жан Пьер', 'Эмили Роуз']
 
-MAX_VISITORS = 4
+MAX_VISITORS = 3
 SPAWN_MIN_INTERVAL = 8000
 SPAWN_MAX_INTERVAL = 18000
 
@@ -85,6 +90,7 @@ class GameScene:
         self.hint_text = 'WASD — идти · E — взаимодействовать рядом · клик — подойти к гостю'
         self.pending_action = None
         self.pending_visitor = None
+        self.walk_path = []
 
         self.confirm_dialog = None
         self.orders_panel = None
@@ -124,6 +130,7 @@ class GameScene:
             self.player.x,self.player.y=240,590
             self.player.move_to(240,590)
             self.player.moving=False
+            self.walk_path=[]
             self.pending_action=self.pending_visitor=None
             self.hint_text=NAMES[destination]+' · WASD — идти · E — взаимодействовать'
         if animated:self.fade.start(arrive)
@@ -213,7 +220,7 @@ class GameScene:
                 and self.day.served >= self.chapter['target'])
 
     def _after_story(self, event):
-        self.story_cooldown_ms = 2500
+        self.story_cooldown_ms=1800 if self.chapter.get('mode')=='search' else 10000
         if event and event.get('finish') and event['id'] in self.game.story.seen:
             self.force_end = True
 
@@ -241,6 +248,13 @@ class GameScene:
 
     def _talk_character(self, key):
         if key=='atsuko' and self._serve_bar():return
+        optional=next((e for e in CAMPAIGN_EVENTS if e.get('optional') and
+                       e['day']==self.day.number and e.get('portrait')==key and
+                       e['id'] not in self.game.story.seen and
+                       all(r in self.game.story.seen for r in e.get('after',[]))),None)
+        if optional and self.player.holding_order is None:
+            self.story_panel=StoryPanel(self,optional)
+            return
         event = character_conversation(key, self.day.number)
         if event['id'] in self.game.story.seen:
             self.dialogue.show(event['speaker'], 'Вы уже поговорили. Пора возвращаться к делам.',
@@ -419,7 +433,7 @@ class GameScene:
             if v.state in ('gone', 'leaving', 'entering'):
                 continue
             if abs(mx - v.x) < 30 and abs(my - v.y) < 30:
-                self.player.move_to(v.x + 60, v.y)
+                if not self.set_destination(v.x+95,v.y):return
                 self.pending_action = 'visitor'
                 self.pending_visitor = v
                 if self.player.holding_order and self.player.holding_order.visitor is v:
@@ -430,7 +444,20 @@ class GameScene:
 
         if 280 <= my <= 630:
             self.pending_action = self.pending_visitor = None
-            self.player.move_to(max(25, min(mx, 1250)), my)
+            self.set_destination(max(25,min(mx,1250)),my)
+
+    def set_destination(self,x,y):
+        obstacles=[r for _,r in tables(self.location,CHAIRS)]+furniture(self.location)
+        path=find_path((self.player.x,self.player.y),(x,y),obstacles)
+        if not path:
+            self.walk_path=[]
+            self.pending_action=self.pending_visitor=None
+            self.player.move_to(self.player.x,self.player.y)
+            self.hint_text='Здесь не пройти. Попробую подойти с другой стороны.'
+            return False
+        self.walk_path=path
+        point=self.walk_path.pop(0);self.player.move_to(*point)
+        return True
 
     def _execute_pending_action(self):
         if self.pending_action is None:
@@ -495,7 +522,8 @@ class GameScene:
     def spawn_visitor(self):
         occupied = set(v.chair_index for v in self.visitors
                        if v.state != 'gone')
-        if len(occupied) >= MAX_VISITORS:
+        limit=1 if self.day.number==1 and self.day.served<1 else 2 if self.day.number<=2 else MAX_VISITORS
+        if len(occupied) >= limit:
             return
 
         free = [i for i in range(len(CHAIRS)) if i not in occupied]
@@ -530,8 +558,7 @@ class GameScene:
         self.story_cooldown_ms = max(0, self.story_cooldown_ms - dt)
         if self.open_available_story():
             return
-        if event and event.get('room') and event['room'] != self.location:
-            self.hint_text = 'Когда освободишься, загляни: ' + NAMES[event['room']].lower() + '.'
+
         if self.chapter.get('mode') == 'search':
             self.day.update(dt)
             if self.game.story.chapter_complete(self.day.number):
@@ -542,7 +569,11 @@ class GameScene:
         dx = int(keys[pygame.K_d] or keys[pygame.K_RIGHT]) - int(keys[pygame.K_a] or keys[pygame.K_LEFT])
         dy = int(keys[pygame.K_s] or keys[pygame.K_DOWN]) - int(keys[pygame.K_w] or keys[pygame.K_UP])
         obstacles = [rect for _, rect in tables(self.location, CHAIRS)] + furniture(self.location)
-        if move_player(self.player, dx, dy, dt, obstacles):
+        if dx or dy:self.walk_path=[]
+        if self.player.reached_target() and self.walk_path:
+            self.player.move_to(*self.walk_path.pop(0))
+        movement_dt=dt*(1.4 if keys[pygame.K_LSHIFT] or keys[pygame.K_RSHIFT] else 1)
+        if move_player(self.player, dx, dy, movement_dt, obstacles):
             self.pending_action = self.pending_visitor = None
         else:
             tx, ty = self.player.target_x, self.player.target_y
@@ -560,7 +591,7 @@ class GameScene:
         if self.player.moving:
             self.player.walk_ms+=max(0,dt)
             if self.player.x!=old_position[0]:self.player.facing='right' if self.player.x>old_position[0] else 'left'
-        if self.player.reached_target() and self.pending_action is not None:
+        if self.player.reached_target() and not self.walk_path and self.pending_action is not None:
             self._execute_pending_action()
             if self.story_panel:
                 return
@@ -620,61 +651,10 @@ class GameScene:
 
     def draw(self, surface):
         draw_room(surface, self.location, CHAIRS)
-        for key, x, y in staff(self.location, self.staff_keys):
-            self.characters[key].draw_chibi_centered(surface,x,y,CHAR_SCALE,ambient=ROOM_LIGHT[self.location])
-            if key in self.game.story.met:
-                label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
-                surface.blit(label, label.get_rect(center=(x, y - 57)))
-
-        draw_foreground(surface, self.location)
-
-        # Посетители
-        for v in self.visitors:
-            if guest_room(v) != self.location or v.state == 'gone':
-                continue
-
-            guest_char = self.characters.get(v.character_key)
-            if guest_char is None:
-                guest_char = self.characters[self.guest_pool[0]]
-            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing, moving=v.state in ('entering','leaving'), animation_ms=v.walk_ms,ambient=ROOM_LIGHT[self.location])
-
-            if v.state in ('sitting', 'thinking', 'waiting', 'eating'):
-                rect = next(rect for idx, rect in tables(self.location, CHAIRS) if idx == v.chair_index)
-                draw_table(surface, rect, v.chair_index + 1)
-
-            # Полоска терпения — только когда ждёт заказ
-            if v.state == 'waiting' and GAME_SETTINGS['patience_enabled']:
-                bar_w = 40
-                bar_h = 6
-                bar_x = v.x - bar_w // 2
-                bar_y = v.y - 40
-                pygame.draw.rect(surface, (40, 40, 40), (bar_x, bar_y, bar_w, bar_h))
-                fill = int(bar_w * v.patience / 100)
-                if v.patience > 50:
-                    color = (80, 200, 80)
-                elif v.patience > 20:
-                    color = (220, 200, 60)
-                else:
-                    color = (220, 60, 60)
-                pygame.draw.rect(surface, color, (bar_x, bar_y, fill, bar_h))
-
-            # Статус
-            status = {'entering': 'Идёт...', 'sitting': 'Ждёт',
-                      'thinking': 'Думает...', 'waiting': 'Ждёт заказ',
-                      'eating': 'Ест', 'leaving': 'Уходит'}.get(v.state, '')
-            if v.order and v.order.status==OrderStatus.ACCEPTED and all(d.type=='drink' for d in v.order.dishes):
-                status='К Ацуко → E'
-            elif v.order and v.order.status==OrderStatus.READY:
-                status='У Ацуко!' if all(d.type=='drink' for d in v.order.dishes) else 'Готово!'
-            status = f'№{v.chair_index + 1} · {status}'
-            st = self.font_small.render(status, True, COLORS['cream'])
-            st_x = v.x - st.get_width() // 2
-            st_y = v.y - 55
-            surface.blit(st, (st_x, st_y))
-
-        # Официант
-        self.characters['heroine'].draw_chibi_centered(surface,
-                                                       self.player.x,self.player.y,CHAR_SCALE,facing=self.player.facing,moving=self.player.moving,animation_ms=self.player.walk_ms,ambient=ROOM_LIGHT[self.location])
+        if self.walk_path or not self.player.reached_target():
+            target=self.walk_path[-1] if self.walk_path else (self.player.target_x,self.player.target_y)
+            pygame.draw.ellipse(surface,(201,179,126),(round(target[0]-12),round(target[1]+31),24,8),1)
+        draw_world_cast(surface,self,CHAIRS)
 
         if self.player.holding_order:
             pygame.draw.circle(surface, COLORS['gold_light'],
@@ -694,28 +674,11 @@ class GameScene:
         self.kitchen_icon.draw(surface)
         self.journal_button.draw(surface)
         self.cast_button.draw(surface)
-        strip = pygame.Surface((SCREEN_WIDTH, 75), pygame.SRCALPHA)
-        strip.fill((15, 12, 25, 225))
-        surface.blit(strip, (0, 65))
-        chapter_label = self.font.render(self.chapter['title'], True, COLORS['gold_light'])
-        surface.blit(chapter_label, (20, 76))
-        done, total = self.game.story.chapter_progress(self.day.number)
-        objective = f"События: {done}/{total} · Гостей: {self.day.served}/{self.chapter['target']} · 1 помощь коллеги за смену"
-        surface.blit(self.font_small.render(objective, True, COLORS['cream']), (20, 109))
-        self.finish_button.text = 'СДАТЬ СМЕНУ' if self.ready_to_finish else 'ЗАДАНИЯ НЕ ЗАВЕРШЕНЫ'
+        draw_focus(surface,self)
+        self.finish_button.text='СДАТЬ СМЕНУ' if self.ready_to_finish else 'СМЕНА ИДЁТ'
         self.finish_button.draw(surface)
-
-        hint = self.font.render(self.hint_text, True, COLORS['gold_light'])
-        hint_bg = pygame.Surface((hint.get_width() + 20, 30), pygame.SRCALPHA)
-        hint_bg.fill((0, 0, 0, 150))
-        surface.blit(hint_bg, (10, SCREEN_HEIGHT - 35))
-        surface.blit(hint, (20, SCREEN_HEIGHT - 32))
-
-        active = len([v for v in self.visitors
-                      if v.state not in ('gone', 'leaving', 'entering')])
-        count_text = self.font.render(f'Посетителей: {active}/{MAX_VISITORS}',
-                                      True, COLORS['cream'])
-        surface.blit(count_text, (SCREEN_WIDTH - 200, SCREEN_HEIGHT - 35))
+        draw_footer(surface,self)
+        draw_feedback(surface,self)
 
         if self.cast_panel:
             self.cast_panel.draw(surface)

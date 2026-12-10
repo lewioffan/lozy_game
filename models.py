@@ -1,4 +1,5 @@
 import json
+import math
 import random
 import pygame
 from enum import Enum
@@ -95,7 +96,7 @@ class Visitor:
         self.target_x, self.target_y = cx, cy
 
         if self.state == 'entering':
-            speed = 0.08
+            speed = 1-math.exp(-max(0,dt)/200)
             dx = self.target_x - self.x
             dy = self.target_y - self.y
             if abs(dx) < 3 and abs(dy) < 3:
@@ -133,8 +134,9 @@ class Visitor:
             self.facing = 'right'
             dx = 1280 - self.x
             dy = 700 - self.y
-            self.x += dx * 0.1
-            self.y += dy * 0.1
+            speed=1-math.exp(-max(0,dt)/150)
+            self.x += dx*speed
+            self.y += dy*speed
             if abs(dx) < 20 and abs(dy) < 20:
                 self.state = 'gone'
 

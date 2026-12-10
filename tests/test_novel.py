@@ -88,6 +88,8 @@ class NovelTests(unittest.TestCase):
         self.assertIsNone(self.scene.story_panel)
         self.scene.day.served=1
         self.scene.update(0)
+        self.assertIsNone(self.scene.story_panel)
+        self.scene._talk_character('polly')
         self.assertEqual(self.scene.story_panel.event['id'],'training')
 
     def test_reduced_table_count(self):
