@@ -16,7 +16,7 @@ def main():
  room=pygame.image.load(str(ROOT/'assets/images/scene_foyer.png'))
  for kind in ('full','chibi'):
   names=[n for n,(_,k) in entries.items() if (k=='full')==(kind=='full')]
-  cw,ch=(144,228) if kind=='full' else (144,140)
+  cw,ch=(144,228) if kind=='full' else (144,164)
   sheet=pygame.Surface((cw*3*4,((len(names)+3)//4)*ch));sheet.fill((55,50,44))
   for i,name in enumerate(names):
    image=pygame.image.load(str(ROOT/'assets/images'/name)).convert_alpha();audit[name]=report(image)
@@ -25,7 +25,7 @@ def main():
     rect=pygame.Rect(x+j*cw,y,cw,ch-20)
     if color:sheet.fill(color,rect)
     else:sheet.blit(pygame.transform.scale(room,rect.size),rect)
-    target=pygame.transform.scale(image,(96,192) if kind=='full' else (80,104))
+    target=pygame.transform.scale(image,(96,192) if kind=='full' else (104,136))
     sheet.blit(target,target.get_rect(midbottom=(rect.centerx,rect.bottom-4)))
    sheet.blit(font.render(name,True,(250,234,201)),(x+3,y+ch-18))
   pygame.image.save(sheet,str(ROOT/f'docs/cast-review-{kind}.png'))

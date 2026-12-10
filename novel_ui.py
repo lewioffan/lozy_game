@@ -34,8 +34,8 @@ class ChoiceButton(Button):
         super().__init__(*rect, text, get_dialogue_font('heroine',19), callback)
 
     def draw(self, surface):
-        pygame.draw.rect(surface, (53, 76, 72) if self.hovered else (24, 42, 42), self.rect, border_radius=10)
-        pygame.draw.rect(surface, COLORS['gold'], self.rect, 2, border_radius=10)
+        pygame.draw.rect(surface, (82,39,37) if self.hovered else (44,28,27), self.rect, border_radius=8)
+        pygame.draw.rect(surface, COLORS['gold'], self.rect, 2, border_radius=8)
         font = self.font
         for size in range(19, 13, -1):
             font=get_dialogue_font('heroine',size)
@@ -66,7 +66,7 @@ def draw_portrait(surface, character, expression='neutral', remote=False):
     # Crop feet/legs, enlarge the upper body instead of squeezing a full figure.
     crop = pygame.Rect(bounds.x, bounds.y, bounds.width, max(1, int(bounds.height * .53)))
     image = image.subsurface(crop)
-    factor = min(490 / crop.width, 540 / crop.height)
+    factor = min(1.0, 490 / crop.width, 540 / crop.height)
     sprite = pygame.transform.scale(image, (int(crop.width*factor), int(crop.height*factor)))
     import math
     breath=0 if remote else round(math.sin(pygame.time.get_ticks()/800)*2)
@@ -83,9 +83,9 @@ def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(),
     if not thought:draw_portrait(surface,characters.get(portrait),expression,remote)
     # Box drawn after the portrait intentionally covers its lower edge.
     panel = pygame.Surface(DIALOGUE_RECT.size, pygame.SRCALPHA)
-    pygame.draw.rect(panel,(18,32,34,245),panel.get_rect(),border_radius=14)
+    pygame.draw.rect(panel,(42,27,26,245),panel.get_rect(),border_radius=8)
     surface.blit(panel, DIALOGUE_RECT)
-    pygame.draw.rect(surface, (181,155,100), DIALOGUE_RECT, 1, border_radius=14)
+    pygame.draw.rect(surface, (181,155,100), DIALOGUE_RECT, 1, border_radius=8)
     surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (52, 499))
     READER.show(speaker,pages[page],(speaker,text,page,portrait,thought))
     for i, line in enumerate(READER.shown_lines()):

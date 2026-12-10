@@ -50,8 +50,8 @@ class PaintedWorldTests(unittest.TestCase):
         scene.player.x,scene.player.y=rect.center;scene.walk_path=[]
         scene.handle_event(pygame.event.Event(pygame.KEYDOWN,key=pygame.K_e))
         self.assertTrue(scene.fade.active)
-        self.assertGreaterEqual(scene.fade.hold,1800)
-        self.assertTrue(scene.fade.thought)
+        self.assertEqual(scene.fade.duration*2+scene.fade.hold,1000)
+        self.assertFalse(scene.fade.thought)
 
     def test_story_conversation_does_not_open_across_room(self):
         scene=GameScene(SimpleNamespace(story=StoryState(seen={'contract'})))

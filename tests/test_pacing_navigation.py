@@ -24,7 +24,7 @@ class PacingNavigationTests(unittest.TestCase):
         self.assertEqual(set(HEAD_CUT),set(CAST_ASSETS)|set(GUEST_POOL))
         for key in HEAD_CUT:
             c=self.scene.characters[key]
-            self.assertEqual(c.world_chibi.get_size(),(80,104))
+            self.assertEqual(c.world_chibi.get_size(),(104,136))
             head,body=body_parts(c.chibi,key)
             self.assertTrue(head.get_bounding_rect().height)
             self.assertTrue(body.get_bounding_rect().height)

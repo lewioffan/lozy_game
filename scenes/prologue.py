@@ -24,8 +24,8 @@ class Prologue:
     def __init__(self,game):
         self.game=game;self.page=0;self.text_page=0
         self.reply=None;self.responses=[];self.response_index=0
-        self.characters=create_characters();self.fade=Fade(duration=650,hold=2200)
-        self.bg=pygame.transform.scale(pygame.image.load(ASSETS['bg_menu']).convert(),(1280,720))
+        self.characters=create_characters();self.fade=Fade(duration=200,hold=600)
+        self.bg=pygame.transform.scale(pygame.image.load(str(Path(__file__).resolve().parents[1]/'assets/images/scene_street.png')).convert(),(1280,720))
         self.home=pygame.transform.scale(pygame.image.load(str(Path(__file__).resolve().parents[1]/'assets/images/scene_home.png')).convert(),(1280,720))
         self.buttons=[];self._buttons()
 
@@ -66,7 +66,7 @@ class Prologue:
             else:callback()
             return
         elif self.pages[self.page+1]['location']!=self.pages[self.page]['location']:
-            self.fade.start(self._next,'Иногда единственное, что остаётся, — перестать прокручивать всё в голове и сделать следующий шаг.');return
+            self.fade.start(self._next);return
         else:self._next();return
         self._buttons()
 

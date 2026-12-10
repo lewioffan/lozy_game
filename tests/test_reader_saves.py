@@ -67,9 +67,12 @@ class ReaderSaveTests(unittest.TestCase):
 
     def test_prologue_before_home_and_thoughts_hidden(self):
         intro=Prologue(SimpleNamespace())
-        self.assertEqual(intro.pages[0]['location'],'before')
+        self.assertEqual(intro.pages[0]['location'],'home')
         self.assertTrue(intro.pages[0]['turn'].thought)
-        self.assertGreaterEqual(sum(p['location']=='before' for p in intro.pages),3)
+        self.assertGreaterEqual(sum(p['location']=='home' for p in intro.pages),25)
+        first_mother=next(i for i,p in enumerate(intro.pages) if p['turn'].portrait=='mother')
+        diagnosis=next(i for i,p in enumerate(intro.pages) if 'сорок семь' in p['turn'].text)
+        self.assertLess(first_mother,diagnosis)
 
     def test_prologue_slot_restores_response_position(self):
         game=self.game();intro=Prologue(game);game.current_scene=intro

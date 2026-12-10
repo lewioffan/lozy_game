@@ -13,19 +13,19 @@ from sprite_style import HEAD_RECT,BODY_RECT,FOOT_LINE,HEAD_CUT
 def main():
     pygame.init();pygame.display.set_mode((1,1))
     cast=create_characters();keys=list(CAST_ASSETS)+list(GUEST_POOL)
-    surface=pygame.Surface((1000,420));surface.fill((28,37,42))
+    surface=pygame.Surface((1240,510));surface.fill((28,37,42))
     font=pygame.font.Font(None,18)
     for i,key in enumerate(keys):
-        x=(i%10)*100;y=(i//10)*140
+        x=(i%10)*124;y=(i//10)*170
         image=cast[key].world_chibi
-        assert image.get_size()==(80,104)
-        surface.blit(pygame.transform.scale(image,(80,104)),(x+10,y+23))
-        for line,color in [(2,(86,104,118)),(HEAD_RECT.bottom,(183,153,95)),(FOOT_LINE,(112,157,127))]:
+        assert image.get_size()==(104,136)
+        surface.blit(pygame.transform.scale(image,(104,136)),(x+10,y+23))
+        for line,color in [(2,(86,104,118)),(64,(183,153,95)),(132,(112,157,127))]:
             pygame.draw.line(surface,color,(x+5,y+23+line),(x+95,y+23+line))
         surface.blit(font.render(key,True,(226,230,217)),(x+5,y+4))
     path=Path(__file__).resolve().parents[1]/'docs/chibi-proportions.png'
     pygame.image.save(surface,str(path));print(path)
-    print(f'{len(keys)} actors; canvas 80x104; head {HEAD_RECT.size}; body {BODY_RECT.size}; foot line {FOOT_LINE}')
+    print(f'{len(keys)} actors; native canvas 104x136; aspect-preserving whole sprite; foot line 132')
     pygame.quit()
 
 

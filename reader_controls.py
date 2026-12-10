@@ -9,6 +9,7 @@ from ui import Button
 class ReaderControls:
     def __init__(self,game):
         self.game=game;self.modal=None;self.auto=False;self.notice='';self.history_index=0
+        self.pointer=(0,0);self.mouse_down=False
         self.confirm_slot=None;load_preferences();READER.enabled=True
 
     def target(self):
@@ -72,7 +73,7 @@ class ReaderControls:
                      ('Настройки',lambda:self.open('settings')),('Назад',lambda:self.open('history')),
                      ('Авто: вкл' if self.auto else 'Авто',self.toggle_auto)]
             for i,(text,fn) in enumerate(entries):add((52+i*152,666,142,26),text,fn)
-        else:
+        elif self.game.current_scene.__class__.__name__!='MainMenu':
             for i,(text,kind) in enumerate((('Сохранить','save'),('Загрузить','load'),('Настройки','settings'))):
                 add((920+i*115,153,108,30),text,lambda k=kind:self.open(k))
         return buttons
@@ -90,6 +91,9 @@ class ReaderControls:
     def toggle_auto(self):self.auto=not self.auto;READER.idle=0
 
     def handle_event(self,event):
+        if hasattr(event,'pos'):self.pointer=event.pos
+        if event.type==pygame.MOUSEBUTTONDOWN and event.button==1:self.mouse_down=True
+        if event.type==pygame.MOUSEBUTTONUP and event.button==1:self.mouse_down=False
         if getattr(getattr(self.game.current_scene,'fade',None),'active',False):return True
         if event.type==pygame.KEYDOWN and event.key==pygame.K_ESCAPE:
             self.modal=None if self.modal else 'settings';return True
@@ -117,10 +121,10 @@ class ReaderControls:
         if getattr(getattr(self.game.current_scene,'fade',None),'active',False) and not self.modal:return
         if self.modal:
             from novel_ui import wrap
-            veil=pygame.Surface(surface.get_size(),pygame.SRCALPHA);veil.fill((5,14,17,215));surface.blit(veil,(0,0))
+            veil=pygame.Surface(surface.get_size(),pygame.SRCALPHA);veil.fill((18,12,11,215));surface.blit(veil,(0,0))
             rect=pygame.Rect(245,115,790,480)
-            pygame.draw.rect(surface,(22,40,42),rect,border_radius=18)
-            pygame.draw.rect(surface,(165,148,108),rect,1,border_radius=18)
+            pygame.draw.rect(surface,(42,27,26),rect,border_radius=8)
+            pygame.draw.rect(surface,(165,148,108),rect,1,border_radius=8)
             titles={'save':'Сохранение','load':'Загрузка','settings':'Настройки','history':'Прочитанные реплики'}
             surface.blit(get_font('ui',26).render(titles[self.modal],True,(238,219,180)),(280,143))
             if self.modal=='settings':
@@ -134,4 +138,7 @@ class ReaderControls:
                     surface.blit(get_font('ui',18).render(line,True,(221,226,212)),(280,232+i*23))
             if self.notice:
                 for i,line in enumerate(wrap(self.notice,get_font('ui',15),715)[:2]):surface.blit(get_font('ui',15).render(line,True,(236,208,153)),(280,(545 if self.modal=='settings' else 462)+i*20))
-        for button in self.buttons():button.draw(surface)
+        for button in self.buttons():
+            button.hovered=button.rect.collidepoint(self.pointer)
+            button.pressed=button.hovered and self.mouse_down
+            button.draw(surface)

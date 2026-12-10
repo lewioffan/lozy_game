@@ -46,7 +46,7 @@ class GameScene:
         self.available_event = None
         self.story_cooldown_ms = 0
         self.location = 'hall'
-        self.fade = Fade(duration=550,hold=2600)
+        self.fade = Fade(duration=200,hold=600)
         self.help_used = False
         self.force_end = False
         self.ended = False
@@ -139,11 +139,7 @@ class GameScene:
             self.walk_path=[]
             self.pending_action=self.pending_visitor=None
             self.hint_text=NAMES[destination]+' · WASD — идти · E — взаимодействовать'
-        thoughts={'hall':'Нужно собраться. Один столик, один заказ — со всем сразу я не справлюсь.',
-                  'terrace':'Снаружи прохладнее. На несколько секунд можно просто перевести дыхание.',
-                  'corridor':'Здесь тише, но задерживаться нельзя. Проверю, что мне нужно, и вернусь.',
-                  'kitchen':'На кухне свой ритм. Сначала номер стола, потом готовое — и сразу к гостю.'}
-        if animated:self.fade.start(arrive,thoughts.get(destination,'Сначала осмотрюсь. Здесь у каждого помещения своё назначение.'))
+        if animated:self.fade.start(arrive)
         else:arrive()
         return True
 

@@ -47,19 +47,13 @@ class SettingsDialog:
         surface.blit(overlay, (0, 0))
 
         # Окно
-        pygame.draw.rect(surface, COLORS['panel_bg'], self.rect, border_radius=12)
-        pygame.draw.rect(surface, COLORS['gold'], self.rect, width=3, border_radius=12)
+        pygame.draw.rect(surface, COLORS['panel_bg'], self.rect, border_radius=8)
+        pygame.draw.rect(surface, COLORS['gold'], self.rect, width=1, border_radius=8)
 
         title = self.font.render('НАСТРОЙКИ', True, COLORS['gold_light'])
         surface.blit(title, title.get_rect(center=(self.rect.centerx, self.rect.y + 50)))
 
-        # Кнопка-переключатель: цвет зависит от состояния
-        if GAME_SETTINGS['patience_enabled']:
-            self.btn_toggle.hovered_color = (80, 200, 80)
         self.btn_toggle.draw(surface)
-        # Перекрашиваем рамку в зелёный/красный поверх
-        color = (80, 200, 80) if GAME_SETTINGS['patience_enabled'] else (220, 60, 60)
-        pygame.draw.rect(surface, color, self.btn_toggle.rect, width=3, border_radius=8)
 
         hint = get_font('georgia', 14).render(
             'ВЫКЛ — гости ждут заказ сколько угодно', True, COLORS['cream'])
@@ -72,45 +66,33 @@ class MainMenu:
     def __init__(self, game):
         self.game = game
 
-        try:
-            self.font_title = pygame.font.Font('assets/fonts/title.ttf', 90)
-            self.font_subtitle = pygame.font.Font('assets/fonts/ui.ttf', 26)
-            self.font_button = pygame.font.Font('assets/fonts/ui.ttf', 32)
-            self.font_menu_label = pygame.font.Font('assets/fonts/ui.ttf', 22)
-            self.font_small = pygame.font.Font('assets/fonts/ui.ttf', 18)
-        except FileNotFoundError:
-            self.font_title = get_font('georgia', 90, bold=True)
-            self.font_subtitle = get_font('georgia', 26)
-            self.font_button = get_font('georgia', 32, bold=True)
-            self.font_menu_label = get_font('georgia', 22, bold=True)
-            self.font_small = get_font('georgia', 18)
+        self.font_title=get_font('title',86)
+        self.font_subtitle=get_font('ui',24)
+        self.font_button=get_font('ui',25)
+        self.font_menu_label=get_font('ui',17)
+        self.font_small=get_font('ui',17)
 
         self.transition = Transition()
 
-        btn_w, btn_h = 320, 65
-        btn_x = SCREEN_WIDTH - btn_w - 100
-        self.notice = ''
-        self.buttons = [
-            Button(btn_x, 300, btn_w, btn_h, 'ПРОДОЛЖИТЬ', self.font_button,
-                   callback=self.continue_game),
-            Button(btn_x, 380, btn_w, btn_h, 'НОВАЯ ИГРА', self.font_button,
-                   callback=self.start_game),
-            Button(btn_x, 460, btn_w, btn_h, 'НАСТРОЙКИ', self.font_button,
-                   callback=self.open_settings),
-            Button(btn_x, 540, btn_w, btn_h, 'ВЫХОД', self.font_button,
-                   callback=self.quit_game),
-        ]
-
-        self.btn_center_x = btn_x + btn_w // 2
-        self.menu_label_y = 260
+        btn_w,btn_h=350,50
+        btn_x=810
+        self.notice=''
+        entries=[('Продолжить',self.continue_game),('Новая игра',self.start_game),
+                 ('Загрузить',self.open_load),('Настройки',self.open_settings),('Выход',self.quit_game)]
+        self.buttons=[Button(btn_x,300+i*62,btn_w,btn_h,label,self.font_button,fn) for i,(label,fn) in enumerate(entries)]
+        self.btn_center_x=btn_x+btn_w//2
+        self.menu_label_y=260
 
         self.settings_dialog = None
 
         try:
-            self.bg = pygame.image.load(ASSETS['bg_menu']).convert()
+            self.bg = pygame.image.load('assets/images/scene_foyer.png').convert()
             self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         except FileNotFoundError:
             self.bg = None
+
+    def open_load(self):
+        if hasattr(self.game,'controls'):self.game.controls.open('load')
 
     def continue_game(self):
         if not self.game.continue_game():
@@ -133,6 +115,8 @@ class MainMenu:
         self.game.running = False
 
     def handle_event(self, event):
+        if event.type==pygame.MOUSEBUTTONUP and event.button==1:
+            for button in self.buttons:button.pressed=False
         if self.transition.active:
             return
 
@@ -155,20 +139,18 @@ class MainMenu:
                 ratio = y / SCREEN_HEIGHT
                 r = int(25 + 30 * ratio)
                 g = int(18 + 20 * ratio)
-                b = int(45 + 40 * ratio)
+                b = int(16 + 20 * ratio)
                 pygame.draw.line(surface, (r, g, b), (0, y), (SCREEN_WIDTH, y))
 
-        draw_text_with_shadow(surface, 'Нефритовые', self.font_title,
-                              60, 60, (255, 255, 255), (0, 0, 0), 4, 180)
-        draw_text_with_shadow(surface, 'ЛОЗЫ', self.font_title,
-                              60, 155, (255, 255, 255), (0, 0, 0), 4, 180)
-
-        menu_text = '— ГЛАВНОЕ МЕНЮ —'
-        text_width = self.font_menu_label.size(menu_text)[0]
-        label_x = self.btn_center_x - text_width // 2
-        draw_text_with_shadow(surface, menu_text, self.font_menu_label,
-                              label_x, self.menu_label_y,
-                              COLORS['gold_light'], (0, 0, 0), 2, 160)
+        veil=pygame.Surface((1280,720),pygame.SRCALPHA);veil.fill((21,13,12,100));surface.blit(veil,(0,0))
+        panel=pygame.Surface((430,650),pygame.SRCALPHA);panel.fill((30,20,19,230));surface.blit(panel,(770,35))
+        pygame.draw.rect(surface,(170,130,78),(770,35,430,650),1,border_radius=8)
+        pygame.draw.line(surface,(185,145,88),(812,254),(1158,254))
+        draw_text_with_shadow(surface,'Нефритовые',self.font_title,60,82,(242,218,173),shadow_offset=2)
+        draw_text_with_shadow(surface,'лозы',self.font_title,64,162,(242,218,173),shadow_offset=2)
+        surface.blit(self.font_subtitle.render('Истории за закрытыми дверями',True,(230,211,183)),(68,281))
+        label=self.font_menu_label.render('ДОБРО ПОЖАЛОВАТЬ',True,(206,173,117))
+        surface.blit(label,label.get_rect(center=(985,219)))
 
         for btn in self.buttons:
             btn.draw(surface)

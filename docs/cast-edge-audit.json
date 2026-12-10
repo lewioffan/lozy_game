@@ -7,12 +7,12 @@
     "bounds": [
       100,
       24,
-      184,
+      183,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 75200,
-    "transparent_pixels": 219712,
+    "opaque_pixels": 75279,
+    "transparent_pixels": 219633,
     "corner_alpha": [
       0,
       0,
@@ -29,14 +29,14 @@
       768
     ],
     "bounds": [
-      94,
+      93,
       24,
-      194,
+      197,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 77732,
-    "transparent_pixels": 217180,
+    "opaque_pixels": 79436,
+    "transparent_pixels": 215476,
     "corner_alpha": [
       0,
       0,
@@ -55,12 +55,12 @@
     "bounds": [
       80,
       24,
-      224,
+      223,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 87996,
-    "transparent_pixels": 206916,
+    "opaque_pixels": 89534,
+    "transparent_pixels": 205378,
     "corner_alpha": [
       0,
       0,
@@ -79,12 +79,12 @@
     "bounds": [
       90,
       24,
-      202,
+      204,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 94080,
-    "transparent_pixels": 200832,
+    "opaque_pixels": 95243,
+    "transparent_pixels": 199669,
     "corner_alpha": [
       0,
       0,
@@ -107,8 +107,8 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 86760,
-    "transparent_pixels": 208152,
+    "opaque_pixels": 88185,
+    "transparent_pixels": 206727,
     "corner_alpha": [
       0,
       0,
@@ -125,14 +125,14 @@
       768
     ],
     "bounds": [
-      82,
+      83,
       24,
       218,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 87776,
-    "transparent_pixels": 207136,
+    "opaque_pixels": 89265,
+    "transparent_pixels": 205647,
     "corner_alpha": [
       0,
       0,
@@ -149,14 +149,14 @@
       768
     ],
     "bounds": [
-      68,
+      69,
       24,
       246,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 91028,
-    "transparent_pixels": 203884,
+    "opaque_pixels": 92364,
+    "transparent_pixels": 202548,
     "corner_alpha": [
       0,
       0,
@@ -175,12 +175,12 @@
     "bounds": [
       60,
       24,
-      264,
+      263,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 90084,
-    "transparent_pixels": 204828,
+    "opaque_pixels": 91405,
+    "transparent_pixels": 203507,
     "corner_alpha": [
       0,
       0,
@@ -198,13 +198,13 @@
     ],
     "bounds": [
       20,
-      54,
+      55,
       344,
-      690
+      689
     ],
     "foot": 744,
-    "opaque_pixels": 106036,
-    "transparent_pixels": 188876,
+    "opaque_pixels": 107746,
+    "transparent_pixels": 187166,
     "corner_alpha": [
       0,
       0,
@@ -221,14 +221,14 @@
       768
     ],
     "bounds": [
-      96,
+      97,
       24,
       190,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 86484,
-    "transparent_pixels": 208428,
+    "opaque_pixels": 87859,
+    "transparent_pixels": 207053,
     "corner_alpha": [
       0,
       0,
@@ -247,12 +247,12 @@
     "bounds": [
       82,
       24,
-      220,
+      219,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 88996,
-    "transparent_pixels": 205916,
+    "opaque_pixels": 90298,
+    "transparent_pixels": 204614,
     "corner_alpha": [
       0,
       0,
@@ -271,12 +271,12 @@
     "bounds": [
       32,
       24,
-      320,
+      319,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 107608,
-    "transparent_pixels": 187304,
+    "opaque_pixels": 108948,
+    "transparent_pixels": 185964,
     "corner_alpha": [
       0,
       0,
@@ -299,8 +299,8 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 85096,
-    "transparent_pixels": 209816,
+    "opaque_pixels": 86066,
+    "transparent_pixels": 208846,
     "corner_alpha": [
       0,
       0,
@@ -323,8 +323,8 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 120948,
-    "transparent_pixels": 173964,
+    "opaque_pixels": 118076,
+    "transparent_pixels": 176836,
     "corner_alpha": [
       0,
       0,
@@ -341,14 +341,14 @@
       768
     ],
     "bounds": [
-      44,
+      45,
       24,
       294,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 124432,
-    "transparent_pixels": 170480,
+    "opaque_pixels": 125422,
+    "transparent_pixels": 169490,
     "corner_alpha": [
       0,
       0,
@@ -365,14 +365,14 @@
       768
     ],
     "bounds": [
-      70,
-      24,
-      244,
-      720
+      74,
+      51,
+      236,
+      693
     ],
     "foot": 744,
-    "opaque_pixels": 113280,
-    "transparent_pixels": 181632,
+    "opaque_pixels": 105005,
+    "transparent_pixels": 189907,
     "corner_alpha": [
       0,
       0,
@@ -389,14 +389,14 @@
       768
     ],
     "bounds": [
-      78,
-      24,
-      228,
-      720
+      83,
+      54,
+      218,
+      690
     ],
     "foot": 744,
-    "opaque_pixels": 99496,
-    "transparent_pixels": 195416,
+    "opaque_pixels": 91512,
+    "transparent_pixels": 203400,
     "corner_alpha": [
       0,
       0,
@@ -413,14 +413,14 @@
       768
     ],
     "bounds": [
-      52,
-      24,
-      278,
-      720
+      58,
+      51,
+      268,
+      693
     ],
     "foot": 744,
-    "opaque_pixels": 122852,
-    "transparent_pixels": 172060,
+    "opaque_pixels": 113795,
+    "transparent_pixels": 181117,
     "corner_alpha": [
       0,
       0,
@@ -437,14 +437,14 @@
       768
     ],
     "bounds": [
-      70,
-      24,
-      244,
-      720
+      74,
+      54,
+      235,
+      690
     ],
     "foot": 744,
-    "opaque_pixels": 121952,
-    "transparent_pixels": 172960,
+    "opaque_pixels": 112230,
+    "transparent_pixels": 182682,
     "corner_alpha": [
       0,
       0,
@@ -461,14 +461,14 @@
       768
     ],
     "bounds": [
-      52,
-      24,
-      280,
-      720
+      57,
+      50,
+      269,
+      694
     ],
     "foot": 744,
-    "opaque_pixels": 122124,
-    "transparent_pixels": 172788,
+    "opaque_pixels": 113579,
+    "transparent_pixels": 181333,
     "corner_alpha": [
       0,
       0,
@@ -485,14 +485,14 @@
       768
     ],
     "bounds": [
-      46,
+      100,
       24,
-      180,
-      710
+      184,
+      720
     ],
-    "foot": 734,
-    "opaque_pixels": 73448,
-    "transparent_pixels": 221464,
+    "foot": 744,
+    "opaque_pixels": 75743,
+    "transparent_pixels": 219169,
     "corner_alpha": [
       0,
       0,
@@ -509,14 +509,14 @@
       768
     ],
     "bounds": [
-      46,
+      100,
       24,
-      180,
-      710
+      184,
+      720
     ],
-    "foot": 734,
-    "opaque_pixels": 73440,
-    "transparent_pixels": 221472,
+    "foot": 744,
+    "opaque_pixels": 75659,
+    "transparent_pixels": 219253,
     "corner_alpha": [
       0,
       0,
@@ -533,14 +533,14 @@
       768
     ],
     "bounds": [
-      82,
+      83,
       24,
       218,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 88404,
-    "transparent_pixels": 206508,
+    "opaque_pixels": 89558,
+    "transparent_pixels": 205354,
     "corner_alpha": [
       0,
       0,
@@ -557,14 +557,14 @@
       768
     ],
     "bounds": [
-      82,
+      83,
       24,
       218,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 88468,
-    "transparent_pixels": 206444,
+    "opaque_pixels": 89653,
+    "transparent_pixels": 205259,
     "corner_alpha": [
       0,
       0,
@@ -583,12 +583,12 @@
     "bounds": [
       32,
       24,
-      320,
+      319,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 107304,
-    "transparent_pixels": 187608,
+    "opaque_pixels": 108686,
+    "transparent_pixels": 186226,
     "corner_alpha": [
       0,
       0,
@@ -605,14 +605,14 @@
       768
     ],
     "bounds": [
-      58,
+      57,
       24,
-      268,
+      269,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 120600,
-    "transparent_pixels": 174312,
+    "opaque_pixels": 121944,
+    "transparent_pixels": 172968,
     "corner_alpha": [
       0,
       0,
@@ -631,12 +631,12 @@
     "bounds": [
       94,
       24,
-      194,
+      196,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 77712,
-    "transparent_pixels": 217200,
+    "opaque_pixels": 78780,
+    "transparent_pixels": 216132,
     "corner_alpha": [
       0,
       0,
@@ -653,14 +653,14 @@
       768
     ],
     "bounds": [
-      82,
+      81,
       24,
-      220,
+      221,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 84620,
-    "transparent_pixels": 210292,
+    "opaque_pixels": 85893,
+    "transparent_pixels": 209019,
     "corner_alpha": [
       0,
       0,
@@ -677,14 +677,14 @@
       768
     ],
     "bounds": [
-      100,
+      99,
       24,
-      184,
+      185,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 84188,
-    "transparent_pixels": 210724,
+    "opaque_pixels": 86724,
+    "transparent_pixels": 208188,
     "corner_alpha": [
       0,
       0,
@@ -701,14 +701,38 @@
       768
     ],
     "bounds": [
-      90,
+      91,
       24,
       202,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 92752,
-    "transparent_pixels": 202160,
+    "opaque_pixels": 93802,
+    "transparent_pixels": 201110,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pure_magenta_pixels": 0,
+    "exposed_white": 0,
+    "exposed_purple": 0
+  },
+  "mother_full.png": {
+    "size": [
+      384,
+      768
+    ],
+    "bounds": [
+      100,
+      24,
+      183,
+      720
+    ],
+    "foot": 744,
+    "opaque_pixels": 97106,
+    "transparent_pixels": 197806,
     "corner_alpha": [
       0,
       0,
@@ -721,18 +745,18 @@
   },
   "heroine_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      13,
+      6,
+      77,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2634,
-    "transparent_pixels": 5686,
+    "foot": 132,
+    "opaque_pixels": 6423,
+    "transparent_pixels": 7721,
     "corner_alpha": [
       0,
       0,
@@ -745,18 +769,18 @@
   },
   "guest_red_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      12,
+      6,
+      80,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2655,
-    "transparent_pixels": 5665,
+    "foot": 132,
+    "opaque_pixels": 6708,
+    "transparent_pixels": 7436,
     "corner_alpha": [
       0,
       0,
@@ -769,18 +793,18 @@
   },
   "guest_blue_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      14,
+      6,
+      76,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2689,
-    "transparent_pixels": 5631,
+    "foot": 132,
+    "opaque_pixels": 5901,
+    "transparent_pixels": 8243,
     "corner_alpha": [
       0,
       0,
@@ -793,18 +817,18 @@
   },
   "guest_hawaii_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      14,
+      6,
+      76,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2607,
-    "transparent_pixels": 5713,
+    "foot": 132,
+    "opaque_pixels": 6102,
+    "transparent_pixels": 8042,
     "corner_alpha": [
       0,
       0,
@@ -817,18 +841,18 @@
   },
   "phil_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      14,
+      6,
+      75,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2577,
-    "transparent_pixels": 5743,
+    "foot": 132,
+    "opaque_pixels": 5943,
+    "transparent_pixels": 8201,
     "corner_alpha": [
       0,
       0,
@@ -841,18 +865,18 @@
   },
   "ruby_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      19,
+      6,
+      66,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2843,
-    "transparent_pixels": 5477,
+    "foot": 132,
+    "opaque_pixels": 5339,
+    "transparent_pixels": 8805,
     "corner_alpha": [
       0,
       0,
@@ -865,18 +889,18 @@
   },
   "dori_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      10,
+      6,
+      84,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2511,
-    "transparent_pixels": 5809,
+    "foot": 132,
+    "opaque_pixels": 6820,
+    "transparent_pixels": 7324,
     "corner_alpha": [
       0,
       0,
@@ -889,18 +913,18 @@
   },
   "julie_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      12,
+      6,
+      79,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2519,
-    "transparent_pixels": 5801,
+    "foot": 132,
+    "opaque_pixels": 7181,
+    "transparent_pixels": 6963,
     "corner_alpha": [
       0,
       0,
@@ -913,18 +937,18 @@
   },
   "polly_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      10,
+      6,
+      84,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2443,
-    "transparent_pixels": 5877,
+    "foot": 132,
+    "opaque_pixels": 7089,
+    "transparent_pixels": 7055,
     "corner_alpha": [
       0,
       0,
@@ -937,18 +961,18 @@
   },
   "iva_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      13,
+      6,
+      77,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2824,
-    "transparent_pixels": 5496,
+    "foot": 132,
+    "opaque_pixels": 7661,
+    "transparent_pixels": 6483,
     "corner_alpha": [
       0,
       0,
@@ -961,18 +985,18 @@
   },
   "olli_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      20,
+      10,
+      64,
+      122
     ],
-    "foot": 100,
-    "opaque_pixels": 2744,
-    "transparent_pixels": 5576,
+    "foot": 132,
+    "opaque_pixels": 5687,
+    "transparent_pixels": 8457,
     "corner_alpha": [
       0,
       0,
@@ -985,18 +1009,18 @@
   },
   "morris_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      21,
+      22,
+      62,
+      110
     ],
-    "foot": 100,
-    "opaque_pixels": 2945,
-    "transparent_pixels": 5375,
+    "foot": 132,
+    "opaque_pixels": 5160,
+    "transparent_pixels": 8984,
     "corner_alpha": [
       0,
       0,
@@ -1009,18 +1033,18 @@
   },
   "liam_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      20,
+      6,
+      63,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2986,
-    "transparent_pixels": 5334,
+    "foot": 132,
+    "opaque_pixels": 5775,
+    "transparent_pixels": 8369,
     "corner_alpha": [
       0,
       0,
@@ -1033,18 +1057,18 @@
   },
   "atsuko_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      9,
+      6,
+      85,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2620,
-    "transparent_pixels": 5700,
+    "foot": 132,
+    "opaque_pixels": 7633,
+    "transparent_pixels": 6511,
     "corner_alpha": [
       0,
       0,
@@ -1057,18 +1081,18 @@
   },
   "konrard_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      23,
+      6,
+      57,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2726,
-    "transparent_pixels": 5594,
+    "foot": 132,
+    "opaque_pixels": 5078,
+    "transparent_pixels": 9066,
     "corner_alpha": [
       0,
       0,
@@ -1081,18 +1105,18 @@
   },
   "visitor_trade_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      21,
+      6,
+      62,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2877,
-    "transparent_pixels": 5443,
+    "foot": 132,
+    "opaque_pixels": 5311,
+    "transparent_pixels": 8833,
     "corner_alpha": [
       0,
       0,
@@ -1105,18 +1129,18 @@
   },
   "visitor_night_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      28,
+      6,
+      47,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2915,
-    "transparent_pixels": 5405,
+    "foot": 132,
+    "opaque_pixels": 4726,
+    "transparent_pixels": 9418,
     "corner_alpha": [
       0,
       0,
@@ -1129,18 +1153,18 @@
   },
   "visitor_island_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      27,
+      6,
+      49,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2952,
-    "transparent_pixels": 5368,
+    "foot": 132,
+    "opaque_pixels": 4408,
+    "transparent_pixels": 9736,
     "corner_alpha": [
       0,
       0,
@@ -1153,18 +1177,18 @@
   },
   "visitor_artist_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      22,
+      6,
+      59,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 3060,
-    "transparent_pixels": 5260,
+    "foot": 132,
+    "opaque_pixels": 5287,
+    "transparent_pixels": 8857,
     "corner_alpha": [
       0,
       0,
@@ -1177,18 +1201,18 @@
   },
   "visitor_student_chibi.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      22,
+      6,
+      59,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2927,
-    "transparent_pixels": 5393,
+    "foot": 132,
+    "opaque_pixels": 5260,
+    "transparent_pixels": 8884,
     "corner_alpha": [
       0,
       0,
@@ -1201,18 +1225,18 @@
   },
   "heroine_back.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      13,
+      6,
+      77,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2661,
-    "transparent_pixels": 5659,
+    "foot": 132,
+    "opaque_pixels": 6365,
+    "transparent_pixels": 7779,
     "corner_alpha": [
       0,
       0,
@@ -1225,18 +1249,18 @@
   },
   "heroine_turn.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      15,
+      56,
+      66,
+      76
     ],
-    "foot": 100,
-    "opaque_pixels": 2655,
-    "transparent_pixels": 5665,
+    "foot": 132,
+    "opaque_pixels": 2865,
+    "transparent_pixels": 11279,
     "corner_alpha": [
       0,
       0,
@@ -1249,18 +1273,18 @@
   },
   "olli_back.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      17,
+      13,
+      70,
+      119
     ],
-    "foot": 100,
-    "opaque_pixels": 2821,
-    "transparent_pixels": 5499,
+    "foot": 132,
+    "opaque_pixels": 5468,
+    "transparent_pixels": 8676,
     "corner_alpha": [
       0,
       0,
@@ -1273,18 +1297,18 @@
   },
   "olli_turn.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      23,
+      10,
+      58,
+      122
     ],
-    "foot": 100,
-    "opaque_pixels": 2812,
-    "transparent_pixels": 5508,
+    "foot": 132,
+    "opaque_pixels": 5105,
+    "transparent_pixels": 9039,
     "corner_alpha": [
       0,
       0,
@@ -1297,18 +1321,18 @@
   },
   "atsuko_back.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      9,
+      6,
+      85,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2611,
-    "transparent_pixels": 5709,
+    "foot": 132,
+    "opaque_pixels": 6975,
+    "transparent_pixels": 7169,
     "corner_alpha": [
       0,
       0,
@@ -1321,18 +1345,18 @@
   },
   "atsuko_turn.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      9,
+      6,
+      85,
+      126
     ],
-    "foot": 100,
-    "opaque_pixels": 2666,
-    "transparent_pixels": 5654,
+    "foot": 132,
+    "opaque_pixels": 6974,
+    "transparent_pixels": 7170,
     "corner_alpha": [
       0,
       0,
@@ -1345,18 +1369,18 @@
   },
   "morris_back.png": {
     "size": [
-      80,
-      104
+      104,
+      136
     ],
     "bounds": [
-      18,
-      4,
-      44,
-      96
+      17,
+      12,
+      70,
+      120
     ],
-    "foot": 100,
-    "opaque_pixels": 2923,
-    "transparent_pixels": 5397,
+    "foot": 132,
+    "opaque_pixels": 6108,
+    "transparent_pixels": 8036,
     "corner_alpha": [
       0,
       0,

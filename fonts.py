@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def get_font(name, size, bold=False):
-    font = pygame.font.Font(str(ROOT / 'assets/fonts/ui.ttf'), size)
+    font = pygame.font.Font(str(ROOT / 'assets/fonts' / ('title.ttf' if name=='title' else 'ui.ttf')), size)
     font.set_bold(bold)
     return font
 

@@ -13,7 +13,7 @@ class Character:
     def __init__(self, name, full_path, chibi_path):
         self.name = name
         self.full = self._load(full_path)
-        self.chibi = self._load(chibi_path)
+        self.chibi = self._load(chibi_path) if chibi_path else None
         self.world_chibi = self.chibi
         self.expressions = {'neutral': self.full}
         self.native_facing = 'right'
@@ -62,7 +62,7 @@ class Character:
             # Scale the common canvas, not individual opaque bounds: preserving
             # the neck and foot lines is essential to matching proportions.
             sprite=self.states.get(state,self.world_chibi)
-            scaled=pygame.transform.scale(sprite,(104,136))
+            scaled=sprite.copy() if sprite.get_size()==(104,136) else pygame.transform.scale(sprite,(104,136))
             if facing != self.native_facing:
                 scaled = pygame.transform.flip(scaled, True, False)
             self._world_frames[cache_key] = scaled
@@ -77,7 +77,8 @@ class Character:
             # Tiny breathing/weight shift, deterministically staggered per actor.
             now=pygame.time.get_ticks()+sum(map(ord,self.name))*31
             breath=round(math.sin(now/650)*1)
-            sprite=pygame.transform.scale(sprite,(sprite.get_width(),sprite.get_height()+breath))
+            # Translation only: never squash the anatomy for idle breathing.
+            center_y+=breath
         if ambient:
             sprite=sprite.copy();sprite.fill((*ambient,255),special_flags=pygame.BLEND_RGBA_MULT)
         surface.blit(sprite,(round(center_x-sprite.get_width()/2),round(center_y+41-sprite.get_height())))
@@ -136,6 +137,9 @@ def create_characters():
                 image = character._load(f'assets/images/{filename}')
                 if image is not None:
                     character.expressions[expression] = image
+    mother=Character('Мама','assets/images/mother_full.png',None)
+    mother.key='mother'
+    characters['mother']=mother
     return characters
 
 

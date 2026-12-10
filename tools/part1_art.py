@@ -130,4 +130,5 @@ def main():
     pygame.quit()
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    raise SystemExit('Historical exporter retired; use tools/export_native_art.py SOURCE_DIRECTORY.')
