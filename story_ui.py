@@ -83,6 +83,10 @@ class StoryPanel:
     def select(self, option):
         if self.reply is not None or not self.last_text_page:
             return
+        # Callers may hold the unprepared manuscript option: always resolve to
+        # the canonical prepared choice so checks and growth cannot be bypassed.
+        option=next((o for o in self.event['choices'] if o['text']==option.get('text') and o['reply']==option.get('reply')),None)
+        if option is None:return
         from progression import requirements_met,requirement_label
         if not requirements_met(self.scene.game.story,option):
             self.effect_label='Нужно: '+requirement_label(option)
