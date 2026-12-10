@@ -31,15 +31,21 @@ for index in range(1,5):
  DOORS['upstairs'].append((key,(270+(index-1)*210,440,95,70)))
  DOORS[key]=[('upstairs',(120,500,130,85))]
 
+NAMES['back_office']='Служебная комната'
+DOORS['foyer'].append(('back_office',(690,285,100,65)))
+DOORS['corridor']=[('hall',(100,430,130,85)),('kitchen',(1100,450,145,85))]
+DOORS['kitchen']=[('corridor',(1090,500,135,80)),('foyer',(900,400,115,70))]
+DOORS['back_office']=[('foyer',(120,500,130,85))]
+
 
 def guest_room(visitor):
     return 'terrace' if visitor.chair_index >= 4 else 'hall'
 
 
 def staff(room, keys):
-    return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 335)],
-            'corridor': [('olli', 630, 330)],
-            'kitchen': [('morris', 720, 450)], 'terrace': [('konrard', 1020, 325)]}.get(room,[])
+    return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 315)],
+            'corridor': [('olli', 630, 360)],
+            'kitchen': [('morris', 720, 380)], 'terrace': [('konrard', 1020, 325)]}.get(room,[])
 
 
 ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),
@@ -58,13 +64,8 @@ def draw_room(surface,room,chairs):
 
 
 def draw_exit_hints(surface,room,player):
-    for destination,bounds in DOORS[room]:
-        rect=pygame.Rect(bounds)
-        if pygame.Vector2(player.x,player.y).distance_to(rect.center)<=105:
-            center=rect.center
-            pygame.draw.circle(surface,(20,37,38),center,16)
-            label=get_font('ui',17).render('E',True,CREAM)
-            surface.blit(label,label.get_rect(center=center))
+    # Doors/stairs are painted in the room. No floating E circles.
+    return
 
 
 def move_player(player, dx, dy, dt, obstacles):

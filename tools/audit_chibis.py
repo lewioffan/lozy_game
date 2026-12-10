@@ -25,7 +25,7 @@ def main():
         surface.blit(font.render(key,True,(226,230,217)),(x+5,y+4))
     path=Path(__file__).resolve().parents[1]/'docs/chibi-proportions.png'
     pygame.image.save(surface,str(path));print(path)
-    print(f'{len(keys)} actors; native canvas 104x136; aspect-preserving whole sprite; foot line 132')
+    print(f'{len(keys)} actors; native canvas 104x136; reference head zone 50px; foot line 132')
     pygame.quit()
 
 

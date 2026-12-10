@@ -133,7 +133,11 @@ class GameScene:
             entries=[pygame.Rect(bounds).center for key,bounds in DOORS[destination] if key==previous]
             entry=entries[min(portal_index,len(entries)-1)] if entries else None
             self.player.x,self.player.y=entry or (640,590)
-            self.player.y=min(625,max(500,self.player.y+90))
+            obstacles=[r for _,r in tables(destination,CHAIRS)]+furniture(destination)
+            x,y=self.player.x,self.player.y
+            candidates=[(x,min(625,max(280,y+85))),(x,max(280,min(625,y))),
+                        (min(1240,x+90),min(625,max(280,y))),(max(35,x-90),min(625,max(280,y)))]
+            self.player.x,self.player.y=next((p for p in candidates if not any(pygame.Rect(p[0]-12,p[1]+12,24,16).colliderect(r) for r in obstacles)),(640,590))
             self.player.move_to(self.player.x,self.player.y)
             self.player.moving=False
             self.walk_path=[]
@@ -142,6 +146,15 @@ class GameScene:
         if animated:self.fade.start(arrive)
         else:arrive()
         return True
+
+    def try_stair_transition(self,dy):
+        # Walk onto an actual stair base/landing, never click a remote point.
+        destination='upstairs' if self.location=='foyer' and dy<0 else 'foyer' if self.location=='upstairs' and dy>0 else None
+        if destination is None:return False
+        origin=pygame.Vector2(self.player.x,self.player.y)
+        if any(origin.distance_to(pygame.Rect(bounds).center)<=35 for key,bounds in DOORS[self.location] if key==destination):
+            return self.change_location(destination)
+        return False
 
     def local_staff(self):
         actors=list(staff(self.location,self.staff_keys))
@@ -545,8 +558,9 @@ class GameScene:
         if self.guest_serial == 0:
             free = [i for i in free if i < 4]
         idx = random.choice(free)
-        name = random.choice(VISITOR_NAMES)
         character_key = self._get_next_guest_key()
+        from visitor_names import name_for
+        name = name_for(character_key)
         # Team support buys time; attracting attention makes the shift harder.
         support = min(10, sum(self.game.story.trust.values()))
         patience = random.randint(120000, 180000) + support * 1500 - self.game.story.suspicion * 1000
@@ -593,6 +607,7 @@ class GameScene:
         self.pending_action=self.pending_visitor=None
 
         self.player.moving=old_position!=(self.player.x,self.player.y)
+        if self.player.moving and self.try_stair_transition(dy):return
         if self.player.moving:
             self.player.walk_ms+=max(0,dt)
             if self.player.x!=old_position[0]:self.player.facing='right' if self.player.x>old_position[0] else 'left'

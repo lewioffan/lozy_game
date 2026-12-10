@@ -1,5 +1,6 @@
 {
-  "version": 2,
+  "version": 3,
+  "style": "hard pixel clusters; binary alpha; exterior-only chroma key",
   "full_output_size": [
     384,
     768
@@ -8,7 +9,6 @@
     104,
     136
   ],
-  "rendering": "native size; lossless RGBA; aspect-preserving export",
   "assets": {
     "heroine_full.png": {
       "character": "heroine",
@@ -24,10 +24,10 @@
       "bounds": [
         100,
         24,
-        283,
+        284,
         744
       ],
-      "sha256": "c71c5b6c101828a94ca1d6334fff1e66f6939480140da9e41227fa40fc8fca19"
+      "sha256": "d5f57004312b775079e9715a037423d298083c35901eeb453e19e5123e4b2271"
     },
     "heroine_chibi.png": {
       "character": "heroine",
@@ -37,16 +37,16 @@
         136
       ],
       "source_size": [
-        1239,
-        1269
+        896,
+        1172
       ],
       "bounds": [
-        13,
-        6,
-        90,
+        25,
+        10,
+        79,
         132
       ],
-      "sha256": "530478b0647cea9d660a05523a66c29abb3725f49d7038c43166daff552b534d"
+      "sha256": "b562f7bc3a9b1290667b8b92404634aab575dd42213d53b7749d379b9e19ee4e"
     },
     "guest_red_full.png": {
       "character": "bri",
@@ -60,12 +60,12 @@
         1536
       ],
       "bounds": [
-        93,
-        24,
-        290,
+        92,
+        26,
+        288,
         744
       ],
-      "sha256": "da4a395f9277b988b478dbdc637cada662f2e2c6601f443ac3609bd9d07da1cf"
+      "sha256": "347f678eb5b0491c65eecac19e86d1c44d0f3e90975b3c0d1c9dbf797e9e75fe"
     },
     "guest_red_chibi.png": {
       "character": "bri",
@@ -79,12 +79,12 @@
         1269
       ],
       "bounds": [
-        12,
-        6,
-        92,
+        17,
+        10,
+        87,
         132
       ],
-      "sha256": "296ee4e555b68dc8d70302efda3144e5a3267aa251be36e99736d0eb09abaadf"
+      "sha256": "f5ff7d69318a6ab04e6e5ab234c021741363061b3e0c813cd04d595169fe3f54"
     },
     "guest_blue_full.png": {
       "character": "reyn",
@@ -100,10 +100,10 @@
       "bounds": [
         80,
         24,
-        303,
+        302,
         744
       ],
-      "sha256": "ee4872d57d5656b69f0b24622252c10639eb870e0db0543cbe2d941fd2472c8e"
+      "sha256": "3c4f685afec0a36b7eeeb294d1d0f94f2b1cf8acc5eb92808ff38c237cba24f5"
     },
     "guest_blue_chibi.png": {
       "character": "reyn",
@@ -117,12 +117,12 @@
         1269
       ],
       "bounds": [
-        14,
-        6,
-        90,
+        22,
+        10,
+        81,
         132
       ],
-      "sha256": "af7e78f034edb702882a15586177868748b8bae6600f5454433cff9ca5964d14"
+      "sha256": "691ad1f06105b125cdfe2f1f229e12bdccbe3b269091f386a615aa114e3561dc"
     },
     "guest_hawaii_full.png": {
       "character": "faas",
@@ -141,7 +141,7 @@
         294,
         744
       ],
-      "sha256": "bb9bddd9347555df31ef2f8767456f56a48ac6a39bd64faab4567ace6eba0711"
+      "sha256": "4f315a5f7592cc61381f4be19e3e2ec2d9afc7968d8b58c11e82aa3a3fa6426f"
     },
     "guest_hawaii_chibi.png": {
       "character": "faas",
@@ -155,12 +155,12 @@
         1269
       ],
       "bounds": [
-        14,
-        6,
-        90,
+        17,
+        10,
+        87,
         132
       ],
-      "sha256": "f4cfe0bbf627046d9c4f05cd432acb250efa828ce4fbcebf01e4a4e157ece1f3"
+      "sha256": "f0fc8170523991279cfc8ba80fd465bc6f67148b910790cff27540c45f658f3a"
     },
     "phil_full.png": {
       "character": "phil",
@@ -179,7 +179,7 @@
         314,
         744
       ],
-      "sha256": "8a4aa3ccda047afc6b6a9aaa21e583fc3dc97fec8ead62d0a39c52984805e6d9"
+      "sha256": "17aa0cb9dca87ff2c9c17c84c97da32d20f245e75c67ba2e16e69eb068d9cab5"
     },
     "phil_chibi.png": {
       "character": "phil",
@@ -193,12 +193,12 @@
         1049
       ],
       "bounds": [
-        14,
-        6,
-        89,
+        17,
+        10,
+        87,
         132
       ],
-      "sha256": "49140da5ee0307440dc92dc8828a617fada500cd1a0717b93b29ceaf7de55292"
+      "sha256": "2e718fc5ba5e63f2958341baccfba85e4f03d014fa968394da2d42fee680f3e7"
     },
     "ruby_full.png": {
       "character": "ruby",
@@ -212,12 +212,12 @@
         1264
       ],
       "bounds": [
-        83,
+        82,
         24,
-        301,
+        300,
         744
       ],
-      "sha256": "3b1367490ddeabf59039b85e249fe6c670e02b40c401b0d6997cd397d556c865"
+      "sha256": "90e2a3480b4fc71d01fc43e350575012d6c6f878779362a4d7bc80fceb0dba15"
     },
     "ruby_chibi.png": {
       "character": "ruby",
@@ -231,12 +231,12 @@
         1264
       ],
       "bounds": [
-        19,
-        6,
-        85,
+        26,
+        10,
+        78,
         132
       ],
-      "sha256": "3fc6fc93870d6ad5a6161c5e09baa4e64b86dfc4c1d3ab994e70522eba3dcfde"
+      "sha256": "91a37aa2a7785a583f37eeba01aaf2338256d6b48bdec3d5d600acbe2c22a7b5"
     },
     "dori_full.png": {
       "character": "dori",
@@ -250,12 +250,12 @@
         1264
       ],
       "bounds": [
-        69,
+        68,
         24,
-        315,
+        314,
         744
       ],
-      "sha256": "be4de8dc5faecff2467d5c90dacb8e489359f0a10098e180346e52ffabc688db"
+      "sha256": "d673602c78f7f392dc9ec39fa9261d7bad41bb5115748fef55010f5adfe9630d"
     },
     "dori_chibi.png": {
       "character": "dori",
@@ -269,12 +269,12 @@
         1049
       ],
       "bounds": [
+        21,
         10,
-        6,
-        94,
+        83,
         132
       ],
-      "sha256": "b3fe993caae43cb1a42e5bf193fc1e3cefc5b6467b0eb542aae5f3b41c9e1fb0"
+      "sha256": "2f02a74d449c7a3c76d03f4b8de44649191afb57faecf88ea148346e25ac7f0e"
     },
     "julie_full.png": {
       "character": "julie",
@@ -290,10 +290,10 @@
       "bounds": [
         60,
         24,
-        323,
+        324,
         744
       ],
-      "sha256": "cb957a59338c31643499139c956579e4d1f7dab5d8d948ad9fb8c8f5083c2c2a"
+      "sha256": "b5fff1a72cba671c02a0cab96405def8f9b9177ea4cf301dd5571cd3653ce2aa"
     },
     "julie_chibi.png": {
       "character": "julie",
@@ -307,12 +307,12 @@
         1049
       ],
       "bounds": [
-        12,
-        6,
-        91,
+        17,
+        10,
+        87,
         132
       ],
-      "sha256": "4451c0123445b32cc9894f6c0f77364270b033d9608670889b618bd6ad337b25"
+      "sha256": "06ada29f619906bd1a7a98bc1a8403ab6e2b79aa900e27b90894b883573a2372"
     },
     "polly_full.png": {
       "character": "polly",
@@ -327,11 +327,11 @@
       ],
       "bounds": [
         20,
-        55,
+        56,
         364,
         744
       ],
-      "sha256": "8b6ef9fe3b9f83284dac1aabfd8d69d0c64cd42c2b93aafadb8c0a9ca905c1ee"
+      "sha256": "4a638bc048a1bc5729ae1ae10550306b5efa0ae1233e16099b750627033c68f4"
     },
     "polly_chibi.png": {
       "character": "polly",
@@ -345,12 +345,12 @@
         1049
       ],
       "bounds": [
+        17,
         10,
-        6,
-        94,
+        87,
         132
       ],
-      "sha256": "af34aaadce87a26a9dceb33e001467c9dc0187eff07e92e51c0e6185ed662f21"
+      "sha256": "52af81b76e6e33c78ceb48b672f78c23b85366cdd51c9ace1c079706668ce23e"
     },
     "iva_full.png": {
       "character": "iva",
@@ -364,12 +364,12 @@
         1264
       ],
       "bounds": [
-        97,
+        96,
         24,
-        287,
+        286,
         744
       ],
-      "sha256": "b13dc0571b6e91fb579f01bf0ba5f4efee5c5407b631184ba979ebc245ba12b5"
+      "sha256": "7cf68204bf53b45cf6814a36c8a82d5ee0c0d1023f224e9cf66bd335ad652327"
     },
     "iva_chibi.png": {
       "character": "iva",
@@ -383,12 +383,12 @@
         328
       ],
       "bounds": [
-        13,
-        6,
-        90,
+        23,
+        10,
+        81,
         132
       ],
-      "sha256": "be32265c1682d7887f843a49dc724e5959cb71db22eaec95681d7b7c49b746c3"
+      "sha256": "5e5a90baa62e5842daccd90e776a0a5f09f176243fa321a52fd9b5c87c25ccb5"
     },
     "olli_full.png": {
       "character": "olli",
@@ -404,10 +404,10 @@
       "bounds": [
         82,
         24,
-        301,
+        300,
         744
       ],
-      "sha256": "52c35c89d9709b2fb37d417fdc69853ad64e2957de5c5a13627e33323fda7e61"
+      "sha256": "e583d15b1aad3c66d6e3de521e3de9880e3ec03c68bfb3c31fef1c1df6caf9a4"
     },
     "olli_chibi.png": {
       "character": "olli",
@@ -426,7 +426,7 @@
         84,
         132
       ],
-      "sha256": "3b6eb34ec1c3aa9098588c5823d27128aeb300f548f96db37564b0e729b055a7"
+      "sha256": "9d1ecc5c838dfc153d324950ffbff87f27c3743f857f7715a7f5ceed142b25fa"
     },
     "morris_full.png": {
       "character": "morris",
@@ -442,10 +442,10 @@
       "bounds": [
         32,
         24,
-        351,
+        352,
         744
       ],
-      "sha256": "a0a3eac02dbdac3a0fa3c8486898be657de20ab590d093eb66f25de73ba3bb64"
+      "sha256": "d829eeb9f8d4c88aaf431b5e59d64e814c8d7db7966201795aefb53db868683c"
     },
     "morris_chibi.png": {
       "character": "morris",
@@ -459,12 +459,12 @@
         328
       ],
       "bounds": [
-        21,
-        22,
-        83,
+        25,
+        10,
+        78,
         132
       ],
-      "sha256": "d65e90cacfa900bafb5778cc02f5202ea4c9bf15af9c85e4257c554840f896f8"
+      "sha256": "22d50200ba97a35ec0c0b75843e8f01b9dae6b72044ed0f9fc1112d71899972a"
     },
     "liam_full.png": {
       "character": "liam",
@@ -483,7 +483,7 @@
         284,
         744
       ],
-      "sha256": "cac38a510d31181995c2ed22ac696683a803bbb997cc0223d7ddd759a2e3234e"
+      "sha256": "9953effbafcd3821c196d9082b84e6dbc6c8637bc230a44f93d8be66cdab0f69"
     },
     "liam_chibi.png": {
       "character": "liam",
@@ -498,11 +498,11 @@
       ],
       "bounds": [
         20,
-        6,
-        83,
+        10,
+        84,
         132
       ],
-      "sha256": "e6a569678b560882fd9b84d94c62341afa375ec4ddcebe0fcbb2369a0b405504"
+      "sha256": "514a7bda5215c8853e66d0cbcd10a28b7f317f65fee6821e8f58d08178aedf98"
     },
     "atsuko_full.png": {
       "character": "atsuko",
@@ -521,7 +521,7 @@
         326,
         744
       ],
-      "sha256": "de659376b2f99ace0c5d8430a26ebb118c7e91c497b10c8f64d0972c1e4f0eba"
+      "sha256": "f3c84898a6a30d24530d32a16c89249a300deeb64bf00a812e5f0e6879a7c606"
     },
     "atsuko_chibi.png": {
       "character": "atsuko",
@@ -535,12 +535,12 @@
         328
       ],
       "bounds": [
-        9,
-        6,
-        94,
+        21,
+        10,
+        83,
         132
       ],
-      "sha256": "65cac5e51860795c5809659088ff4d38b9ef16696f7895129e2d6f73415d16ba"
+      "sha256": "775eb6b574f481ddc0eb6db7cc289f8aebc53fbe8ea0db73bfa0625eea3b46bc"
     },
     "konrard_full.png": {
       "character": "konrard",
@@ -554,12 +554,12 @@
         768
       ],
       "bounds": [
-        45,
+        44,
         24,
-        339,
+        338,
         744
       ],
-      "sha256": "74457fe1a5de9509c8d33cde208f2113e3048947e55feeb90b49a3ad2e93c0a8"
+      "sha256": "ea73a8a41d2efd79aeca96fb9718e1dae0a23725c065b04c89b0938d55998f5b"
     },
     "konrard_chibi.png": {
       "character": "konrard",
@@ -573,12 +573,12 @@
         328
       ],
       "bounds": [
-        23,
-        6,
+        24,
+        10,
         80,
         132
       ],
-      "sha256": "7a693f5fd40aa48073b51785b1ed72f8d45f556dd8d3b3b7b5005d61dfd07e66"
+      "sha256": "313c0416329e08e89a38206c019e46e20e3b11515ec8e7320a91df039a428728"
     },
     "visitor_trade.png": {
       "character": "visitor_trade",
@@ -592,12 +592,12 @@
         768
       ],
       "bounds": [
-        74,
-        51,
-        310,
+        68,
+        24,
+        314,
         744
       ],
-      "sha256": "6c73c65bbccff9770bae6f5104e2290331d88f99c3638d4f94bb76a8e52ed3b3"
+      "sha256": "4e91aab5f264b7a04bc1916b8c4b4b6eb209899b2b87b4ab5acffebc0d2930d7"
     },
     "visitor_trade_chibi.png": {
       "character": "visitor_trade",
@@ -611,12 +611,12 @@
         768
       ],
       "bounds": [
-        21,
-        6,
-        83,
+        24,
+        10,
+        80,
         132
       ],
-      "sha256": "18fe2f1e871387603d15550206eae5ce0778f99de962c13c0556050ad62d6d44"
+      "sha256": "17b0123b5cc71ccf5c4a86ba86ec26c51c1a852d4ac01233536e085925270f00"
     },
     "visitor_night.png": {
       "character": "visitor_night",
@@ -630,12 +630,12 @@
         768
       ],
       "bounds": [
-        83,
-        54,
-        301,
+        78,
+        24,
+        306,
         744
       ],
-      "sha256": "223180906b68168cadb5c5c34ecf68847b324abeede98e015ead827a1ab27e07"
+      "sha256": "0885df154d71f4ef6143cb66c5a5f1f06fb3e5a016de71bcec056cb27db1efc1"
     },
     "visitor_night_chibi.png": {
       "character": "visitor_night",
@@ -650,11 +650,11 @@
       ],
       "bounds": [
         28,
-        6,
+        10,
         75,
         132
       ],
-      "sha256": "71387737f6b24466c7fd73bd217e9d36867c04958ef46985d7970f8e2a1faf42"
+      "sha256": "ae4e47d413a03a755138ff6e02a97c988b814b962f8dc3b8a11c85d921e922e4"
     },
     "visitor_island.png": {
       "character": "visitor_island",
@@ -668,12 +668,12 @@
         768
       ],
       "bounds": [
-        58,
-        51,
-        326,
+        52,
+        24,
+        330,
         744
       ],
-      "sha256": "5c4ade986ac14d8ac3e6e5a8c3875a0f0c037936f72eb39d878df6ee4835443f"
+      "sha256": "9233cc9494ed9aef56ad2ef9b69cd983a2531b182e18da0c6300d39c9b99c91f"
     },
     "visitor_island_chibi.png": {
       "character": "visitor_island",
@@ -687,12 +687,12 @@
         768
       ],
       "bounds": [
-        27,
-        6,
-        76,
+        26,
+        10,
+        78,
         132
       ],
-      "sha256": "7652ed7324548104b52ea9eddb95e7632b959cc5eaed65a11c8e46100ece76fd"
+      "sha256": "c8cccf0f8cb205ffa98ac4a2f383b964e9c84bcdd3085b6bb5aa0c5c4ad7d8a2"
     },
     "visitor_artist.png": {
       "character": "visitor_artist",
@@ -706,12 +706,12 @@
         768
       ],
       "bounds": [
-        74,
-        54,
-        309,
+        68,
+        24,
+        314,
         744
       ],
-      "sha256": "cb7457b7c582f5eb03759b87c561492c026d0b0690bf7f2f67ca212b70dbaae5"
+      "sha256": "d89948796b0288df22f4f0bf7aaa82c8f3148c99ac8176876c5e215fd794826b"
     },
     "visitor_artist_chibi.png": {
       "character": "visitor_artist",
@@ -725,12 +725,12 @@
         768
       ],
       "bounds": [
-        22,
-        6,
-        81,
+        24,
+        10,
+        79,
         132
       ],
-      "sha256": "822fbb141276d60d16cd07bea05a33662feb7e7ff4097ae42e127880ba2a8993"
+      "sha256": "a0d84d30966b457748392d69895e7e025cb5dd1990436c43aba25f5d16505a13"
     },
     "visitor_student.png": {
       "character": "visitor_student",
@@ -744,12 +744,12 @@
         768
       ],
       "bounds": [
-        57,
-        50,
-        326,
+        52,
+        24,
+        332,
         744
       ],
-      "sha256": "0dc9b81ee19ae78ac3250d39ef6540a5d3906f3f0a9ec69cde572d4e1c917bff"
+      "sha256": "a2d74e0ee20a70bf540ea0d833cad9a7bcc6c83fa24e88550cb42522135dd023"
     },
     "visitor_student_chibi.png": {
       "character": "visitor_student",
@@ -763,12 +763,12 @@
         328
       ],
       "bounds": [
-        22,
-        6,
-        81,
+        25,
+        10,
+        78,
         132
       ],
-      "sha256": "461c3c0ebff28a42ecc8f85ecabb48a5f38866bb8158ebd617b814981ed07902"
+      "sha256": "240ee6b0d8a44cbaec685c62b0825c838c6f5ef646d78ed39e8abf459e60383c"
     },
     "heroine_worried.png": {
       "character": "heroine",
@@ -787,7 +787,7 @@
         284,
         744
       ],
-      "sha256": "a014933a3bb87d56d3c1c43549033214feb3fcb95d68b700c14f6fcdf6f42a04"
+      "sha256": "98ad8b64fe815f44152734a0a80296c9e08ebf789291055998bc88d44ee09563"
     },
     "heroine_relief.png": {
       "character": "heroine",
@@ -806,7 +806,7 @@
         284,
         744
       ],
-      "sha256": "a30a7c4b257fabd3af78d4e2f3da508e70099e3297076a3fddda27b56cef62d2"
+      "sha256": "25c192cf81968be1c8bc18904d7ede6268b32da6d0cc4335d5d17e23dd85de45"
     },
     "olli_warm.png": {
       "character": "olli",
@@ -820,12 +820,12 @@
         1264
       ],
       "bounds": [
-        83,
+        82,
         24,
-        301,
+        300,
         744
       ],
-      "sha256": "82deb4ae47a20081c4c28813cff487b10ddc25f3ec34fd8c60b222f95f8868d5"
+      "sha256": "37a32763d570e2570cd3c234646830b6a93ca52c7162cdd37acbeeae2b2c7075"
     },
     "olli_serious.png": {
       "character": "olli",
@@ -839,12 +839,12 @@
         1264
       ],
       "bounds": [
-        83,
+        82,
         24,
-        301,
+        300,
         744
       ],
-      "sha256": "0cb124f302d97231461f50aa713463c06a876e2fb2a3d32d0b457cd3856500ae"
+      "sha256": "7deb26174642362d5e20e4018ba6357a7a885da695b43a926a2d8366d5a0b1ef"
     },
     "morris_concerned.png": {
       "character": "morris",
@@ -860,10 +860,10 @@
       "bounds": [
         32,
         24,
-        351,
+        350,
         744
       ],
-      "sha256": "51fc1b3ab191bdc1527b92de0dcbb68f70004a6b5f195d1e1dea096e0bc0a763"
+      "sha256": "5b4d8afa0cf562d4e6a2c0bf9716f0254a266527445d406d63ac6d2f451cffb6"
     },
     "atsuko_amused.png": {
       "character": "atsuko",
@@ -877,12 +877,12 @@
         1595
       ],
       "bounds": [
-        57,
+        58,
         24,
         326,
         744
       ],
-      "sha256": "cca43c8051f207a62d00e48f91c661279e446e94515f5413b535cdcfaba03070"
+      "sha256": "9d81e32bcbbaf8c20940022e6c4613aa8e1a8152e179ac388a92d3e20d200fc8"
     },
     "bri_warm.png": {
       "character": "bri",
@@ -898,10 +898,10 @@
       "bounds": [
         94,
         24,
-        290,
+        288,
         744
       ],
-      "sha256": "5e9022fb601c69f072fcf45b5298d46c69bfeb20fe15ac4f370808787d72230c"
+      "sha256": "7c81a573725e33036a6920c349a84421430f1f6e3ee2100e05a36de448093722"
     },
     "reyn_stern.png": {
       "character": "reyn",
@@ -915,12 +915,12 @@
         1264
       ],
       "bounds": [
-        81,
+        80,
         24,
         302,
         744
       ],
-      "sha256": "a42aa7af324d4582f4bec5e95c4c15e89a75fcc7d56a0fc5bb9f05eb92b63428"
+      "sha256": "b1afd864a114ab26226d59f805d26932494d3a6bf75e62296c2e7aba2cd3cfe4"
     },
     "liam_wary.png": {
       "character": "liam",
@@ -934,12 +934,12 @@
         1862
       ],
       "bounds": [
-        99,
+        100,
         24,
         284,
         744
       ],
-      "sha256": "c0200a1fe723a6a24bd6ab94ee4061d47c9c6e5317045ea31771c3986ffa2043"
+      "sha256": "a8736a060122a876059eac7be0dfc337deff7fc3c2b3dc967ac8064b125f792c"
     },
     "faas_amused.png": {
       "character": "faas",
@@ -953,12 +953,12 @@
         1264
       ],
       "bounds": [
-        91,
+        90,
         24,
-        293,
+        292,
         744
       ],
-      "sha256": "bc7c3937a5e7b3d29bae1d87b58390e4a0e34926bd264489221b354af6a28350"
+      "sha256": "70605e2769ed898f23e1e72c4541778fff7eae8b723ffce84839568a4cb56602"
     },
     "heroine_back.png": {
       "character": "heroine",
@@ -972,12 +972,12 @@
         1049
       ],
       "bounds": [
-        13,
-        6,
-        90,
+        21,
+        10,
+        82,
         132
       ],
-      "sha256": "8eaf19ea4106862af4302a712d44fadf326095323c213c83ba41c6ff6601970e"
+      "sha256": "8b8f3296e94e44d058e29b600b642a18f27ae8b3b0a97139b0fa14a50f060f2c"
     },
     "heroine_turn.png": {
       "character": "heroine",
@@ -991,12 +991,12 @@
         1049
       ],
       "bounds": [
-        8,
-        56,
-        96,
-        132
+        24,
+        10,
+        80,
+        119
       ],
-      "sha256": "26c99b50c24d414471b00f27279d9b64280b8e84e99604ec8526cb1efdb34c2e"
+      "sha256": "b06028a4b8cb9943b9314a618d2366cb51ac9b7fe7e3b75398e7894e0bb4d047"
     },
     "olli_back.png": {
       "character": "olli",
@@ -1010,12 +1010,12 @@
         1238
       ],
       "bounds": [
-        17,
-        13,
-        87,
+        16,
+        10,
+        88,
         132
       ],
-      "sha256": "94bd40c1a6497d24c6301bb7d7c5483f025f96743efe393723ff2a17680d0c64"
+      "sha256": "bf01d978b0dbc4bef7614adf5ec0f59bdf612383c8b23148f18a33da279db8cc"
     },
     "olli_turn.png": {
       "character": "olli",
@@ -1029,12 +1029,12 @@
         1184
       ],
       "bounds": [
-        22,
+        21,
         10,
-        82,
+        83,
         132
       ],
-      "sha256": "e6853a20d1860c7f296798ffcda6e96ec9bf3dca133b0b30623fc87b0eede76b"
+      "sha256": "25a6836c47aa36fd0acbcf805e2f070bc3e15abd106fc898df129dd8b86cf46b"
     },
     "atsuko_back.png": {
       "character": "atsuko",
@@ -1048,12 +1048,12 @@
         1247
       ],
       "bounds": [
-        9,
-        6,
-        94,
+        22,
+        10,
+        82,
         132
       ],
-      "sha256": "28bb2d49e1576f3b483f188f61dd3883d6c6b1fbffb9f2c4e311f606126657ed"
+      "sha256": "15f95346c6bccc227f4eceab3ba8f50bc5241d2af9e2c2e7ad9ff12246fc73d4"
     },
     "atsuko_turn.png": {
       "character": "atsuko",
@@ -1067,12 +1067,12 @@
         1247
       ],
       "bounds": [
-        9,
-        6,
-        94,
+        22,
+        10,
+        82,
         132
       ],
-      "sha256": "e3de21f8b606e992a3b6bb1a993e5877dc03d56a9d3db48902fb58fa68441da4"
+      "sha256": "1f52bf34ff8dd2bdff5183d3149838912d17572871ef43328a3889a5fb3d2afc"
     },
     "morris_back.png": {
       "character": "morris",
@@ -1087,11 +1087,11 @@
       ],
       "bounds": [
         17,
-        12,
-        87,
+        10,
+        86,
         132
       ],
-      "sha256": "235a345bb2cd157077738ffb3c80b4066426c50f1d09c5fcb5b4e1b2ded10f34"
+      "sha256": "b7ce34200ef63d50dc3ac0c03de4cc4279ad78d9d959244c3e8a24a8c45c0310"
     },
     "mother_full.png": {
       "character": "mother",
@@ -1105,12 +1105,12 @@
         1440
       ],
       "bounds": [
-        100,
+        60,
         24,
-        283,
+        322,
         744
       ],
-      "sha256": "ff1d1f1bf35686119eee58efa040798d2139eee40db5cb18b6bcc3b94933278a"
+      "sha256": "255e7a769c2b5dccd4f9891601a73c873286a94badc92b6a107e275bb52e7432"
     }
   }
 }

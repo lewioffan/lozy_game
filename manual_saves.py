@@ -23,7 +23,7 @@ def snapshot(game):
     from scenes.prologue import Prologue
     from scenes.game_scene import GameScene
     scene=game.current_scene
-    result={'version':1,'layout':2,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
+    result={'version':1,'layout':3,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
             'story':plain(asdict(game.story))}
     if isinstance(scene,Prologue):
         result.update(kind='prologue',page=scene.page,text_page=scene.text_page,
@@ -86,6 +86,8 @@ def restore(game,data):
         for item in data['visitors']:
             raw=dict(item);order=raw.pop('order')
             visitor=Visitor(raw['name'],raw['chair_index'],raw['character_key']);vars(visitor).update(raw)
+            from visitor_names import repair_legacy_name
+            visitor.name=repair_legacy_name(visitor.name,visitor.character_key,getattr(visitor,'story_id',0))
             if order:
                 order=dict(order);dishes=[menu[i] for i in order.pop('dishes')]
                 status=OrderStatus[order.pop('status')];order['mistaken_places']=set(order['mistaken_places'])
@@ -98,7 +100,7 @@ def restore(game,data):
         scene.player.moving=False;scene.player.rect=pygame.Rect(scene.player.x,scene.player.y,40,40)
         scene.player.holding_order=scene.visitors[data['holding']].order if data['holding'] is not None else None
         for key,value in data['timers'].items():setattr(scene,key,value)
-        if data.get('layout',1)<2:
+        if data.get('layout',1)<3:
             from scenes.game_scene import CHAIRS
             from locations import tables
             from room_art import furniture

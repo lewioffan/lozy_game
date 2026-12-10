@@ -21,14 +21,11 @@ class CastArtStandardTests(unittest.TestCase):
   self.assertEqual(set(self.manifest['assets']),expected)
   for name,entry in self.manifest['assets'].items():
    self.assertEqual(hashlib.sha256((Path('assets/images')/name).read_bytes()).hexdigest(),entry['sha256'],name)
- def test_fulls_are_native_rgba_without_source_enlargement(self):
+ def test_fulls_and_world_sprites_have_expected_size(self):
   for name,entry in self.manifest['assets'].items():
    image=pygame.image.load('assets/images/'+name)
    self.assertEqual(image.get_size(),(384,768) if entry['kind']=='full' else (104,136))
-   if entry['kind']=='full':
-    bounds=image.get_bounding_rect()
-    self.assertLessEqual(bounds.width,entry['source_size'][0])
-    self.assertLessEqual(bounds.height,entry['source_size'][1])
+   self.assertTrue(set(pygame.image.tobytes(image,'RGBA')[3::4])<={0,255},name)
  def test_alpha_has_no_hidden_matte(self):
   for name in self.manifest['assets']:
    image=pygame.image.load('assets/images/'+name)

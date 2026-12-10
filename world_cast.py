@@ -8,7 +8,14 @@ from models import OrderStatus
 def draw_world_cast(surface,scene,chairs):
     layers=[]
     def character(key,x,y,**kwargs):
-        scene.characters[key].draw_chibi_centered(surface,x,y,.1,ambient=ROOM_LIGHT[scene.location],**kwargs)
+        if scene.location=='kitchen':
+            from work_models import draw_work_model
+            draw_work_model(surface,scene.characters[key],x,y,ambient=ROOM_LIGHT[scene.location],**kwargs)
+        else:
+            previous=surface.get_clip()
+            if key=='atsuko' and scene.location=='hall':surface.set_clip(previous.clip(pygame.Rect(1031,180,217,122)))
+            scene.characters[key].draw_chibi_centered(surface,x,y,.1,ambient=ROOM_LIGHT[scene.location],**kwargs)
+            surface.set_clip(previous)
     for key,x,y in scene.local_staff():
         layers.append((y+41,lambda k=key,x=x,y=y:character(k,x,y)))
     for visitor in scene.visitors:
@@ -26,7 +33,7 @@ def draw_world_cast(surface,scene,chairs):
         if pygame.Vector2(x-player.x,y-player.y).length()<135:
             name=scene.characters[key].name if key in scene.game.story.met else 'Поговорить'
             label=scene.font_small.render(name+' · E',True,(239,222,186))
-            surface.blit(label,label.get_rect(center=(x,y-112)))
+            surface.blit(label,label.get_rect(center=(x,y-(245 if scene.location=='kitchen' else 112))))
     for v in scene.visitors:
         if guest_room(v)!=scene.location or v.state in ('gone','leaving','entering'):continue
         order=v.order

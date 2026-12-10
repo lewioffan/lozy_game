@@ -94,5 +94,4 @@ def export(source_dir):
  print('Exported',len(metrics),'native-size PNGs')
 
 if __name__=='__main__':
- if len(sys.argv)!=2:raise SystemExit('Usage: python tools/export_native_art.py SOURCE_DIRECTORY')
- export(Path(sys.argv[1]))
+ raise SystemExit('Historical smooth exporter retired: use tools/restore_pixel_cast.py SOURCE_DIRECTORY.')

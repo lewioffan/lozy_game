@@ -7,4 +7,4 @@ def active_assets():
     return registry()
 
 if __name__=='__main__':
-    raise SystemExit('Use tools/export_native_art.py SOURCE_DIRECTORY (native-size export).')
+    raise SystemExit('Use tools/restore_pixel_cast.py SOURCE_DIRECTORY (native-size export).')
