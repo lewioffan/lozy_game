@@ -1,0 +1,2 @@
+# Offline sprite standardization only; not a game/runtime dependency.
+Pillow==11.3.0

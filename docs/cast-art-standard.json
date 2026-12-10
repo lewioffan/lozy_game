@@ -1,0 +1,938 @@
+{
+  "version": 1,
+  "palette_colors": 256,
+  "full_logical_size": [
+    192,
+    384
+  ],
+  "full_output_size": [
+    384,
+    768
+  ],
+  "chibi_head": [
+    18,
+    4,
+    44,
+    42
+  ],
+  "chibi_body": [
+    22,
+    44,
+    36,
+    56
+  ],
+  "assets": {
+    "heroine_full.png": {
+      "character": "heroine",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        100,
+        24,
+        284,
+        744
+      ],
+      "colors": 170,
+      "sha256": "7bd5187d86941aeec8e488b63a441c4150fe41e93a282e5e168f5c386723b030"
+    },
+    "heroine_chibi.png": {
+      "character": "heroine",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 105,
+      "sha256": "87cc3867bc29365212f868214da0fb06f688b4a068c0ddcf493c5e799c3ecb90"
+    },
+    "guest_red_full.png": {
+      "character": "bri",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        94,
+        24,
+        288,
+        744
+      ],
+      "colors": 159,
+      "sha256": "1e728aeaa825cc7db5d4e087a5e050b420dea88fbfe743a7aebc3657bd5413a5"
+    },
+    "guest_red_chibi.png": {
+      "character": "bri",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 106,
+      "sha256": "2da70e7ef48a9eaffb64121ac0c96c168e4613f825c19aa98cb20111b19f16fa"
+    },
+    "guest_blue_full.png": {
+      "character": "reyn",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        80,
+        24,
+        304,
+        744
+      ],
+      "colors": 139,
+      "sha256": "576ed378c0b1b2f4dd13a0263cce40f9c76649bd5fed28c5df455b2a71c9fa3b"
+    },
+    "guest_blue_chibi.png": {
+      "character": "reyn",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 83,
+      "sha256": "8ff1c95578c7e0a48dfb3653298b5c21ff45e20eefcb3fce8a4bd3f25a961746"
+    },
+    "guest_hawaii_full.png": {
+      "character": "faas",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        90,
+        24,
+        292,
+        744
+      ],
+      "colors": 174,
+      "sha256": "605580412f275382da3922996f8b3670bbb89a3e2d7665a48ca663322bb1edd3"
+    },
+    "guest_hawaii_chibi.png": {
+      "character": "faas",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 121,
+      "sha256": "4ddebca489b7a4180a3c3654fae979f41bfbe9ab639daa294e8f53f5f5863747"
+    },
+    "phil_full.png": {
+      "character": "phil",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        314,
+        744
+      ],
+      "colors": 149,
+      "sha256": "a3ba0f227a4e4646334e3a421264bf48cf6a1ff2e16e2476dac5d67fab9942d1"
+    },
+    "phil_chibi.png": {
+      "character": "phil",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 108,
+      "sha256": "0521a3486fd4a6dff878704e4c17228e58f5e8fc94f6ce1cc4692fe41934984b"
+    },
+    "ruby_full.png": {
+      "character": "ruby",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        300,
+        744
+      ],
+      "colors": 168,
+      "sha256": "2665c968885b8392b2ff96e972252d0820980eb6fde3d6cb2df627bd61481304"
+    },
+    "ruby_chibi.png": {
+      "character": "ruby",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 115,
+      "sha256": "149fd16d6908d9cc94af7898729fc90edc99f922caf54bb3ef3c8ee340828ca7"
+    },
+    "dori_full.png": {
+      "character": "dori",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        68,
+        24,
+        314,
+        744
+      ],
+      "colors": 184,
+      "sha256": "a7021ea54fa784432a6ed6938ad1844abd7c7fcc900bdbde07bb6d8adaaa2fd0"
+    },
+    "dori_chibi.png": {
+      "character": "dori",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 117,
+      "sha256": "150db4b862a3c369f85cb110b4bdc962dbadba36be5ee0d20f2ca9704406da76"
+    },
+    "julie_full.png": {
+      "character": "julie",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        60,
+        24,
+        324,
+        744
+      ],
+      "colors": 177,
+      "sha256": "e08e17d143dc49009ec9337fdf61cd95bdde43ea8ae345b2f8659bc2f97c9619"
+    },
+    "julie_chibi.png": {
+      "character": "julie",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 119,
+      "sha256": "14a557bc443a80949b90a043cc55340a61491f917b6bc1c45adc0b03e552f83c"
+    },
+    "polly_full.png": {
+      "character": "polly",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        20,
+        54,
+        364,
+        744
+      ],
+      "colors": 168,
+      "sha256": "797a42bedf04ae9311264deca77b63b578dba3eb88ff6433edce65e6a36f7c11"
+    },
+    "polly_chibi.png": {
+      "character": "polly",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 106,
+      "sha256": "0970702089f2ba993831a8df50b837eb5c98949e02290895157244279f0012c9"
+    },
+    "iva_full.png": {
+      "character": "iva",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        96,
+        24,
+        286,
+        744
+      ],
+      "colors": 133,
+      "sha256": "5a733c22fd759b1d96a17b9cb7dd36e739a31ddedbf07edb383302cd6e66b596"
+    },
+    "iva_chibi.png": {
+      "character": "iva",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 103,
+      "sha256": "7efb50f7fd61951ec2667faa553579dabfb757873c47fe22707b732fa3401adb"
+    },
+    "olli_full.png": {
+      "character": "olli",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        302,
+        744
+      ],
+      "colors": 167,
+      "sha256": "0959edc367eccd8ad4339901e03be27ba42ddc452be7ab43335b79973809fa02"
+    },
+    "olli_chibi.png": {
+      "character": "olli",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 95,
+      "sha256": "a1ff2578e22a05e52cdef52b8eb7eb08eed1180050cb43e64c058f81bcee1bf3"
+    },
+    "morris_full.png": {
+      "character": "morris",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        32,
+        24,
+        352,
+        744
+      ],
+      "colors": 134,
+      "sha256": "73519c9dc6a982b32d51705391d622e4e9f5ab1609998604b56eed199cf1a912"
+    },
+    "morris_chibi.png": {
+      "character": "morris",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 75,
+      "sha256": "730216576c19dbb63582dc416a5c02c9d8371c3180248882e3f43d7976f802fe"
+    },
+    "liam_full.png": {
+      "character": "liam",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        100,
+        24,
+        284,
+        744
+      ],
+      "colors": 169,
+      "sha256": "91f3d86a1c31c9d3c58a180c59bd1cd5dbac0dbc8451d35b9532ebecd5230a0a"
+    },
+    "liam_chibi.png": {
+      "character": "liam",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 119,
+      "sha256": "abde4d68d7a39b16c5b182fa5b378c05149ddaff016c23cb4e1ef103d8671da4"
+    },
+    "atsuko_full.png": {
+      "character": "atsuko",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        58,
+        24,
+        326,
+        744
+      ],
+      "colors": 157,
+      "sha256": "2c8affd9f30ffd1e5ce1ece4860b852d21557ed3f6d26626c1216313b6b30ee1"
+    },
+    "atsuko_chibi.png": {
+      "character": "atsuko",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 113,
+      "sha256": "d13fb64603261d86122b90e12c62ef9e8c9519963c9fd0d7d024ae1df27e7b58"
+    },
+    "konrard_full.png": {
+      "character": "konrard",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        44,
+        24,
+        338,
+        744
+      ],
+      "colors": 171,
+      "sha256": "0108ce6d766c26fde5e7015dbeeb5fb078c2f65b7fbb5cfebc6c1421fd35b3fb"
+    },
+    "konrard_chibi.png": {
+      "character": "konrard",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 81,
+      "sha256": "4f5f31725b2388121816d35847d975a645a9347d5e39c300b37d511e9fd1eaaf"
+    },
+    "visitor_trade.png": {
+      "character": "visitor_trade",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        314,
+        744
+      ],
+      "colors": 190,
+      "sha256": "8ee892482df5717c8148cd0d8fe7e5f774b66b42827625df42289979ffbba3b2"
+    },
+    "visitor_trade_chibi.png": {
+      "character": "visitor_trade",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 131,
+      "sha256": "c8f2df261a113ca980c0d6a86a61a8a2ee490ff4ced0079a1eacaeb907cd4bbf"
+    },
+    "visitor_night.png": {
+      "character": "visitor_night",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        78,
+        24,
+        306,
+        744
+      ],
+      "colors": 178,
+      "sha256": "e8d08900a0e31f6fb8fd62e9acc89eb113783d0e62300f79197a0af76e786731"
+    },
+    "visitor_night_chibi.png": {
+      "character": "visitor_night",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 126,
+      "sha256": "fcbc34ff43f11e79c5d42df16ffac6f51be2b60b0bdc8a64666c09a0cae10b68"
+    },
+    "visitor_island.png": {
+      "character": "visitor_island",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        52,
+        24,
+        330,
+        744
+      ],
+      "colors": 157,
+      "sha256": "f2cde6ed645f3c49f12cf79bccf7df3d45446923419154fd0753e2c08a89d869"
+    },
+    "visitor_island_chibi.png": {
+      "character": "visitor_island",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 119,
+      "sha256": "fadac80a407682ea742deb491549ba23f8d6e4be08e0127a5d4747522ea22c43"
+    },
+    "visitor_artist.png": {
+      "character": "visitor_artist",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        70,
+        24,
+        314,
+        744
+      ],
+      "colors": 199,
+      "sha256": "d657ad8e7e4c9d9f0a6ed67b8d54212ec56b90299d28c68ea5ef5d7bdfab1e16"
+    },
+    "visitor_artist_chibi.png": {
+      "character": "visitor_artist",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 134,
+      "sha256": "6bcfd06363e009c3b4eec7751a129f475aae28e3f23db5f4957fe944636a8197"
+    },
+    "visitor_student.png": {
+      "character": "visitor_student",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        52,
+        24,
+        332,
+        744
+      ],
+      "colors": 177,
+      "sha256": "86d6f64eb235b58512e351b3ae30bd6ab9b38b5c67e123c52f8ae089d3d48704"
+    },
+    "visitor_student_chibi.png": {
+      "character": "visitor_student",
+      "kind": "chibi",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 115,
+      "sha256": "8c770242bc257d8cd179221b0fdf9c63b1b40f42cb8a3513a8bfdba955a27298"
+    },
+    "heroine_worried.png": {
+      "character": "heroine",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        46,
+        24,
+        226,
+        734
+      ],
+      "colors": 177,
+      "sha256": "9578c9e03e30081eb6b516a20f522d07f4916feaf8e3eba8ac627e15a9a69bbd"
+    },
+    "heroine_relief.png": {
+      "character": "heroine",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        46,
+        24,
+        226,
+        734
+      ],
+      "colors": 163,
+      "sha256": "5aefb80937919f0e158f75ffb2560ff4cf30a7e95e2e4f106780aa19eb00d2d4"
+    },
+    "olli_warm.png": {
+      "character": "olli",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        300,
+        744
+      ],
+      "colors": 173,
+      "sha256": "1b199b8511f5ccf6e05d4f15256837de35424836129e58ecaf1cc39a51b685af"
+    },
+    "olli_serious.png": {
+      "character": "olli",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        300,
+        744
+      ],
+      "colors": 178,
+      "sha256": "fdddcbc7fd948260767b2c835d454c3ba1c1a4044f086370174439b4df9b1d27"
+    },
+    "morris_concerned.png": {
+      "character": "morris",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        32,
+        24,
+        352,
+        744
+      ],
+      "colors": 136,
+      "sha256": "fbe8f73d78bd66c31bd0d555c57d1b59187ff2c6a6399fc15117f48a806ed26d"
+    },
+    "atsuko_amused.png": {
+      "character": "atsuko",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        58,
+        24,
+        326,
+        744
+      ],
+      "colors": 122,
+      "sha256": "aadc0816802c5c4ec55413320cd61c4bc6371bb4394d6464a3081d97eef57b1b"
+    },
+    "bri_warm.png": {
+      "character": "bri",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        94,
+        24,
+        288,
+        744
+      ],
+      "colors": 152,
+      "sha256": "5e0564183204b04dc304dee8167cdec561bd956f427dc0990d8fbc6f5a580181"
+    },
+    "reyn_stern.png": {
+      "character": "reyn",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        82,
+        24,
+        302,
+        744
+      ],
+      "colors": 140,
+      "sha256": "4d37398203392e9c17c82e47e93830f8f8b5ca033660ed3230ad4e344a82399c"
+    },
+    "liam_wary.png": {
+      "character": "liam",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        100,
+        24,
+        284,
+        744
+      ],
+      "colors": 169,
+      "sha256": "14912a0af621683cfcfaf10240dee2bf31cce8bffedbcd7ef4d7c9296fd3beaa"
+    },
+    "faas_amused.png": {
+      "character": "faas",
+      "kind": "full",
+      "size": [
+        384,
+        768
+      ],
+      "bounds": [
+        90,
+        24,
+        292,
+        744
+      ],
+      "colors": 172,
+      "sha256": "8db7793a4007653700718afed36c75c6bc7f3d43713a982bec0a230e55f80a72"
+    },
+    "heroine_back.png": {
+      "character": "heroine",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 65,
+      "sha256": "eaa6c5743f4db05717de192a652dd28416b4a67bd27221b24fcc0cf3f5c6b1d6"
+    },
+    "heroine_turn.png": {
+      "character": "heroine",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 92,
+      "sha256": "f51025c07f97a7d2dde6f90dc2e7b3daf768891ecd324ccad6edf40ec86385a0"
+    },
+    "olli_back.png": {
+      "character": "olli",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 84,
+      "sha256": "7b78dac025e96d81d700cfdee0b1bb46b6c65d96754ab6d40030107803844c1d"
+    },
+    "olli_turn.png": {
+      "character": "olli",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 117,
+      "sha256": "5160cd7331ef9a0aba45537f7a30c8fbae058d8cfcd1b001a135b660c847d18f"
+    },
+    "atsuko_back.png": {
+      "character": "atsuko",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 107,
+      "sha256": "af7fd767de4f18510007822cc299ddd6d6884109b3204de0b17f05dd8bc3a58b"
+    },
+    "atsuko_turn.png": {
+      "character": "atsuko",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 106,
+      "sha256": "655ee850c54c64f66cbff2881642e96cf3857e990f28f1cd2c4dded31455952b"
+    },
+    "morris_back.png": {
+      "character": "morris",
+      "kind": "state",
+      "size": [
+        80,
+        104
+      ],
+      "bounds": [
+        18,
+        4,
+        62,
+        100
+      ],
+      "colors": 68,
+      "sha256": "d7b524b0a4b954dbc307e351e488df64708a69023f08d894c821b8423b71b52b"
+    }
+  }
+}

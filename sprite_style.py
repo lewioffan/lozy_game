@@ -8,8 +8,8 @@ HEAD_CUT={'heroine':.51,'bri':.53,'reyn':.51,'faas':.52,
           'iva':.55,'olli':.56,'morris':.60,'liam':.54,'atsuko':.50,
           'konrard':.38,'visitor_trade':.44,'visitor_night':.40,
           'visitor_island':.29,'visitor_artist':.43,'visitor_student':.44}
-HEAD_RECT=pygame.Rect(12,4,56,48)
-BODY_RECT=pygame.Rect(20,48,40,52)
+HEAD_RECT=pygame.Rect(18,4,44,42)
+BODY_RECT=pygame.Rect(22,44,36,56)
 FOOT_LINE=100
 
 
@@ -29,7 +29,7 @@ def unified_chibi(source,key):
     head=head.subsurface(head.get_bounding_rect(min_alpha=10))
     body=body.subsurface(body.get_bounding_rect(min_alpha=10))
     image=pygame.Surface((80,104),pygame.SRCALPHA)
-    # Every actor has the same 48-pixel head and 52-pixel body/feet block.
+    # Every actor has the same 42-pixel head and 56-pixel body/feet block.
     # Keep the original face aspect; never stretch a beard into the torso.
     ratio=min(HEAD_RECT.w/head.get_width(),HEAD_RECT.h/head.get_height())
     head=pygame.transform.scale(head,(max(1,round(head.get_width()*ratio)),HEAD_RECT.h))

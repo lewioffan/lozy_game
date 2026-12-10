@@ -28,7 +28,7 @@ class PacingNavigationTests(unittest.TestCase):
             head,body=body_parts(c.chibi,key)
             self.assertTrue(head.get_bounding_rect().height)
             self.assertTrue(body.get_bounding_rect().height)
-        self.assertEqual((HEAD_RECT.h,BODY_RECT.h,FOOT_LINE),(48,52,100))
+        self.assertEqual((HEAD_RECT.h,BODY_RECT.h,FOOT_LINE),(42,56,100))
         self.assertEqual(HEAD_CUT['konrard'],.38)
 
     def test_student_source_contains_one_figure_not_a_sheet(self):
