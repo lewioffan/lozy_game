@@ -10,18 +10,23 @@ class Button:
         self.font = font
         self.callback = callback
         self.hovered = False
+        self.pressed = False
 
     def draw(self, surface):
-        if self.hovered:
-            bg_color = (49, 73, 68)
+        if self.pressed:
+            bg_color=(108,43,42)
+            border_color=COLORS['gold_light']
+            text_color=COLORS['cream']
+        elif self.hovered:
+            bg_color = (82, 39, 37)
             border_color = COLORS['gold_light']
             text_color = COLORS['gold_light']
         else:
-            bg_color = (23,41,42)
+            bg_color = (44,28,27)
             border_color = (158,140,99)
             text_color = COLORS['cream']
 
-        pygame.draw.rect(surface, bg_color, self.rect, border_radius=6)
+        pygame.draw.rect(surface, bg_color, self.rect, border_radius=8)
         pygame.draw.rect(surface, border_color, self.rect, width=1, border_radius=8)
 
         text_surf = self.font.render(self.text, True, text_color)
@@ -29,10 +34,13 @@ class Button:
         surface.blit(text_surf, text_rect)
 
     def handle_event(self, event):
+        if event.type == pygame.MOUSEBUTTONUP and event.button==1:
+            self.pressed=False
         if event.type == pygame.MOUSEMOTION:
             self.hovered = self.rect.collidepoint(event.pos)
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.rect.collidepoint(event.pos) and self.callback:
+                self.pressed=True
                 self.callback()
                 return True
         return False
