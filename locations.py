@@ -19,10 +19,13 @@ def guest_room(visitor):
 
 
 def staff(room, keys):
-    return {'hall': [(keys[0], 450, 225), (keys[1], 580, 225), ('atsuko', 1020, 240)],
-            'corridor': [('olli', 630, 280)],
-            'kitchen': [('morris', 760, 240)], 'terrace': [('konrard', 1020, 225)]}[room]
+    return {'hall': [(keys[0], 300, 315), (keys[1], 900, 320), ('atsuko', 1110, 315)],
+            'corridor': [('olli', 630, 330)],
+            'kitchen': [('morris', 760, 260)], 'terrace': [('konrard', 1020, 325)]}[room]
 
+
+ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),
+            'corridor':(243,237,220),'kitchen':(244,255,239)}
 
 def tables(room, chairs):
     indices = range(4) if room == 'hall' else range(4, 6) if room == 'terrace' else []

@@ -168,6 +168,17 @@ class DialogueBox:
         self.text = text
         self.character = character
         self.visible = True
+        self.page=0
+        self.paragraph=0
+        self.turns=[p.strip() for p in text.split('\n') if p.strip()] or ['…']
+
+    def advance(self):
+        from novel_ui import text_pages
+        from fonts import get_dialogue_font
+        key=getattr(self.character,'key','')
+        if self.page<len(text_pages(self.turns[self.paragraph],get_dialogue_font(key)))-1:self.page+=1
+        elif self.paragraph<len(self.turns)-1:self.paragraph+=1;self.page=0
+        else:self.hide()
 
     def hide(self):
         self.visible = False
@@ -179,4 +190,4 @@ class DialogueBox:
 
         from novel_ui import draw_novel
         key = getattr(self.character, 'key', '')
-        draw_novel(surface, {key: self.character}, key, self.name, self.text)
+        draw_novel(surface, {key: self.character}, key,self.name,self.turns[self.paragraph],page=self.page)

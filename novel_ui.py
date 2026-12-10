@@ -67,7 +67,9 @@ def draw_portrait(surface, character, expression='neutral', remote=False):
     image = image.subsurface(crop)
     factor = min(490 / crop.width, 540 / crop.height)
     sprite = pygame.transform.scale(image, (int(crop.width*factor), int(crop.height*factor)))
-    surface.blit(sprite, sprite.get_rect(midbottom=(290, 605)))
+    import math
+    breath=0 if remote else round(math.sin(pygame.time.get_ticks()/800)*2)
+    surface.blit(sprite,sprite.get_rect(midbottom=(290,605+breath)))
 
 
 def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location='', expression='neutral', remote=False):

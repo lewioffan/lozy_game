@@ -6,7 +6,7 @@ from room_art import draw_table, draw_foreground
 from bar import Bar
 from transitions import Fade
 from exploration import available_places, place_event, draw_place_hints
-from locations import NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
+from locations import ROOM_LIGHT, NAMES, DOORS, guest_room, staff, tables, draw_room, move_player, furniture
 from config import COLORS, SCREEN_WIDTH, SCREEN_HEIGHT, ASSETS
 from ui import HUD, DialogueBox, Button
 from characters import create_characters, GUEST_POOL
@@ -326,8 +326,8 @@ class GameScene:
             self.story_panel.handle_event(event)
             return
         if self.dialogue.visible:
-            if (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1) or (event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE)):
-                self.dialogue.hide()
+            if (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1) or (event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_e)):
+                self.dialogue.advance()
             return
         if self.confirm_dialog:
             self.confirm_dialog.handle_event(event)
@@ -462,6 +462,7 @@ class GameScene:
                 if payment > 0:
                     self.day.earned += self.player.holding_order.cost
                     tip = payment - self.player.holding_order.cost
+                    tip+=round(self.player.holding_order.cost*self.game.story.skills.get('empathy',0)*.01)
                     self.day.tips += tip
                     self.day.served += 1
                     self.hint_text = f'Получено {payment} монет (чаевые: {tip})!'
@@ -509,6 +510,7 @@ class GameScene:
         # Team support buys time; attracting attention makes the shift harder.
         support = min(10, sum(self.game.story.trust.values()))
         patience = random.randint(40000, 70000) + support * 1500 - self.game.story.suspicion * 1000
+        patience+=self.game.story.skills.get('service',0)*1000+self.game.story.skills.get('resolve',0)*500
         v = Visitor(name, idx, character_key, patience=patience)
         self.guest_serial += 1
         v.story_id = self.guest_serial
@@ -619,7 +621,7 @@ class GameScene:
     def draw(self, surface):
         draw_room(surface, self.location, CHAIRS)
         for key, x, y in staff(self.location, self.staff_keys):
-            self.characters[key].draw_chibi_centered(surface, x, y, CHAR_SCALE)
+            self.characters[key].draw_chibi_centered(surface,x,y,CHAR_SCALE,ambient=ROOM_LIGHT[self.location])
             if key in self.game.story.met:
                 label = self.font_small.render(self.characters[key].name, True, COLORS['cream'])
                 surface.blit(label, label.get_rect(center=(x, y - 57)))
@@ -634,7 +636,7 @@ class GameScene:
             guest_char = self.characters.get(v.character_key)
             if guest_char is None:
                 guest_char = self.characters[self.guest_pool[0]]
-            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing, moving=v.state in ('entering','leaving'), animation_ms=v.walk_ms)
+            guest_char.draw_chibi_centered(surface, v.x, v.y, CHAR_SCALE, facing=v.facing, moving=v.state in ('entering','leaving'), animation_ms=v.walk_ms,ambient=ROOM_LIGHT[self.location])
 
             if v.state in ('sitting', 'thinking', 'waiting', 'eating'):
                 rect = next(rect for idx, rect in tables(self.location, CHAIRS) if idx == v.chair_index)
@@ -672,7 +674,7 @@ class GameScene:
 
         # Официант
         self.characters['heroine'].draw_chibi_centered(surface,
-                                                       self.player.x,self.player.y,CHAR_SCALE,facing=self.player.facing,moving=self.player.moving,animation_ms=self.player.walk_ms)
+                                                       self.player.x,self.player.y,CHAR_SCALE,facing=self.player.facing,moving=self.player.moving,animation_ms=self.player.walk_ms,ambient=ROOM_LIGHT[self.location])
 
         if self.player.holding_order:
             pygame.draw.circle(surface, COLORS['gold_light'],

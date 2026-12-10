@@ -21,7 +21,7 @@ def write_checkpoint(state, next_day, stats=None, complete=False, path=None):
     use_browser = IS_BROWSER and path is None
     path = Path(path) if path is not None else SAVE_PATH
     data = dict(version=1, next_day=next_day, complete=complete, stats=stats or {},
-                story=dict(met=sorted(state.met), trust=state.trust, suspicion=state.suspicion,
+                story=dict(met=sorted(state.met), skills=state.skills, trust=state.trust, suspicion=state.suspicion,
                            clues=state.clues, seen=sorted(state.seen), history=state.history,
                            flags=sorted(state.flags), completed_days=sorted(state.completed_days),
                            total_earned=state.total_earned))
@@ -49,6 +49,8 @@ def read_checkpoint(path=None):
         met = raw.get('met', ['heroine', 'olli'])
         if not isinstance(met, list) or not all(isinstance(k, str) for k in met):
             return None
+        skills=raw.get('skills',dict(service=0,empathy=0,resolve=0))
+        if not isinstance(skills,dict) or any(k not in ('service','empathy','resolve') or type(v) is not int or not 0<=v<=10 for k,v in skills.items()):return None
         trust = raw['trust']
         if not isinstance(trust, dict) or any(not isinstance(k, str) or type(v) is not int or not 0 <= v <= 10 for k, v in trust.items()):
             return None
@@ -65,7 +67,7 @@ def read_checkpoint(path=None):
             return None
         if any(type(v) is not int or v < 0 for v in data.get('stats', {}).values()):
             return None
-        state = StoryState(met=set(met), trust=dict(trust), suspicion=raw['suspicion'], clues=raw['clues'],
+        state = StoryState(skills=dict(skills),met=set(met), trust=dict(trust), suspicion=raw['suspicion'], clues=raw['clues'],
                            seen=set(raw['seen']), history=raw['history'], flags=set(raw['flags']),
                            completed_days=set(raw['completed_days']), total_earned=raw['total_earned'])
         if 'met' not in raw:

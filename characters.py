@@ -1,4 +1,6 @@
+import math
 import pygame
+from sprite_style import unified_chibi, ground_shadow
 from config import ASSETS, SCREEN_HEIGHT
 from expressions import PORTRAITS, NATIVE_FACING
 from animation import walk_frame
@@ -9,6 +11,7 @@ class Character:
         self.name = name
         self.full = self._load(full_path)
         self.chibi = self._load(chibi_path)
+        self.world_chibi = self.chibi
         self.expressions = {'neutral': self.full}
         self.native_facing = 'right'
         self._world_frames = {}
@@ -47,7 +50,7 @@ class Character:
     def portrait_for(self, expression='neutral'):
         return self.expressions.get(expression) or self.full
 
-    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None, moving=False, animation_ms=0):
+    def draw_chibi_centered(self, surface, center_x, center_y, scale, facing=None, moving=False, animation_ms=0, ambient=None):
         """Рисует чиби с центром в точке (center_x, center_y)."""
         if self.chibi is None:
             pygame.draw.rect(surface, (100, 100, 200),
@@ -55,10 +58,10 @@ class Character:
             return
         facing = facing or self.native_facing
         if facing not in self._world_frames:
-            bounds = self.chibi.get_bounding_rect(min_alpha=10)
+            bounds = self.world_chibi.get_bounding_rect(min_alpha=10)
             if not bounds.width or not bounds.height:
                 return
-            sprite = self.chibi.subsurface(bounds)
+            sprite = self.world_chibi.subsurface(bounds)
             height = 82
             width = max(1, round(sprite.get_width() * height / sprite.get_height()))
             scaled = pygame.transform.scale(sprite, (width, height))
@@ -71,7 +74,15 @@ class Character:
             key=(facing,phase)
             if key not in self._walk_frames:self._walk_frames[key]=walk_frame(sprite,phase)
             sprite=self._walk_frames[key]
-        surface.blit(sprite, (center_x - sprite.get_width() // 2, center_y - sprite.get_height() // 2))
+        ground_shadow(surface,center_x,center_y+39)
+        if not moving:
+            # Tiny breathing/weight shift, deterministically staggered per actor.
+            now=pygame.time.get_ticks()+sum(map(ord,self.name))*31
+            breath=round(math.sin(now/650)*1)
+            sprite=pygame.transform.scale(sprite,(sprite.get_width(),sprite.get_height()+breath))
+        if ambient:
+            sprite=sprite.copy();sprite.fill((*ambient,255),special_flags=pygame.BLEND_RGBA_MULT)
+        surface.blit(sprite,(round(center_x-sprite.get_width()/2),round(center_y+41-sprite.get_height())))
 
     def draw_full_left(self, surface, max_height=420):
         """Рисует взрослую модельку слева в диалоге (ноги внизу экрана)."""
@@ -118,6 +129,7 @@ def create_characters():
     for key, character in characters.items():
         if key not in ('red_girl', 'blue_girl', 'hawaii_guy'):
             character.key = key
+            if character.chibi is not None:character.world_chibi=unified_chibi(character.chibi,key)
             character.native_facing = NATIVE_FACING.get(key, 'right')
             for expression, filename in PORTRAITS.get(key, {}).items():
                 image = character._load(f'assets/images/{filename}')

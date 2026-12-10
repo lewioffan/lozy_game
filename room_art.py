@@ -18,7 +18,7 @@ WINE = (109, 44, 62)
 
 def furniture(room):
     return {
-        'hall': [pygame.Rect(185,390,100,76), pygame.Rect(943, 264, 284, 32), pygame.Rect(1140, 320, 76, 70),
+        'hall': [pygame.Rect(185,390,100,76), pygame.Rect(1040, 340, 185, 32), pygame.Rect(1140, 320, 76, 70),
                  pygame.Rect(1140, 520, 76, 70)],
         'terrace': [pygame.Rect(993,550,90,54), pygame.Rect(1080, 350, 134, 115), pygame.Rect(270, 530, 90, 78)],
         'corridor': [pygame.Rect(420, 560, 420, 38), pygame.Rect(930, 520, 80, 72)],
@@ -131,7 +131,7 @@ def hall(s):
     panel(s,(943,250,284,46))
     pygame.draw.rect(s,(55,37,43),(932,245,305,18))
     pygame.draw.line(s,BRASS,(936,246),(1233,246),3)
-    pygame.draw.line(s,BRASS,(955,286),(1213,286),4)
+    pygame.draw.line(s,BRASS,(1050,362),(1215,362),4)
     for x in (1167,1184,1201):
         pygame.draw.ellipse(s,CREAM,(x,239,12,5))
         pygame.draw.line(s,CREAM,(x+6,239),(x+6,228),2)
@@ -227,8 +227,8 @@ def kitchen(s):
     # Hood and a quiet glow from the oven.
     pygame.draw.polygon(s,(77,91,87),[(295,190),(425,190),(450,218),(275,218)])
     pygame.draw.line(s,BRASS,(278,216),(447,216),3)
-    pygame.draw.rect(s,INK,(320,245,90,30))
-    pygame.draw.rect(s,(164,98,59),(328,252,74,16))
+    pygame.draw.rect(s,INK,(620,290,70,22))
+    pygame.draw.rect(s,(164,98,59),(625,294,60,12))
     # Serving island uses precisely the clickable/collidable rectangle.
     panel(s,(410,420,480,60),JADE)
     pygame.draw.rect(s,(176,184,163),(404,410,492,19))
@@ -316,9 +316,9 @@ def draw_table(surface,rect,number):
 def draw_foreground(surface, room):
     """Counter fronts occlude the staff's lower body, instead of acting as a stage."""
     if room == 'hall':
-        panel(surface,(943,264,284,32),JADE)
-        pygame.draw.line(surface,BRASS,(955,286),(1213,286),4)
+        rect=pygame.Rect(1040,340,185,45)
+        surface.blit(room_background(room),rect,rect)
     elif room == 'kitchen':
-        panel(surface,(284,240,714,43),JADE)
-        pygame.draw.rect(surface,INK,(320,245,90,30))
-        pygame.draw.rect(surface,(164,98,59),(328,252,74,16))
+        panel(surface,(600,286,280,32),JADE)
+        pygame.draw.rect(surface,INK,(620,290,70,22))
+        pygame.draw.rect(surface,(164,98,59),(625,294,60,12))

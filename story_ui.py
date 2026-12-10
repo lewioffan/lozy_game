@@ -5,17 +5,20 @@ from config import COLORS
 from ui import Button
 from expressions import expression_for
 from dialogue_turns import turns_for
+from social_choices import with_consequences, consequence_text
 from novel_ui import wrap, text_pages, draw_novel, ChoiceButton, CHOICE_RECTS, DIALOGUE_RECT
 
 
 def journal_entries(state):
     # No outline, future chapters, hidden factions, route labels or source notes.
-    return ['Записи Делоне', ''] + (list(state.clues) or ['Пока нечего записывать.'])
+    return ['Записи Делоне',f"Сервис: {state.skills.get('service',0)} · Чуткость: {state.skills.get('empathy',0)} · Самообладание: {state.skills.get('resolve',0)}", ''] + (list(state.clues) or ['Пока нечего записывать.'])
 
 
 class StoryPanel:
     def __init__(self, scene, event=None):
+        event=with_consequences(event,scene.game.story) if event else None
         self.scene, self.event = scene, event
+        self.effect_label = ''
         self._font = get_font('ui', 20)
         self.turn_index = 0
         self.turns = turns_for(event) if event else []
@@ -77,6 +80,7 @@ class StoryPanel:
         if self.reply is not None or not self.last_text_page:
             return
         if self.scene.game.story.apply(self.event['id'], option):
+            self.effect_label=consequence_text(option)
             visitor = self.event.get('visitor')
             if visitor:
                 visitor.patience = min(100, visitor.patience + option['patience'])
@@ -127,6 +131,9 @@ class StoryPanel:
                        turn.text,self.text_page,self.buttons,
                        expression=expression_for(self.event,self.reply_index) if turn.portrait==self.event.get('portrait') else 'neutral',
                        remote=turn.remote)
+            if self.effect_label:
+                label=get_font('ui',14).render(self.effect_label,True,COLORS['gold_light'])
+                surface.blit(label,(42,420))
             return
         veil = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
         veil.fill((8,12,22,235))

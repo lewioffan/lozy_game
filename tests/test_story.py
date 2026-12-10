@@ -81,6 +81,7 @@ class IntegrationTests(unittest.TestCase):
         visitor.take_order(scene.dishes[0])
         scene.pending_action, scene.pending_visitor = 'visitor', visitor
         scene._execute_pending_action()
+        while not scene.story_panel.last_text_page:scene.story_panel.advance()
         scene.story_panel.select(scene.story_panel.event['choices'][0])
         self.assertEqual(visitor.patience, 70)
         scene.story_panel.close()
@@ -102,6 +103,7 @@ class IntegrationTests(unittest.TestCase):
                                             button=1, pos=button.rect.center))
         self.assertEqual(scene.story_panel.event['portrait'], 'morris')
         scene.draw(pygame.display.get_surface())
+        while not scene.story_panel.last_text_page:scene.story_panel.advance()
         scene.story_panel.select(scene.story_panel.event['choices'][0])
         scene.story_panel.close()
         self.assertEqual(self.game.story.trust['Моррис'], 2)

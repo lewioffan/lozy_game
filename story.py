@@ -38,6 +38,7 @@ GUEST_TALKS.update({
 class StoryState:
     met: set = field(default_factory=lambda: {'heroine', 'olli'})
     trust: dict = field(default_factory=dict)
+    skills: dict = field(default_factory=lambda: dict(service=0,empathy=0,resolve=0))
     suspicion: int = 0
     clues: list = field(default_factory=list)
     seen: set = field(default_factory=set)
@@ -73,6 +74,8 @@ class StoryState:
             self.clues.append(learned)
         for name, amount in option['trust'].items():
             self.trust[name] = max(0, min(10, self.trust.get(name, 0) + amount))
+        for skill,amount in option.get('skills',{}).items():
+            self.skills[skill]=max(0,min(10,self.skills.get(skill,0)+amount))
         self.suspicion = max(0, min(10, self.suspicion + option['suspicion']))
         if option['clue'] and option['clue'] not in self.clues:
             self.clues.append(option['clue'])
