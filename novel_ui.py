@@ -6,6 +6,10 @@ from ui import Button
 from reading import READER
 
 DIALOGUE_RECT = pygame.Rect(24, 486, 1232, 218)
+TEXT_Y=535
+THOUGHT_TEXT_Y=519
+TEXT_STEP=25
+MAX_LINES=5
 CHOICE_RECTS = [pygame.Rect(816, 324 + i * 76, 438, 68) for i in range(2)]
 
 
@@ -25,8 +29,11 @@ def wrap(text, font, width):
 
 
 def text_pages(text, font):
+    # Source punctuation still attributes legacy speech; the visible nameplate
+    # already identifies a speaker, so no redundant leading em dash is drawn.
+    if text.startswith('— '):text=text[2:]
     lines = wrap(text, font, 1176)
-    return [lines[i:i + 4] for i in range(0, len(lines), 4)]
+    return [lines[i:i + MAX_LINES] for i in range(0, len(lines), MAX_LINES)]
 
 
 class ChoiceButton(Button):
@@ -66,11 +73,11 @@ def draw_portrait(surface, character, expression='neutral', remote=False):
     # Crop feet/legs, enlarge the upper body instead of squeezing a full figure.
     crop = pygame.Rect(bounds.x, bounds.y, bounds.width, max(1, int(bounds.height * .53)))
     image = image.subsurface(crop)
-    factor = min(1.0, 490 / crop.width, 540 / crop.height)
+    factor = min(1.28, 520 / crop.width, 550 / crop.height)
     sprite = pygame.transform.scale(image, (int(crop.width*factor), int(crop.height*factor)))
     import math
     breath=0 if remote else round(math.sin(pygame.time.get_ticks()/800)*2)
-    surface.blit(sprite,sprite.get_rect(midbottom=(290,605+breath)))
+    surface.blit(sprite,sprite.get_rect(midbottom=(290,562+breath)))
 
 
 def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(), location='', expression='neutral', remote=False, thought=False):
@@ -84,10 +91,11 @@ def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(),
     # Box drawn after the portrait intentionally covers its lower edge.
     from ornate_ui import draw_panel
     draw_panel(surface,DIALOGUE_RECT,dialogue=True)
-    surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (52, 499))
-    READER.show(speaker,pages[page],(speaker,text,page,portrait,thought))
+    if not thought:
+        surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (52, 499))
+    READER.show('' if thought else speaker,pages[page],(speaker,text,page,portrait,thought))
     for i, line in enumerate(READER.shown_lines()):
-        surface.blit(font.render(line, True, COLORS['cream']), (52, 539 + i * 27))
+        surface.blit(font.render(line, True, COLORS['cream']), (52, (THOUGHT_TEXT_Y if thought else TEXT_Y) + i * TEXT_STEP))
     if READER.complete:
         for button in buttons:button.draw(surface)
     return len(pages)

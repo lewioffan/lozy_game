@@ -37,7 +37,11 @@ def proportion(im,params):
 def main():
  entries=registry();params={};outputs={};notes={}
  for name,(key,kind) in entries.items():
-  if kind!='chibi' or key in ('heroine','olli','liam'):continue
+  if kind!='chibi' or key in ('heroine','olli','liam','heroine_home'):continue
+  if key=='dori' and (REF/'dori-repaired-approved.png').exists():
+   outputs[name]=Image.open(REF/'dori-repaired-approved.png').convert('RGBA')
+   notes[name]={'character':key,'method':'addressed whole-figure Dori repair, own design'}
+   continue
   im=Image.open(REF/'cohesive-existing'/name).convert('RGBA')
   params[key]=parameters(im,key);out=proportion(im,params[key])
   if key=='faas':

@@ -791,6 +791,30 @@
     "exposed_white": 0,
     "exposed_purple": 0
   },
+  "heroine_home_full.png": {
+    "size": [
+      384,
+      768
+    ],
+    "bounds": [
+      95,
+      24,
+      194,
+      720
+    ],
+    "foot": 744,
+    "opaque_pixels": 91444,
+    "transparent_pixels": 203468,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pure_magenta_pixels": 0,
+    "exposed_white": 0,
+    "exposed_purple": 0
+  },
   "heroine_chibi.png": {
     "size": [
       104,
@@ -947,8 +971,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 3880,
-    "transparent_pixels": 10264,
+    "opaque_pixels": 3803,
+    "transparent_pixels": 10341,
     "corner_alpha": [
       0,
       0,
@@ -1429,6 +1453,30 @@
     "foot": 132,
     "opaque_pixels": 4795,
     "transparent_pixels": 9349,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pure_magenta_pixels": 0,
+    "exposed_white": 0,
+    "exposed_purple": 0
+  },
+  "heroine_home_chibi.png": {
+    "size": [
+      104,
+      136
+    ],
+    "bounds": [
+      24,
+      10,
+      55,
+      122
+    ],
+    "foot": 132,
+    "opaque_pixels": 4004,
+    "transparent_pixels": 10140,
     "corner_alpha": [
       0,
       0,

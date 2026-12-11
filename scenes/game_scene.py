@@ -99,14 +99,11 @@ class GameScene:
         self.finish_button = Button(1040, 78, 220, 34, 'СДАТЬ СМЕНУ',
                                     self.font_small, callback=self._finish_if_ready)
 
-        self.cast_button = Button(670, 15, 180, 35, 'ПЕРСОНАЖИ · C',
-                                  self.font_small, callback=self._open_cast)
-
-        self.journal_button = Button(515, 15, 140, 35, 'ЖУРНАЛ · J',
-                                     self.font_small, callback=self._journal)
-
-        self.kitchen_icon = Button(380, 15, 120, 35, 'КУХНЯ',
-                                   self.font_small, callback=self._kitchen_hint)
+        from toolbar_layout import TOP_RECTS
+        top_font=get_font('ui',14)
+        self.cast_button = Button(*TOP_RECTS['cast'],'Персонажи · C',top_font,callback=self._open_cast)
+        self.journal_button = Button(*TOP_RECTS['journal'],'Журнал · J',top_font,callback=self._journal)
+        self.kitchen_icon = Button(*TOP_RECTS['kitchen'],'Кухня',top_font,callback=self._kitchen_hint)
 
         try:
             self.bg = pygame.image.load(ASSETS['bg_restaurant']).convert()

@@ -15,10 +15,10 @@ class Objective:
 
 # Visible only when this scene is the next unseen MAIN beat.
 BEATS={
- 'contract':('Собеседование у Фааса','Мне нужна работа, чтобы оплачивать мамино лечение.'),
+ 'contract':('Собеседование у Фааса','Уточнить условия работы и пройти собеседование.'),
  'first_shift':('Найти Олли в коридоре','Первый рабочий день. Олли обещал показать, как здесь всё устроено.'),
  'bar_intro':('Познакомиться с Ацуко у бара','Нужно понять, у кого забирать напитки, прежде чем принимать заказы.'),
- 'home_bills':('Собраться на следующую смену','Вчерашний заработок помог, но счета за лечение никуда не делись.'),
+ 'home_bills':('Собраться на следующую смену','Подготовиться к следующей смене.'),
  'fireplace':('Отнести бумаги руководству','В коридоре ждут рабочие документы. Мне нужна подпись.'),
  'bouquet':('Заглянуть к своему шкафчику','Перед сменой нужно оставить вещи в коридоре.'),
  'fringe':('Передать рабочий лист','Фаас и Лиам обсуждают дела. Постараюсь не задерживать их.'),
@@ -67,7 +67,7 @@ def current_objective(scene):
         return Objective(title,reason,room,point)
     if scene.day.served<scene.chapter['target']:
         visitor=next((v for v in scene.visitors if v.state=='sitting' and not v.order),None)
-        if visitor:return Objective(f'Принять заказ за столом №{visitor.chair_index+1}','Это моя работа: заработок нужен для маминого лечения.',guest_room(visitor),(visitor.x,visitor.y))
+        if visitor:return Objective(f'Принять заказ за столом №{visitor.chair_index+1}','Записать заказ и уточнить пожелания гостя.',guest_room(visitor),(visitor.x,visitor.y))
         return Objective('Дождаться готового заказа','Кухня и бар работают. Можно спокойно осмотреться: разговоры с коллегами необязательны.')
     if beat:
         title,reason=BEATS[beat['id']]

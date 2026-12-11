@@ -38,7 +38,7 @@ class Prologue:
 
     @property
     def last_text_page(self):
-        return self.text_page==len(text_pages(self.text,get_dialogue_font(self.current_turn.portrait)))-1
+        return self.text_page>=len(text_pages(self.text,get_dialogue_font(self.current_turn.portrait)))-1
 
     def _buttons(self):
         choices=self.pages[self.page]['choices']
@@ -90,6 +90,8 @@ class Prologue:
         else:surface.blit(self.home if home else self.bg,(0,0))
         turn=self.current_turn
         expression='neutral'
-        draw_novel(surface,self.characters,turn.portrait,turn.speaker,turn.text,self.text_page,self.buttons,
+        cast=dict(self.characters)
+        if home:cast['heroine']=self.characters['heroine_home']
+        draw_novel(surface,cast,turn.portrait,turn.speaker,turn.text,self.text_page,self.buttons,
                    'Утро · дома' if home else 'Вечер · у «Лоз»',expression,remote=turn.remote,thought=turn.thought)
         self.fade.draw(surface)

@@ -31,9 +31,7 @@
   },
   "dori_chibi.png": {
     "character": "dori",
-    "method": "existing whole figure, continuous proportion correction",
-    "head_scale": 0.8833333333333333,
-    "body_scale": 0.8085106382978723
+    "method": "addressed whole-figure Dori repair, own design"
   },
   "julie_chibi.png": {
     "character": "julie",

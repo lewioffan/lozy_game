@@ -9,15 +9,11 @@ from objectives import current_objective,direction_point
 
 def draw_focus(surface,scene):
     goal=current_objective(scene)
-    rect=pygame.Rect(20,72,985,73)
-    panel=pygame.Surface(rect.size,pygame.SRCALPHA);panel.fill((17,27,30,236))
-    surface.blit(panel,rect)
-    pygame.draw.line(surface,(174,144,89),(20,72),(1005,72),2)
-    pygame.draw.rect(surface,(174,144,89),(20,72,3,73))
-    surface.blit(get_font('ui',12).render(f"ДЕНЬ {scene.day.number}  /  {scene.chapter['title'].split(' · ')[-1]}",True,(167,182,169)),(35,79))
-    surface.blit(get_font('ui',21,True).render(goal.title,True,(248,228,184)),(35,95))
-    reason=wrap(goal.reason,get_font('ui',14),945)[0]
-    surface.blit(get_font('ui',14).render(reason,True,(198,205,197)),(35,123))
+    rect=pygame.Rect(20,72,985,50)
+    from ornate_ui import draw_panel
+    draw_panel(surface,rect)
+    title_font=get_font('ui',20,True)
+    surface.blit(title_font.render(goal.title,True,(248,228,184)),(38,86))
     point=direction_point(scene,goal)
     if point and not scene.story_panel and not scene.dialogue.visible:
         x,y=point;y=max(205,y-67)

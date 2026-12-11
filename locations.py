@@ -45,7 +45,7 @@ def guest_room(visitor):
 def staff(room, keys):
     return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 315)],
             'corridor': [('olli', 630, 360)],
-            'kitchen': [('morris', 720, 380)], 'terrace': [('konrard', 640, 435)]}.get(room,[])
+            'kitchen': [('morris', 920, 455)], 'terrace': [('konrard', 640, 435)]}.get(room,[])
 
 
 ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),

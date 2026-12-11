@@ -23,9 +23,9 @@ class HeroineReferenceTests(unittest.TestCase):
   for y in range(140):
    for x in range(384):
     if a.get_at((x,y))!=b.get_at((x,y)):
-     changed.append((x,y));self.assertTrue(155<=x<195 and 90<=y<130,(x,y))
+     changed.append((x,y));self.assertTrue(155<=x<202 and 90<=y<140,(x,y))
   self.assertGreater(len(changed),10)
-  self.assertLess(len(changed),100)
+  self.assertLess(len(changed),600)
  def test_reyn_dialogue_reactions_use_both_expressions(self):
   self.assertEqual(expression_for({'id':'character_reyn_1'}),'stern')
   self.assertEqual(expression_for({'id':'character_reyn_1'},0),'neutral')

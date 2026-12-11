@@ -37,17 +37,8 @@ def blend_patch(im,box):
  return im
 
 def atsuko_faces():
- base=clean_edges(Image.open(REF/'atsuko-approved.png'))
- # All eyes and hair remain the original drawing. Replace exaggerated lips only.
- base=blend_patch(base,(182,124,205,135))
- for mood in ('neutral','amused','concerned','focused'):
-  im=base.copy();d=ImageDraw.Draw(im);lip=(167,110,119,255)
-  if mood=='amused':points=[(188,128),(192,130),(198,130),(202,128)]
-  elif mood=='concerned':points=[(189,131),(193,129),(197,129),(201,131)]
-  elif mood=='focused':points=[(190,130),(200,130)]
-  else:points=[(189,129),(193,130),(198,130),(201,129)]
-  d.line(points,fill=lip,width=1)
-  im.save(IM/('atsuko_full.png' if mood=='neutral' else f'atsuko_{mood}.png'))
+ from tools.literary_art_revision import export_faces
+ export_faces()
 
 def main():
  for name,factor in [('liam_chibi',.77),('olli_chibi',.78),('olli_back',.82),('phil_chibi',.79)]:
@@ -87,3 +78,7 @@ if __name__=='__main__':
  final_proportions()
  from tools.cohesive_remaining_chibis import main as remaining_cast
  remaining_cast()
+
+if __name__=='__main__':
+ from tools.literary_art_revision import main as current_art
+ current_art()

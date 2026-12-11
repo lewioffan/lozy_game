@@ -68,14 +68,13 @@ class ReaderControls:
                 add((280,516,170,40),'← Раньше',lambda:setattr(self,'history_index',max(0,self.history_index-1)))
                 add((820,516,170,40),'Позже →',lambda:setattr(self,'history_index',min(max(0,len(READER.history)-1),self.history_index+1)))
             return buttons
+        if self.game.current_scene.__class__.__name__!='MainMenu':
+            from toolbar_layout import TOP_RECTS
+            for text,kind in (('Сохранить','save'),('Загрузить','load'),('Настройки','settings')):
+                add(TOP_RECTS[kind],text,lambda k=kind:self.open(k))
         if self.target():
-            entries=[('Сохранить',lambda:self.open('save')),('Загрузить',lambda:self.open('load')),
-                     ('Настройки',lambda:self.open('settings')),('Назад',lambda:self.open('history')),
-                     ('Авто: вкл' if self.auto else 'Авто',self.toggle_auto)]
-            for i,(text,fn) in enumerate(entries):add((52+i*152,666,142,26),text,fn)
-        elif self.game.current_scene.__class__.__name__!='MainMenu':
-            for i,(text,kind) in enumerate((('Сохранить','save'),('Загрузить','load'),('Настройки','settings'))):
-                add((920+i*115,153,108,30),text,lambda k=kind:self.open(k))
+            add((52,666,142,26),'Назад',lambda:self.open('history'))
+            add((204,666,142,26),'Авто: вкл' if self.auto else 'Авто',self.toggle_auto)
         return buttons
 
     def toggle_patience(self):

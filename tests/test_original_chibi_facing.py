@@ -16,7 +16,7 @@ class OriginalChibiFacingTests(unittest.TestCase):
  def test_restored_designs_use_only_original_pixels_and_contour_ink(self):
   methods=json.loads(Path('docs/cohesive-chibi-methods.json').read_text())
   for name in methods:
-   old=pygame.image.load('assets/references/cohesive-existing/'+name)
+   old=pygame.image.load('assets/references/dori-repaired-approved.png' if name=='dori_chibi.png' else 'assets/references/cohesive-existing/'+name)
    new=pygame.image.load('assets/images/'+name)
    def colors(im):
     raw=pygame.image.tobytes(im,'RGBA')

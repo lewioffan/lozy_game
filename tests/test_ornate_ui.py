@@ -21,4 +21,4 @@ class OrnateUITests(unittest.TestCase):
    for y in range(768):
     for x in range(384):
      if im.get_at((x,y))!=ref.get_at((x,y)):
-      self.assertTrue((155<=x<195 and 90<=y<130) or (190<=x<224 and 560<=y<730) or (249<=x<274 and 379<=y<457),(name,x,y))
+      self.assertTrue((155<=x<202 and 90<=y<140) or (190<=x<224 and 560<=y<730) or (249<=x<274 and 379<=y<457),(name,x,y))

@@ -148,9 +148,6 @@ class MainMenu:
         pygame.draw.line(surface,(185,145,88),(812,254),(1158,254))
         draw_text_with_shadow(surface,'Нефритовые',self.font_title,60,82,(242,218,173),shadow_offset=2)
         draw_text_with_shadow(surface,'лозы',self.font_title,64,162,(242,218,173),shadow_offset=2)
-        surface.blit(self.font_subtitle.render('Истории за закрытыми дверями',True,(230,211,183)),(68,281))
-        label=self.font_menu_label.render('ДОБРО ПОЖАЛОВАТЬ',True,(206,173,117))
-        surface.blit(label,label.get_rect(center=(985,219)))
 
         for btn in self.buttons:
             btn.draw(surface)

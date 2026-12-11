@@ -140,6 +140,9 @@ def create_characters():
     mother=Character('Мама','assets/images/mother_full.png',None)
     mother.key='mother'
     characters['mother']=mother
+    home=Character('Делоне','assets/images/heroine_home_full.png','assets/images/heroine_home_chibi.png')
+    home.key='heroine_home';home.native_facing='left'
+    characters['heroine_home']=home
     return characters
 
 

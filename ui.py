@@ -80,8 +80,10 @@ class HUD:
         self.tips = 0
         self.time = '09:00'
 
-        self.btn_menu = Button(20, 15, 200, 35, 'В МЕНЮ', self.font_small, callback=None)
-        self.btn_orders = Button(240, 15, 120, 35, 'ЗАКАЗЫ', self.font_small, callback=None)
+        from toolbar_layout import TOP_RECTS
+        top_font=get_font('ui',14)
+        self.btn_menu = Button(*TOP_RECTS['menu'], 'Меню', top_font, callback=None)
+        self.btn_orders = Button(*TOP_RECTS['orders'], 'Заказы', top_font, callback=None)
 
     def _draw_icon_clock(self, surface, cx, cy, color):
         """Иконка часов, центрированная в точке (cx, cy)."""

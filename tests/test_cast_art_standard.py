@@ -13,7 +13,7 @@ class CastArtStandardTests(unittest.TestCase):
   pygame.init();pygame.display.set_mode((1,1))
   cls.manifest=json.loads(Path('docs/cast-art-standard.json').read_text())
  def test_every_active_asset_is_reviewed_and_current(self):
-  expected={'mother_full.png'}
+  expected={'mother_full.png','heroine_home_full.png','heroine_home_chibi.png'}
   for _,full,chibi in CAST_ASSETS.values():expected.update((full+'.png',chibi+'.png'))
   for key in GUEST_POOL:expected.update((key+'.png',key+'_chibi.png'))
   for variants in PORTRAITS.values():expected.update(variants.values())

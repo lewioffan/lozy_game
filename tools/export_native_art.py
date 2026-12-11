@@ -27,6 +27,8 @@ def registry():
  for key,states in json.loads((ROOT/'data/visual_states.json').read_text()).items():
   for name in states.values():entries[name]=(key,'state')
  entries['mother_full.png']=('mother','full')
+ entries['heroine_home_full.png']=('heroine_home','full')
+ entries['heroine_home_chibi.png']=('heroine_home','chibi')
  return entries
 
 

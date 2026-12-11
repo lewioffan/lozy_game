@@ -139,7 +139,12 @@ class StoryPanel:
     def draw(self, surface):
         if self.event:
             turn=self.current_turn
-            draw_novel(surface,self.scene.characters,turn.portrait,turn.speaker,
+            cast=self.scene.characters
+            if self.event['id'] in ('home_bills','family_visit'):
+                from room_art import room_background
+                surface.blit(room_background('home'),(0,0))
+                cast=dict(cast);cast['heroine']=cast['heroine_home']
+            draw_novel(surface,cast,turn.portrait,turn.speaker,
                        turn.text,self.text_page,self.buttons,
                        expression=expression_for(self.event,self.reply_index) if turn.portrait==self.event.get('portrait') else 'neutral',
                        remote=turn.remote,thought=turn.thought)
