@@ -71,11 +71,17 @@ def report(image):
     magenta=sum(1 for x in range(image.get_width()) for y in range(image.get_height())
                 if (lambda c: c.a > 0 and c.r > 230 and c.g < 35 and c.b > 230)(image.get_at((x,y))))
     exposed_white=0;exposed_purple=0
-    for component in mask.connected_components():
-        for point in component.outline():
-            r,g,b,a=image.get_at(point)
-            exposed_white+=bool(a and min(r,g,b)>190 and max(r,g,b)-min(r,g,b)<30)
-            exposed_purple+=bool(a and min(r,b)>85 and max(1,g)*1.65<min(r,b) and abs(r-b)<85)
+    # outline() visits only the outside contour, missing closed leg/handle gaps.
+    # Inspect every alpha boundary, including inner holes and diagonal edges.
+    w,h=image.get_size()
+    for y in range(h):
+        for x in range(w):
+            r,g,b,a=image.get_at((x,y))
+            if not a:continue
+            if not any(not (0<=x+dx<w and 0<=y+dy<h) or not image.get_at((x+dx,y+dy)).a
+                       for dx,dy in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1))):continue
+            exposed_white+=bool(min(r,g,b)>190 and max(r,g,b)-min(r,g,b)<30)
+            exposed_purple+=bool(min(r,b)>85 and max(1,g)*1.65<min(r,b) and abs(r-b)<85)
     return dict(size=list(image.get_size()),bounds=list(bounds),foot=bounds.bottom,
                 opaque_pixels=mask.count(),transparent_pixels=image.get_width()*image.get_height()-mask.count(),
                 corner_alpha=[image.get_at(p).a for p in ((0,0),(image.get_width()-1,0),(0,image.get_height()-1),(image.get_width()-1,image.get_height()-1))],

@@ -53,14 +53,14 @@
       768
     ],
     "bounds": [
-      80,
+      78,
       24,
-      222,
+      226,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 87720,
-    "transparent_pixels": 207192,
+    "opaque_pixels": 88244,
+    "transparent_pixels": 206668,
     "corner_alpha": [
       0,
       0,
@@ -701,14 +701,14 @@
       768
     ],
     "bounds": [
-      80,
+      78,
       24,
-      222,
+      226,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 84824,
-    "transparent_pixels": 210088,
+    "opaque_pixels": 88244,
+    "transparent_pixels": 206668,
     "corner_alpha": [
       0,
       0,

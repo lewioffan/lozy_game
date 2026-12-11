@@ -86,7 +86,7 @@ class MainMenu:
         self.settings_dialog = None
 
         try:
-            self.bg = pygame.image.load('assets/images/scene_foyer.png').convert()
+            self.bg = pygame.image.load('assets/images/scene_street.png').convert()
             self.bg = pygame.transform.scale(self.bg, (SCREEN_WIDTH, SCREEN_HEIGHT))
         except FileNotFoundError:
             self.bg = None

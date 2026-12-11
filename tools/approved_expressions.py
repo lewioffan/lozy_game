@@ -1,10 +1,13 @@
 """Local facial edits; approved clothes and body pixels are never regenerated."""
 from pathlib import Path
 from PIL import Image,ImageDraw
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from tools.sprite_edges import clean_edges
 ROOT=Path(__file__).resolve().parents[1];IM=ROOT/'assets/images'
 
 def main():
- atsuko=Image.open(ROOT/'assets/references/atsuko-approved.png').convert('RGBA')
+ atsuko=clean_edges(Image.open(ROOT/'assets/references/atsuko-approved.png'))
  atsuko.save(IM/'atsuko_full.png')
  skin=atsuko.getpixel((190,109));ink=(89,53,67,255);lip=(173,109,123,255)
  for mood in ('amused','concerned','focused'):

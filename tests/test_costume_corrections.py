@@ -17,7 +17,14 @@ class CostumeCorrectionTests(unittest.TestCase):
   self.assertTrue(all(body==bodies[0] for body in bodies))
   self.assertEqual(len({pygame.image.tobytes(im,'RGBA') for im in images}),4)
   approved=pygame.image.load('assets/references/atsuko-approved.png')
-  self.assertEqual(pygame.image.tobytes(images[0],'RGBA'),pygame.image.tobytes(approved,'RGBA'))
+  changed=[]
+  for y in range(768):
+   for x in range(384):
+    if images[0].get_at((x,y))!=approved.get_at((x,y)):
+     changed.append((x,y))
+     self.assertEqual(images[0].get_at((x,y)),(42,32,31,255))
+     self.assertTrue(any(0<=x+dx<384 and 0<=y+dy<768 and not approved.get_at((x+dx,y+dy)).a for dx,dy in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1))))
+  self.assertLessEqual(len(changed),102)  # matte only; no costume redesign
  def test_liam_uniform_is_the_restored_one_for_both_expressions(self):
   cast=create_characters();approved=pygame.image.load('assets/references/liam-approved.png')
   expected=pygame.image.tobytes(approved.subsurface((0,220,384,548)),'RGBA')

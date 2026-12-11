@@ -1,12 +1,14 @@
 {
   "reason": "Approved costumes restored from history; expressions are local facial edits; island face must not be split again.",
   "files": {
-    "atsuko_full.png": "14afc9e36a582d09bc183466ebf05197ebe6674c3403db45500447c13771e28b",
-    "atsuko_amused.png": "5e2891b1bb4a9918095244dc11b0f31182df9b07322fc015c66a35eca135a906",
-    "atsuko_concerned.png": "6a74cc687d7f9a7a4f0ea9f0d59e337692e26680bc8ff4654456c3b33b72646c",
-    "atsuko_focused.png": "3fbac0e25db45c0c02158e9733d2be5a8c490f514d95454a757bfb26b1885a54",
+    "atsuko_full.png": "94627afccf8f59ea8dae607ab356e640ba0f7aa5ee470ab76452f44d81428fce",
+    "atsuko_amused.png": "a161ffd62508cda3eb95196ae26a79d855d919adcfad292fc5a9e20a0edc8aa0",
+    "atsuko_concerned.png": "ac20d737eea554aa126cbfb333a2c5392d767fdd4d95c7208291099f4bb1b084",
+    "atsuko_focused.png": "fddc5687e768492b104ea8c219930a774d154ef3124e55db95f7b818f8187986",
     "liam_full.png": "7bc25e9dc3e9719ad6dfb87565443d6141a20d631ef575737d07a0f0c28a358e",
     "liam_wary.png": "120193076b1960fbe9b69c79d57db191ef3b2f66c38195d3171150e6abf85414",
-    "visitor_island_chibi.png": "fdf92dc5f1215494d0026a4437b7ec6e81f2fa7539cf710044535c8566261160"
+    "visitor_island_chibi.png": "fdf92dc5f1215494d0026a4437b7ec6e81f2fa7539cf710044535c8566261160",
+    "guest_blue_full.png": "f1e4e8f28e6a1a5a6417ab62be27233a31add3f0be420785c74175287f0cc07a",
+    "reyn_stern.png": "5a07535eb3cfdf05f4830f3ab16b493dd21252dbb49f277040044057bfd062d8"
   }
 }
