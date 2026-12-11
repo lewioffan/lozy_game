@@ -34,8 +34,8 @@ class ChoiceButton(Button):
         super().__init__(*rect, text, get_dialogue_font('heroine',19), callback)
 
     def draw(self, surface):
-        pygame.draw.rect(surface, (82,39,37) if self.hovered else (44,28,27), self.rect, border_radius=8)
-        pygame.draw.rect(surface, COLORS['gold'], self.rect, 2, border_radius=8)
+        from ornate_ui import draw_panel
+        draw_panel(surface,self.rect,'pressed' if self.pressed else 'hover' if self.hovered else 'normal')
         font = self.font
         for size in range(19, 13, -1):
             font=get_dialogue_font('heroine',size)
@@ -82,10 +82,8 @@ def draw_novel(surface, characters, portrait, speaker, text, page=0, buttons=(),
     surface.blit(veil, (0,0))
     if not thought:draw_portrait(surface,characters.get(portrait),expression,remote)
     # Box drawn after the portrait intentionally covers its lower edge.
-    panel = pygame.Surface(DIALOGUE_RECT.size, pygame.SRCALPHA)
-    pygame.draw.rect(panel,(42,27,26,245),panel.get_rect(),border_radius=8)
-    surface.blit(panel, DIALOGUE_RECT)
-    pygame.draw.rect(surface, (181,155,100), DIALOGUE_RECT, 1, border_radius=8)
+    from ornate_ui import draw_panel
+    draw_panel(surface,DIALOGUE_RECT,dialogue=True)
     surface.blit(get_dialogue_font('heroine',23).render(speaker, True, COLORS['gold_light']), (52, 499))
     READER.show(speaker,pages[page],(speaker,text,page,portrait,thought))
     for i, line in enumerate(READER.shown_lines()):

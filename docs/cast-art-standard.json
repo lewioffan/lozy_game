@@ -98,12 +98,12 @@
         1536
       ],
       "bounds": [
-        78,
+        80,
         24,
-        304,
+        302,
         744
       ],
-      "sha256": "f1e4e8f28e6a1a5a6417ab62be27233a31add3f0be420785c74175287f0cc07a"
+      "sha256": "02a746d72581dedb71c6725bac7eba6c401b4743c36ebc0308e38a0456a7eaf8"
     },
     "guest_blue_chibi.png": {
       "character": "reyn",
@@ -953,12 +953,12 @@
         1264
       ],
       "bounds": [
-        78,
+        80,
         24,
-        304,
+        302,
         744
       ],
-      "sha256": "5a07535eb3cfdf05f4830f3ab16b493dd21252dbb49f277040044057bfd062d8"
+      "sha256": "0d1f1990e7ef7ecc5e4e5c57c7049faad1fdd799a3c47c8cdcecd4c1fe6f8c27"
     },
     "liam_wary.png": {
       "character": "liam",

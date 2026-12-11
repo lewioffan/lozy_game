@@ -13,21 +13,10 @@ class Button:
         self.pressed = False
 
     def draw(self, surface):
-        if self.pressed:
-            bg_color=(108,43,42)
-            border_color=COLORS['gold_light']
-            text_color=COLORS['cream']
-        elif self.hovered:
-            bg_color = (82, 39, 37)
-            border_color = COLORS['gold_light']
-            text_color = COLORS['gold_light']
-        else:
-            bg_color = (44,28,27)
-            border_color = (158,140,99)
-            text_color = COLORS['cream']
+        text_color = COLORS['gold_light'] if self.hovered else COLORS['cream']
 
-        pygame.draw.rect(surface, bg_color, self.rect, border_radius=8)
-        pygame.draw.rect(surface, border_color, self.rect, width=1, border_radius=8)
+        from ornate_ui import draw_panel
+        draw_panel(surface,self.rect,'pressed' if self.pressed else 'hover' if self.hovered else 'normal')
 
         text_surf = self.font.render(self.text, True, text_color)
         text_rect = text_surf.get_rect(center=self.rect.center)
