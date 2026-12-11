@@ -16,12 +16,13 @@ def draw_world_cast(surface,scene,chairs):
             if key=='atsuko' and scene.location=='hall':surface.set_clip(previous.clip(pygame.Rect(1031,180,217,122)))
             scene.characters[key].draw_chibi_centered(surface,x,y,.1,ambient=ROOM_LIGHT[scene.location],**kwargs)
             surface.set_clip(previous)
+    from facing import staff_facing,visitor_facing
     for key,x,y in scene.local_staff():
-        layers.append((y+41,lambda k=key,x=x,y=y:character(k,x,y)))
+        layers.append((y+41,lambda k=key,x=x,y=y:character(k,x,y,facing=staff_facing(x,y,scene.player))))
     for visitor in scene.visitors:
         if guest_room(visitor)!=scene.location or visitor.state=='gone':continue
         layers.append((visitor.y+41,lambda v=visitor:character(v.character_key,v.x,v.y,
-                       facing=v.facing,moving=v.state in ('entering','leaving'),animation_ms=v.walk_ms)))
+                       facing=visitor_facing(v,scene.player),moving=v.state in ('entering','leaving'),animation_ms=v.walk_ms)))
     for obj in objects(scene.location):
         layers.append((obj.depth,lambda o=obj:draw_object(surface,scene.location,o)))
     player=scene.player

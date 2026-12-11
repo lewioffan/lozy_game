@@ -7,57 +7,57 @@
   },
   "guest_blue_chibi.png": {
     "character": "reyn",
-    "method": "whole authored redraw",
-    "head_scale": 1.0192307692307692,
-    "body_scale": 0.9047619047619048
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.8983050847457628,
+    "body_scale": 0.72
   },
   "guest_hawaii_chibi.png": {
     "character": "faas",
-    "method": "whole authored redraw",
-    "head_scale": 0.9298245614035088,
-    "body_scale": 0.7916666666666666
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.7571428571428571,
+    "body_scale": 0.7755102040816326
   },
   "phil_chibi.png": {
     "character": "phil",
-    "method": "whole authored redraw",
-    "head_scale": 0.75,
-    "body_scale": 1.0
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 1.0,
+    "body_scale": 0.7755102040816326
   },
   "ruby_chibi.png": {
     "character": "ruby",
-    "method": "whole authored redraw",
+    "method": "existing whole figure, continuous proportion correction",
     "head_scale": 1.0816326530612246,
     "body_scale": 0.7916666666666666
   },
   "dori_chibi.png": {
     "character": "dori",
-    "method": "whole authored redraw",
+    "method": "existing whole figure, continuous proportion correction",
     "head_scale": 0.8833333333333333,
-    "body_scale": 0.8837209302325582
+    "body_scale": 0.8085106382978723
   },
   "julie_chibi.png": {
     "character": "julie",
-    "method": "whole authored redraw",
-    "head_scale": 0.8688524590163934,
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.7910447761194029,
     "body_scale": 0.72
   },
   "polly_chibi.png": {
     "character": "polly",
-    "method": "whole authored redraw",
+    "method": "existing whole figure, continuous proportion correction",
     "head_scale": 0.828125,
     "body_scale": 0.72
   },
   "iva_chibi.png": {
     "character": "iva",
-    "method": "whole authored redraw",
+    "method": "existing whole figure, continuous proportion correction",
     "head_scale": 0.9814814814814815,
     "body_scale": 0.72
   },
   "morris_chibi.png": {
     "character": "morris",
-    "method": "whole authored redraw",
+    "method": "existing whole figure, continuous proportion correction",
     "head_scale": 1.0,
-    "body_scale": 0.72
+    "body_scale": 0.7307692307692307
   },
   "atsuko_chibi.png": {
     "character": "atsuko",

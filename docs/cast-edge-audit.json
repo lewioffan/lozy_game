@@ -847,12 +847,12 @@
     "bounds": [
       25,
       10,
-      54,
+      52,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 3646,
-    "transparent_pixels": 10498,
+    "opaque_pixels": 4116,
+    "transparent_pixels": 10028,
     "corner_alpha": [
       0,
       0,
@@ -869,14 +869,14 @@
       136
     ],
     "bounds": [
-      23,
+      25,
       10,
-      56,
+      53,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 3834,
-    "transparent_pixels": 10310,
+    "opaque_pixels": 3952,
+    "transparent_pixels": 10192,
     "corner_alpha": [
       0,
       0,
@@ -893,14 +893,14 @@
       136
     ],
     "bounds": [
-      23,
+      24,
       10,
-      58,
+      56,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4203,
-    "transparent_pixels": 9941,
+    "opaque_pixels": 4095,
+    "transparent_pixels": 10049,
     "corner_alpha": [
       0,
       0,
@@ -923,8 +923,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4371,
-    "transparent_pixels": 9773,
+    "opaque_pixels": 4376,
+    "transparent_pixels": 9768,
     "corner_alpha": [
       0,
       0,
@@ -947,8 +947,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 3707,
-    "transparent_pixels": 10437,
+    "opaque_pixels": 3880,
+    "transparent_pixels": 10264,
     "corner_alpha": [
       0,
       0,
@@ -965,14 +965,14 @@
       136
     ],
     "bounds": [
-      24,
+      25,
       10,
-      55,
+      54,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4078,
-    "transparent_pixels": 10066,
+    "opaque_pixels": 4014,
+    "transparent_pixels": 10130,
     "corner_alpha": [
       0,
       0,
@@ -995,8 +995,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 3452,
-    "transparent_pixels": 10692,
+    "opaque_pixels": 3782,
+    "transparent_pixels": 10362,
     "corner_alpha": [
       0,
       0,
@@ -1019,8 +1019,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4341,
-    "transparent_pixels": 9803,
+    "opaque_pixels": 4356,
+    "transparent_pixels": 9788,
     "corner_alpha": [
       0,
       0,
@@ -1067,8 +1067,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4188,
-    "transparent_pixels": 9956,
+    "opaque_pixels": 4284,
+    "transparent_pixels": 9860,
     "corner_alpha": [
       0,
       0,
@@ -1427,8 +1427,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4764,
-    "transparent_pixels": 9380,
+    "opaque_pixels": 4795,
+    "transparent_pixels": 9349,
     "corner_alpha": [
       0,
       0,

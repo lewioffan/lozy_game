@@ -1,5 +1,5 @@
 """Whole-figure exports and continuous proportion matching for the remaining cast.
-Nine new authored drawings; eight existing drawings plus states proportion-corrected.
+Original individual drawings plus states, proportion-corrected without redesign.
 Never separates or pastes a head/body block.
 """
 from pathlib import Path
@@ -11,7 +11,7 @@ from tools.sprite_edges import clean_edges
 from tools.export_native_art import registry
 ROOT=Path(__file__).resolve().parents[1];IM=ROOT/'assets/images';REF=ROOT/'assets/references'
 N=Image.Resampling.NEAREST
-REDRAW={'reyn','faas','phil','ruby','dori','julie','polly','iva','morris'}
+REDRAW=set()  # Redraws rejected: keep all individual pre-redraw designs.
 
 def span(im,y):
  xs=[x for x in range(im.width) if im.getpixel((x,y))[3]]
@@ -38,15 +38,12 @@ def main():
  entries=registry();params={};outputs={};notes={}
  for name,(key,kind) in entries.items():
   if kind!='chibi' or key in ('heroine','olli','liam'):continue
-  if key in REDRAW:
-   im=fit(clean(Image.open(REF/f'cohesive-chibis/{key}.png')),(80,122))
-   canvas=Image.new('RGBA',(104,136));canvas.paste(im,((104-im.width)//2,132-im.height));im=canvas
-  else:im=Image.open(REF/'cohesive-existing'/name).convert('RGBA')
+  im=Image.open(REF/'cohesive-existing'/name).convert('RGBA')
   params[key]=parameters(im,key);out=proportion(im,params[key])
   if key=='faas':
    from tools.targeted_cast_repairs import inset_matte
    out=inset_matte(out)
-  outputs[name]=out;notes[name]={'character':key,'method':'whole authored redraw' if key in REDRAW else 'existing whole figure, continuous proportion correction','head_scale':params[key][0],'body_scale':params[key][1]}
+  outputs[name]=out;notes[name]={'character':key,'method':'existing whole figure, continuous proportion correction','head_scale':params[key][0],'body_scale':params[key][1]}
  for name,(key,kind) in entries.items():
   if kind=='state' and key in ('atsuko','morris'):
    outputs[name]=proportion(Image.open(REF/'cohesive-existing'/name).convert('RGBA'),params[key])

@@ -59,6 +59,8 @@ def expression_for(event, reply_index=None):
     return replies[reply_index] if reply_index is not None and 0 <= reply_index < len(replies) else opening
 
 
-# The new guests were authored left-facing. Their source files are not overwritten
-# when turning; mirrored render frames are cached separately.
-NATIVE_FACING = {'visitor_artist': 'left', 'visitor_student': 'left'}
+# Authored direction of asymmetric source art. Mirroring is runtime-only;
+# never overwrite the approved files when an actor changes direction.
+NATIVE_FACING = {'heroine':'left','bri':'left','reyn':'left','faas':'left',
+                 'phil':'left','ruby':'left','iva':'left',
+                 'visitor_artist':'left','visitor_student':'left'}

@@ -20,7 +20,7 @@ class CohesiveCourtyardTests(unittest.TestCase):
   names.update(key+'_chibi.png' for key in GUEST_POOL)
   self.assertEqual(len(names),17)
   self.assertTrue(names<=methods.keys())
-  self.assertEqual(sum(e['method']=='whole authored redraw' for e in methods.values()),9)
+  self.assertEqual(sum(e['method']=='whole authored redraw' for e in methods.values()),0)
   for name in names:
    im=pygame.image.load('assets/images/'+name)
    neck=74 if 'konrard' in name else 59
