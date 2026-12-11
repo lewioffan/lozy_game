@@ -42,6 +42,6 @@ class CastArtStandardTests(unittest.TestCase):
      self.assertFalse(min(r,g,b)>190 and max(r,g,b)-min(r,g,b)<30,(name,point))
      self.assertFalse(min(r,b)>85 and max(1,g)*1.65<min(r,b) and abs(r-b)<85,(name,point))
  def test_back_and_turn_share_entire_torso(self):
-  for key in ('heroine','olli','atsuko'):
+  for key in ('atsuko',):  # heroine/Ollie now use intact authored turns, not pasted torsos
    images=[pygame.image.load(f'assets/images/{key}_{pose}.png') for pose in ('back','turn')]
    self.assertEqual(pygame.image.tobytes(images[0].subsurface((0,64,104,72)),'RGBA'),pygame.image.tobytes(images[1].subsurface((0,64,104,72)),'RGBA'))

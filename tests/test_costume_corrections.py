@@ -21,6 +21,7 @@ class CostumeCorrectionTests(unittest.TestCase):
   for y in range(768):
    for x in range(384):
     if images[0].get_at((x,y))!=approved.get_at((x,y)):
+     if 182<=x<205 and 124<=y<135:continue # requested restrained mouth repair
      changed.append((x,y))
      self.assertEqual(images[0].get_at((x,y)),(42,32,31,255))
      self.assertTrue(any(0<=x+dx<384 and 0<=y+dy<768 and not approved.get_at((x+dx,y+dy)).a for dx,dy in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(1,1),(-1,1),(1,-1))))

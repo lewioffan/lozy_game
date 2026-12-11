@@ -28,7 +28,7 @@ class PartOneTests(unittest.TestCase):
     def test_state_pair_keeps_lower_body(self):
         import pygame
         from pathlib import Path
-        for key in ('heroine','olli','atsuko'):
+        for key in ('atsuko',):  # heroine/Ollie now use intact authored turns, not pasted torsos
             images=[pygame.image.load(str(Path('assets/images')/f'{key}_{pose}.png')) for pose in ('back','turn')]
             self.assertTrue(all(im.get_size()==(104,136) for im in images))
             self.assertEqual(pygame.image.tobytes(images[0].subsurface((0,64,104,72)),'RGBA'),pygame.image.tobytes(images[1].subsurface((0,64,104,72)),'RGBA'))
