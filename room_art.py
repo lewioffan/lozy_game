@@ -11,7 +11,7 @@ CREAM=(226,210,173)
 
 def furniture(room):
     from scenic_objects import objects
-    fixed={'street':[(0,280,1280,330)], 'upstairs':[(210,280,850,140)],'kitchen':[(0,280,1280,120)],'corridor':[(0,280,1280,80)]}
+    fixed={'terrace':[(0,280,1280,110)],'street':[(0,280,1280,330)], 'upstairs':[(210,280,850,140)],'kitchen':[(0,280,1280,120)],'corridor':[(0,280,1280,80)]}
     return [pygame.Rect(r) for r in fixed.get(room,[])]+[pygame.Rect(o.footprint) for o in objects(room) if not o.key.startswith('table_')]
 
 

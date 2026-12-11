@@ -1,0 +1,116 @@
+{
+  "guest_red_chibi.png": {
+    "character": "bri",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.7571428571428571,
+    "body_scale": 0.7450980392156863
+  },
+  "guest_blue_chibi.png": {
+    "character": "reyn",
+    "method": "whole authored redraw",
+    "head_scale": 1.0192307692307692,
+    "body_scale": 0.9047619047619048
+  },
+  "guest_hawaii_chibi.png": {
+    "character": "faas",
+    "method": "whole authored redraw",
+    "head_scale": 0.9298245614035088,
+    "body_scale": 0.7916666666666666
+  },
+  "phil_chibi.png": {
+    "character": "phil",
+    "method": "whole authored redraw",
+    "head_scale": 0.75,
+    "body_scale": 1.0
+  },
+  "ruby_chibi.png": {
+    "character": "ruby",
+    "method": "whole authored redraw",
+    "head_scale": 1.0816326530612246,
+    "body_scale": 0.7916666666666666
+  },
+  "dori_chibi.png": {
+    "character": "dori",
+    "method": "whole authored redraw",
+    "head_scale": 0.8833333333333333,
+    "body_scale": 0.8837209302325582
+  },
+  "julie_chibi.png": {
+    "character": "julie",
+    "method": "whole authored redraw",
+    "head_scale": 0.8688524590163934,
+    "body_scale": 0.72
+  },
+  "polly_chibi.png": {
+    "character": "polly",
+    "method": "whole authored redraw",
+    "head_scale": 0.828125,
+    "body_scale": 0.72
+  },
+  "iva_chibi.png": {
+    "character": "iva",
+    "method": "whole authored redraw",
+    "head_scale": 0.9814814814814815,
+    "body_scale": 0.72
+  },
+  "morris_chibi.png": {
+    "character": "morris",
+    "method": "whole authored redraw",
+    "head_scale": 1.0,
+    "body_scale": 0.72
+  },
+  "atsuko_chibi.png": {
+    "character": "atsuko",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.8548387096774194,
+    "body_scale": 0.72
+  },
+  "konrard_chibi.png": {
+    "character": "konrard",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 1.06,
+    "body_scale": 0.72
+  },
+  "visitor_trade_chibi.png": {
+    "character": "visitor_trade",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.9464285714285714,
+    "body_scale": 0.8260869565217391
+  },
+  "visitor_night_chibi.png": {
+    "character": "visitor_night",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 1.1777777777777778,
+    "body_scale": 0.8837209302325582
+  },
+  "visitor_island_chibi.png": {
+    "character": "visitor_island",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.9814814814814815,
+    "body_scale": 0.8837209302325582
+  },
+  "visitor_artist_chibi.png": {
+    "character": "visitor_artist",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 0.9636363636363636,
+    "body_scale": 0.8444444444444444
+  },
+  "visitor_student_chibi.png": {
+    "character": "visitor_student",
+    "method": "existing whole figure, continuous proportion correction",
+    "head_scale": 1.0192307692307692,
+    "body_scale": 0.7450980392156863
+  },
+  "atsuko_back.png": {
+    "character": "atsuko",
+    "method": "continuous correction with same parameters as front view"
+  },
+  "atsuko_turn.png": {
+    "character": "atsuko",
+    "method": "continuous correction with same parameters as front view"
+  },
+  "morris_back.png": {
+    "character": "morris",
+    "method": "continuous correction with same parameters as front view"
+  }
+}

@@ -8,7 +8,7 @@ NAMES = {'hall': 'Обеденный зал', 'terrace': 'Терраса',
 # Rectangles are visible interaction zones, not invisible screen-edge teleports.
 DOORS = {
     'hall': [('terrace', (25, 510, 145, 85)), ('corridor', (25, 265, 145, 85))],
-    'terrace': [('hall', (25, 510, 145, 85))],
+    'terrace': [('hall', (25, 485, 140, 65))],
     'corridor': [('hall', (25, 510, 145, 85)), ('kitchen', (1100, 390, 145, 85))],
     'kitchen': [('corridor', (1080, 570, 165, 65))],
 }
@@ -18,7 +18,7 @@ DOORS = {
 NAMES.update(foyer='Прихожая',street='Улица',upstairs='Этаж работников')
 DOORS['hall'].append(('foyer',(1100,510,145,85)))
 DOORS['kitchen'].append(('foyer',(920,570,130,65)))
-DOORS['terrace'].append(('street',(1100,510,145,85)))
+DOORS['terrace'].append(('street',(1100,490,145,65)))
 DOORS.update({
  'street':[('foyer',(580,610,125,40)),('terrace',(1090,610,140,40))],
  'foyer':[('hall',(140,410,130,85)),('kitchen',(1100,450,130,85)),
@@ -45,7 +45,7 @@ def guest_room(visitor):
 def staff(room, keys):
     return {'hall': [(keys[0], 300, 315), (keys[1], 980, 450), ('atsuko', 1110, 315)],
             'corridor': [('olli', 630, 360)],
-            'kitchen': [('morris', 720, 380)], 'terrace': [('konrard', 1020, 325)]}.get(room,[])
+            'kitchen': [('morris', 720, 380)], 'terrace': [('konrard', 640, 435)]}.get(room,[])
 
 
 ROOM_LIGHT={'hall':(255,240,222),'terrace':(233,234,255),

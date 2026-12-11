@@ -821,14 +821,14 @@
       136
     ],
     "bounds": [
-      17,
+      25,
       10,
-      70,
+      53,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5340,
-    "transparent_pixels": 8804,
+    "opaque_pixels": 3995,
+    "transparent_pixels": 10149,
     "corner_alpha": [
       0,
       0,
@@ -845,14 +845,14 @@
       136
     ],
     "bounds": [
-      22,
+      25,
       10,
-      59,
+      54,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5109,
-    "transparent_pixels": 9035,
+    "opaque_pixels": 3646,
+    "transparent_pixels": 10498,
     "corner_alpha": [
       0,
       0,
@@ -869,14 +869,14 @@
       136
     ],
     "bounds": [
-      17,
+      23,
       10,
-      70,
+      56,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5140,
-    "transparent_pixels": 9004,
+    "opaque_pixels": 3834,
+    "transparent_pixels": 10310,
     "corner_alpha": [
       0,
       0,
@@ -893,14 +893,14 @@
       136
     ],
     "bounds": [
-      24,
+      23,
       10,
-      56,
+      58,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4637,
-    "transparent_pixels": 9507,
+    "opaque_pixels": 4203,
+    "transparent_pixels": 9941,
     "corner_alpha": [
       0,
       0,
@@ -917,14 +917,14 @@
       136
     ],
     "bounds": [
-      26,
+      24,
       10,
-      52,
+      55,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4697,
-    "transparent_pixels": 9447,
+    "opaque_pixels": 4371,
+    "transparent_pixels": 9773,
     "corner_alpha": [
       0,
       0,
@@ -941,14 +941,14 @@
       136
     ],
     "bounds": [
-      21,
+      25,
       10,
-      62,
+      54,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4571,
-    "transparent_pixels": 9573,
+    "opaque_pixels": 3707,
+    "transparent_pixels": 10437,
     "corner_alpha": [
       0,
       0,
@@ -965,14 +965,14 @@
       136
     ],
     "bounds": [
-      17,
+      24,
       10,
-      70,
+      55,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5259,
-    "transparent_pixels": 8885,
+    "opaque_pixels": 4078,
+    "transparent_pixels": 10066,
     "corner_alpha": [
       0,
       0,
@@ -989,14 +989,14 @@
       136
     ],
     "bounds": [
-      17,
+      24,
       10,
-      70,
+      55,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4861,
-    "transparent_pixels": 9283,
+    "opaque_pixels": 3452,
+    "transparent_pixels": 10692,
     "corner_alpha": [
       0,
       0,
@@ -1013,14 +1013,14 @@
       136
     ],
     "bounds": [
-      23,
+      26,
       10,
-      58,
+      52,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5114,
-    "transparent_pixels": 9030,
+    "opaque_pixels": 4341,
+    "transparent_pixels": 9803,
     "corner_alpha": [
       0,
       0,
@@ -1067,8 +1067,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5042,
-    "transparent_pixels": 9102,
+    "opaque_pixels": 4188,
+    "transparent_pixels": 9956,
     "corner_alpha": [
       0,
       0,
@@ -1109,14 +1109,14 @@
       136
     ],
     "bounds": [
-      21,
+      25,
       10,
-      62,
+      53,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5143,
-    "transparent_pixels": 9001,
+    "opaque_pixels": 4069,
+    "transparent_pixels": 10075,
     "corner_alpha": [
       0,
       0,
@@ -1133,14 +1133,14 @@
       136
     ],
     "bounds": [
-      24,
+      26,
       25,
-      56,
+      51,
       107
     ],
     "foot": 132,
-    "opaque_pixels": 4232,
-    "transparent_pixels": 9912,
+    "opaque_pixels": 3784,
+    "transparent_pixels": 10360,
     "corner_alpha": [
       0,
       0,
@@ -1157,14 +1157,14 @@
       136
     ],
     "bounds": [
-      24,
+      26,
       10,
-      56,
+      52,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4907,
-    "transparent_pixels": 9237,
+    "opaque_pixels": 4339,
+    "transparent_pixels": 9805,
     "corner_alpha": [
       0,
       0,
@@ -1181,14 +1181,14 @@
       136
     ],
     "bounds": [
-      28,
+      24,
       10,
-      47,
+      55,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4358,
-    "transparent_pixels": 9786,
+    "opaque_pixels": 4467,
+    "transparent_pixels": 9677,
     "corner_alpha": [
       0,
       0,
@@ -1205,14 +1205,14 @@
       136
     ],
     "bounds": [
-      25,
+      26,
       6,
-      54,
+      52,
       126
     ],
     "foot": 132,
-    "opaque_pixels": 4707,
-    "transparent_pixels": 9437,
+    "opaque_pixels": 4428,
+    "transparent_pixels": 9716,
     "corner_alpha": [
       0,
       0,
@@ -1229,14 +1229,14 @@
       136
     ],
     "bounds": [
-      24,
+      25,
       10,
-      55,
+      53,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4981,
-    "transparent_pixels": 9163,
+    "opaque_pixels": 4482,
+    "transparent_pixels": 9662,
     "corner_alpha": [
       0,
       0,
@@ -1253,14 +1253,14 @@
       136
     ],
     "bounds": [
-      25,
+      24,
       10,
-      53,
+      55,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 4857,
-    "transparent_pixels": 9287,
+    "opaque_pixels": 4204,
+    "transparent_pixels": 9940,
     "corner_alpha": [
       0,
       0,
@@ -1373,14 +1373,14 @@
       136
     ],
     "bounds": [
-      22,
+      26,
       10,
-      60,
+      51,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5064,
-    "transparent_pixels": 9080,
+    "opaque_pixels": 4005,
+    "transparent_pixels": 10139,
     "corner_alpha": [
       0,
       0,
@@ -1397,14 +1397,14 @@
       136
     ],
     "bounds": [
-      22,
+      27,
       10,
-      60,
+      48,
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5005,
-    "transparent_pixels": 9139,
+    "opaque_pixels": 3955,
+    "transparent_pixels": 10189,
     "corner_alpha": [
       0,
       0,
@@ -1427,8 +1427,8 @@
       122
     ],
     "foot": 132,
-    "opaque_pixels": 5454,
-    "transparent_pixels": 8690,
+    "opaque_pixels": 4764,
+    "transparent_pixels": 9380,
     "corner_alpha": [
       0,
       0,

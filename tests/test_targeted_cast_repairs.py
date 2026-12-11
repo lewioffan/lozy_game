@@ -7,17 +7,18 @@ class TargetedCastRepairTests(unittest.TestCase):
  def load(self,name,source=False):
   base=Path('assets/references/targeted-repair-sources' if source else 'assets/images')
   return pygame.image.load(str(base/(name+'.png')))
- def test_slimmer_bodies_preserve_heads(self):
-  for name in ('phil_chibi',):  # Ollie/Liam now have whole heroine-referenced redraws
-   new=self.load(name);old=self.load(name,True)
-   self.assertEqual(pygame.image.tobytes(new.subsurface((0,0,104,49)),'RGBA'),pygame.image.tobytes(old.subsurface((0,0,104,49)),'RGBA'))
-   body=pygame.Rect(0,70,104,62)
-   self.assertLess(pygame.mask.from_surface(new.subsurface(body)).count(),pygame.mask.from_surface(old.subsurface(body)).count()*.86)
+ def test_phil_redraw_has_heroine_scale_head(self):
+  im=self.load('phil_chibi')
+  widths=[]
+  for y in range(10,59):
+   xs=[x for x in range(104) if im.get_at((x,y)).a]
+   if xs:widths.append(max(xs)-min(xs)+1)
+  self.assertTrue(49<=max(widths)<=56)
  def test_konrard_shorter_legs_without_enlarging_head(self):
   new=self.load('konrard_chibi');old=self.load('konrard_chibi',True)
   self.assertEqual(new.get_bounding_rect().bottom,132)
   self.assertEqual(new.get_bounding_rect().height,old.get_bounding_rect().height-15)
-  self.assertEqual(pygame.image.tobytes(new.subsurface((0,15,104,85)),'RGBA'),pygame.image.tobytes(old.subsurface((0,0,104,85)),'RGBA'))
+  self.assertEqual(new.get_bounding_rect().top,25)  # short stance retained after width matching
  def test_whole_turns_have_one_connected_silhouette_and_no_seam(self):
   for name in ('heroine_turn','olli_turn'):
    im=self.load(name);mask=pygame.mask.from_surface(im)

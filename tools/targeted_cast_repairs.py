@@ -85,3 +85,5 @@ if __name__=='__main__':
  # Final current approved proportions and aligned Reyn expressions.
  from tools.heroine_proportion_chibis import main as final_proportions
  final_proportions()
+ from tools.cohesive_remaining_chibis import main as remaining_cast
+ remaining_cast()
