@@ -20,7 +20,7 @@ DOORS['hall'].append(('foyer',(1100,510,145,85)))
 DOORS['kitchen'].append(('foyer',(920,570,130,65)))
 DOORS['terrace'].append(('street',(1100,510,145,85)))
 DOORS.update({
- 'street':[('foyer',(260,540,130,65)),('terrace',(800,535,140,70))],
+ 'street':[('foyer',(580,610,125,40)),('terrace',(1090,610,140,40))],
  'foyer':[('hall',(140,410,130,85)),('kitchen',(1100,450,130,85)),
           ('street',(440,555,130,65)),('upstairs',(420,400,115,75)),('upstairs',(910,450,115,75))],
  'upstairs':[('foyer',(100,520,115,75)),('foyer',(1090,520,115,75))],

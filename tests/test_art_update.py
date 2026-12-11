@@ -102,7 +102,7 @@ class ArtUpdateTests(unittest.TestCase):
                 x,y=point
                 return 30<=x<=1250 and 280<=y<=630 and not any(
                     pygame.Rect(x-12,y+12,24,16).colliderect(rect) for rect in obstacles)
-            start=(760,600) if room=='kitchen' else (240,590)
+            start=(760,600) if room=='kitchen' else (240,625) if room=='street' else (240,590)
             self.assertTrue(clear(start),room)
             queue=deque([start]);visited={start}
             while queue:

@@ -1,0 +1,12 @@
+{
+  "reason": "Approved costumes restored from history; expressions are local facial edits; island face must not be split again.",
+  "files": {
+    "atsuko_full.png": "14afc9e36a582d09bc183466ebf05197ebe6674c3403db45500447c13771e28b",
+    "atsuko_amused.png": "5e2891b1bb4a9918095244dc11b0f31182df9b07322fc015c66a35eca135a906",
+    "atsuko_concerned.png": "6a74cc687d7f9a7a4f0ea9f0d59e337692e26680bc8ff4654456c3b33b72646c",
+    "atsuko_focused.png": "3fbac0e25db45c0c02158e9733d2be5a8c490f514d95454a757bfb26b1885a54",
+    "liam_full.png": "7bc25e9dc3e9719ad6dfb87565443d6141a20d631ef575737d07a0f0c28a358e",
+    "liam_wary.png": "120193076b1960fbe9b69c79d57db191ef3b2f66c38195d3171150e6abf85414",
+    "visitor_island_chibi.png": "fdf92dc5f1215494d0026a4437b7ec6e81f2fa7539cf710044535c8566261160"
+  }
+}

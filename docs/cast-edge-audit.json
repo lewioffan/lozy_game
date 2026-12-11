@@ -293,14 +293,14 @@
       768
     ],
     "bounds": [
-      100,
+      101,
       24,
-      184,
+      183,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 85212,
-    "transparent_pixels": 209700,
+    "opaque_pixels": 84608,
+    "transparent_pixels": 210304,
     "corner_alpha": [
       0,
       0,
@@ -323,8 +323,8 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 119696,
-    "transparent_pixels": 175216,
+    "opaque_pixels": 120984,
+    "transparent_pixels": 173928,
     "corner_alpha": [
       0,
       0,
@@ -611,8 +611,56 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 119652,
-    "transparent_pixels": 175260,
+    "opaque_pixels": 120984,
+    "transparent_pixels": 173928,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pure_magenta_pixels": 0,
+    "exposed_white": 0,
+    "exposed_purple": 0
+  },
+  "atsuko_concerned.png": {
+    "size": [
+      384,
+      768
+    ],
+    "bounds": [
+      58,
+      24,
+      268,
+      720
+    ],
+    "foot": 744,
+    "opaque_pixels": 120984,
+    "transparent_pixels": 173928,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pure_magenta_pixels": 0,
+    "exposed_white": 0,
+    "exposed_purple": 0
+  },
+  "atsuko_focused.png": {
+    "size": [
+      384,
+      768
+    ],
+    "bounds": [
+      58,
+      24,
+      268,
+      720
+    ],
+    "foot": 744,
+    "opaque_pixels": 120984,
+    "transparent_pixels": 173928,
     "corner_alpha": [
       0,
       0,
@@ -677,14 +725,14 @@
       768
     ],
     "bounds": [
-      100,
+      101,
       24,
-      184,
+      183,
       720
     ],
     "foot": 744,
-    "opaque_pixels": 84212,
-    "transparent_pixels": 210700,
+    "opaque_pixels": 84608,
+    "transparent_pixels": 210304,
     "corner_alpha": [
       0,
       0,
@@ -731,8 +779,8 @@
       720
     ],
     "foot": 744,
-    "opaque_pixels": 104908,
-    "transparent_pixels": 190004,
+    "opaque_pixels": 106276,
+    "transparent_pixels": 188636,
     "corner_alpha": [
       0,
       0,
@@ -1157,14 +1205,14 @@
       136
     ],
     "bounds": [
-      26,
-      10,
-      52,
-      122
+      25,
+      6,
+      54,
+      126
     ],
     "foot": 132,
-    "opaque_pixels": 4323,
-    "transparent_pixels": 9821,
+    "opaque_pixels": 4707,
+    "transparent_pixels": 9437,
     "corner_alpha": [
       0,
       0,

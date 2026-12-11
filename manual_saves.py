@@ -23,7 +23,7 @@ def snapshot(game):
     from scenes.prologue import Prologue
     from scenes.game_scene import GameScene
     scene=game.current_scene
-    result={'version':1,'layout':3,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
+    result={'version':1,'layout':4,'date':datetime.now(timezone.utc).strftime('%d.%m.%Y %H:%M UTC'),
             'story':plain(asdict(game.story))}
     if isinstance(scene,Prologue):
         result.update(kind='prologue',page=scene.page,text_page=scene.text_page,
@@ -100,7 +100,7 @@ def restore(game,data):
         scene.player.moving=False;scene.player.rect=pygame.Rect(scene.player.x,scene.player.y,40,40)
         scene.player.holding_order=scene.visitors[data['holding']].order if data['holding'] is not None else None
         for key,value in data['timers'].items():setattr(scene,key,value)
-        if data.get('layout',1)<3:
+        if data.get('layout',1)<4:
             from scenes.game_scene import CHAIRS
             from locations import tables
             from room_art import furniture

@@ -80,7 +80,15 @@ def finish(image):
 
 def main(source):
  metrics={};outputs={}
+ lockfile=ROOT/'data/visual_design_locks.json'
+ locked=json.loads(lockfile.read_text()).get('files',{}) if lockfile.exists() else {}
  for name,(key,kind) in registry().items():
+  if name in locked:
+   path=ROOT/'assets/images'/name
+   if hashlib.sha256(path.read_bytes()).hexdigest()!=locked[name]:raise ValueError('Approved design changed: '+name)
+   out=Image.open(path).convert('RGBA');outputs[name]=out
+   metrics[name]={'character':key,'kind':kind,'size':list(out.size),'source_size':list(out.size),'bounds':list(out.getbbox())}
+   continue
   original=Image.open(source/name);image=clean(original);size=original.size
   if kind=='full':
    image=fit(image,(172,360));out=Image.new('RGBA',(192,384));out.paste(image,((192-image.width)//2,372-image.height));out=finish(out).resize((384,768),NEAREST)
