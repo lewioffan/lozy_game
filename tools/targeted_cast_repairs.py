@@ -80,4 +80,8 @@ def main():
   entry=manifest['assets'][f.name];entry['sha256']=sha;entry['bounds']=list(Image.open(f).getbbox())
  path.write_text(json.dumps(locks,ensure_ascii=False,indent=2)+'\n')
  manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-if __name__=='__main__':main()
+if __name__=='__main__':
+ main()
+ # Final current approved proportions and aligned Reyn expressions.
+ from tools.heroine_proportion_chibis import main as final_proportions
+ final_proportions()

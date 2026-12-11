@@ -18,8 +18,10 @@ def restored(source):
 
 def main():
  path=ROOT/'data/visual_design_locks.json';locks=json.loads(path.read_text())
- for name,source in (('guest_blue_full.png','reyn-shaded-approved.png'),('reyn_stern.png','reyn-shaded-stern.png')):
-  target=ROOT/'assets/images'/name;restored(ROOT/'assets/references'/source).save(target)
+ from tools.refine_reyn_faces import expressions
+ images=expressions(restored(ROOT/'assets/references/reyn-shaded-approved.png'))
+ for name,image in zip(('guest_blue_full.png','reyn_stern.png'),images):
+  target=ROOT/'assets/images'/name;image.save(target)
   locks['files'][name]=hashlib.sha256(target.read_bytes()).hexdigest()
  path.write_text(json.dumps(locks,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':main()

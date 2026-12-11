@@ -8,7 +8,7 @@ class TargetedCastRepairTests(unittest.TestCase):
   base=Path('assets/references/targeted-repair-sources' if source else 'assets/images')
   return pygame.image.load(str(base/(name+'.png')))
  def test_slimmer_bodies_preserve_heads(self):
-  for name in ('liam_chibi','olli_chibi','phil_chibi'):
+  for name in ('phil_chibi',):  # Ollie/Liam now have whole heroine-referenced redraws
    new=self.load(name);old=self.load(name,True)
    self.assertEqual(pygame.image.tobytes(new.subsurface((0,0,104,49)),'RGBA'),pygame.image.tobytes(old.subsurface((0,0,104,49)),'RGBA'))
    body=pygame.Rect(0,70,104,62)

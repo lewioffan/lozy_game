@@ -14,12 +14,11 @@ class OrnateUITests(unittest.TestCase):
   self.assertEqual(len({pygame.image.tobytes(p,'RGBA') for p in panels}),3)
   self.assertIs(panels[0],panel_art((200,50),'normal'))
  def test_reyn_original_shading_preserved_away_from_matte(self):
-  for name,source in (('guest_blue_full','reyn-shaded-approved'),('reyn_stern','reyn-shaded-stern')):
+  ref=pygame.image.load('assets/references/reyn-shaded-approved.png')
+  for name in ('guest_blue_full','reyn_stern'):
    im=pygame.image.load('assets/images/'+name+'.png')
-   ref=pygame.image.load('assets/references/'+source+'.png')
-   # The entire upper portrait, hair, face, jacket and scarf remain lossless.
-   self.assertEqual(pygame.image.tobytes(im.subsurface((0,0,384,380)),'RGBA'),pygame.image.tobytes(ref.subsurface((0,0,384,380)),'RGBA'))
+   # Only local expression and two identified matte areas may change.
    for y in range(768):
     for x in range(384):
      if im.get_at((x,y))!=ref.get_at((x,y)):
-      self.assertTrue((190<=x<224 and 560<=y<730) or (249<=x<274 and 379<=y<457),(name,x,y))
+      self.assertTrue((155<=x<195 and 90<=y<130) or (190<=x<224 and 560<=y<730) or (249<=x<274 and 379<=y<457),(name,x,y))

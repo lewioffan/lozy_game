@@ -103,7 +103,7 @@
         302,
         744
       ],
-      "sha256": "02a746d72581dedb71c6725bac7eba6c401b4743c36ebc0308e38a0456a7eaf8"
+      "sha256": "bb14b864ae09cc8f2719f545f1ee4922a6d64c61e602e962a0aa0c59ff5fa256"
     },
     "guest_blue_chibi.png": {
       "character": "reyn",
@@ -421,12 +421,12 @@
         328
       ],
       "bounds": [
-        21,
-        10,
-        83,
+        25,
+        12,
+        79,
         132
       ],
-      "sha256": "7c26eb316a691d06f6653dbd5d39fff99cf9c462807be0c239c12bb262acd3a2"
+      "sha256": "2de9241bbd38017c21173efe166eded3a186e9e6f7e8f4bff2abe71b6fdbd907"
     },
     "morris_full.png": {
       "character": "morris",
@@ -497,12 +497,12 @@
         285
       ],
       "bounds": [
-        27,
+        25,
         10,
-        77,
+        78,
         132
       ],
-      "sha256": "6198d6c0f2b4153938d8d343ef1c8cdbdb46817a9ec45658554629103a7eb865"
+      "sha256": "6592250f54e49fb0cbb30578326761990d0199bff836145ddf4c6dfd853cd8ab"
     },
     "atsuko_full.png": {
       "character": "atsuko",
@@ -958,7 +958,7 @@
         302,
         744
       ],
-      "sha256": "0d1f1990e7ef7ecc5e4e5c57c7049faad1fdd799a3c47c8cdcecd4c1fe6f8c27"
+      "sha256": "4d6d43d82d6c32b408188ab5be0cf0ce0ab975d7480d86c1ca1b6c3e6c133e56"
     },
     "liam_wary.png": {
       "character": "liam",
